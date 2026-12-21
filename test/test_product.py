@@ -38,6 +38,7 @@ class TestProduct(unittest.TestCase):
             return Product(
                 id = '',
                 name = '',
+                output_multiplier = 1,
                 match = 'unique'
             )
         else:

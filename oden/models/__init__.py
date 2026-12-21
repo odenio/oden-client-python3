@@ -17,6 +17,7 @@
 from oden.models.batch_metadata import BatchMetadata
 from oden.models.bulk_delete_intervals200_response import BulkDeleteIntervals200Response
 from oden.models.bulk_delete_quality_tests_request import BulkDeleteQualityTestsRequest
+from oden.models.bulk_set_targets_request import BulkSetTargetsRequest
 from oden.models.bulk_update_intervals200_response import BulkUpdateIntervals200Response
 from oden.models.bulk_update_intervals200_response_failed_intervals_inner import BulkUpdateIntervals200ResponseFailedIntervalsInner
 from oden.models.custom_metadata import CustomMetadata
@@ -80,6 +81,7 @@ from oden.models.set_metric_group_mappings_request import SetMetricGroupMappings
 from oden.models.set_metric_group_request import SetMetricGroupRequest
 from oden.models.set_metrics_request import SetMetricsRequest
 from oden.models.set_metrics_request_metrics_inner import SetMetricsRequestMetricsInner
+from oden.models.set_performance_target_request import SetPerformanceTargetRequest
 from oden.models.set_scrap_yield_request import SetScrapYieldRequest
 from oden.models.state_category import StateCategory
 from oden.models.state_category_detail import StateCategoryDetail

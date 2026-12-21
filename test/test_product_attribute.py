@@ -43,6 +43,7 @@ class TestProductAttribute(unittest.TestCase):
                 product = oden.models.product.Product(
                     id = '', 
                     name = '', 
+                    output_multiplier = 1, 
                     match = 'unique', ),
                 rule_based = True,
                 match = 'unique'

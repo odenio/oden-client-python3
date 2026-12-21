@@ -29,7 +29,7 @@ from pydantic_core import to_jsonable_python
 
 class ProductMapping(BaseModel):
     """
-    An entity representing a product/line mapping. Mappings are simple 1:1 relationships, and as such cannot be modified, only created. 
+    An entity representing a product/line mapping. Mappings are simple 1:1 relationships, and as such cannot be modified, only created (`product_mapping/set`) or removed (`product_mapping/delete`). 
     """ # noqa: E501
     product: Optional[Product] = None
     line: Optional[Line] = None

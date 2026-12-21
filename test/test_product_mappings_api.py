@@ -27,6 +27,13 @@ class TestProductMappingsApi(unittest.TestCase):
     def tearDown(self) -> None:
         pass
 
+    def test_delete_product_mapping(self) -> None:
+        """Test case for delete_product_mapping
+
+        Unmap a product from a line
+        """
+        pass
+
     def test_search_product_mappings(self) -> None:
         """Test case for search_product_mappings
 

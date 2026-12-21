@@ -224,6 +224,7 @@ Class | Method | HTTP request | Description
 *OQLApi* | [**run_oql_query**](docs/OQLApi.md#run_oql_query) | **POST** /v2/oql/query | Run an OQL query
 *ProductAttributesApi* | [**search_product_attributes**](docs/ProductAttributesApi.md#search_product_attributes) | **POST** /v2/product_attribute/search | Search product attributes
 *ProductAttributesApi* | [**set_product_attribute**](docs/ProductAttributesApi.md#set_product_attribute) | **POST** /v2/product_attribute/set | Create or update a product attribute
+*ProductMappingsApi* | [**delete_product_mapping**](docs/ProductMappingsApi.md#delete_product_mapping) | **POST** /v2/product_mapping/delete | Unmap a product from a line
 *ProductMappingsApi* | [**search_product_mappings**](docs/ProductMappingsApi.md#search_product_mappings) | **POST** /v2/product_mapping/search | Search product-to-line mappings
 *ProductMappingsApi* | [**set_product_mapping**](docs/ProductMappingsApi.md#set_product_mapping) | **POST** /v2/product_mapping/set | Map a product to a line
 *ProductsApi* | [**delete_product**](docs/ProductsApi.md#delete_product) | **POST** /v2/product/delete | Delete a product
@@ -241,7 +242,10 @@ Class | Method | HTTP request | Description
 *StatesApi* | [**search_state_reasons**](docs/StatesApi.md#search_state_reasons) | **POST** /v2/state_reason/search | Search state reasons on one or more lines
 *StatesApi* | [**set_state_category**](docs/StatesApi.md#set_state_category) | **POST** /v2/state_category/set | Create or update a state category
 *StatesApi* | [**set_state_reasons**](docs/StatesApi.md#set_state_reasons) | **POST** /v2/state_reason/set | Create a state reason on one or more lines
+*TargetsApi* | [**bulk_set_targets**](docs/TargetsApi.md#bulk_set_targets) | **POST** /v2/targets/set | Create or update many metric targets at once
+*TargetsApi* | [**delete_target**](docs/TargetsApi.md#delete_target) | **POST** /v2/target/delete | Delete a metric target
 *TargetsApi* | [**search_targets**](docs/TargetsApi.md#search_targets) | **POST** /v2/target/search | Search metric targets
+*TargetsApi* | [**set_performance_target**](docs/TargetsApi.md#set_performance_target) | **POST** /v2/performance_target/set | Create or update a line&#39;s performance (rate) target for a product
 *TargetsApi* | [**set_target**](docs/TargetsApi.md#set_target) | **POST** /v2/target/set | Create or update a metric target
 
 
@@ -250,6 +254,7 @@ Class | Method | HTTP request | Description
  - [BatchMetadata](docs/BatchMetadata.md)
  - [BulkDeleteIntervals200Response](docs/BulkDeleteIntervals200Response.md)
  - [BulkDeleteQualityTestsRequest](docs/BulkDeleteQualityTestsRequest.md)
+ - [BulkSetTargetsRequest](docs/BulkSetTargetsRequest.md)
  - [BulkUpdateIntervals200Response](docs/BulkUpdateIntervals200Response.md)
  - [BulkUpdateIntervals200ResponseFailedIntervalsInner](docs/BulkUpdateIntervals200ResponseFailedIntervalsInner.md)
  - [CustomMetadata](docs/CustomMetadata.md)
@@ -313,6 +318,7 @@ Class | Method | HTTP request | Description
  - [SetMetricGroupRequest](docs/SetMetricGroupRequest.md)
  - [SetMetricsRequest](docs/SetMetricsRequest.md)
  - [SetMetricsRequestMetricsInner](docs/SetMetricsRequestMetricsInner.md)
+ - [SetPerformanceTargetRequest](docs/SetPerformanceTargetRequest.md)
  - [SetScrapYieldRequest](docs/SetScrapYieldRequest.md)
  - [StateCategory](docs/StateCategory.md)
  - [StateCategoryDetail](docs/StateCategoryDetail.md)

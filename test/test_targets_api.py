@@ -27,10 +27,31 @@ class TestTargetsApi(unittest.TestCase):
     def tearDown(self) -> None:
         pass
 
+    def test_bulk_set_targets(self) -> None:
+        """Test case for bulk_set_targets
+
+        Create or update many metric targets at once
+        """
+        pass
+
+    def test_delete_target(self) -> None:
+        """Test case for delete_target
+
+        Delete a metric target
+        """
+        pass
+
     def test_search_targets(self) -> None:
         """Test case for search_targets
 
         Search metric targets
+        """
+        pass
+
+    def test_set_performance_target(self) -> None:
+        """Test case for set_performance_target
+
+        Create or update a line's performance (rate) target for a product
         """
         pass
 

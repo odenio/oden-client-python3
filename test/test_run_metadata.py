@@ -40,6 +40,7 @@ class TestRunMetadata(unittest.TestCase):
                 product = oden.models.product.Product(
                     id = '', 
                     name = '', 
+                    output_multiplier = 1, 
                     match = 'unique', ),
                 target = oden.models.target.Target(
                     metric_group = oden.models.metric_group.MetricGroup(
@@ -55,7 +56,8 @@ class TestRunMetadata(unittest.TestCase):
                         match = 'unique', ), 
                     product = oden.models.product.Product(
                         id = '', 
-                        name = '', ), 
+                        name = '', 
+                        output_multiplier = 1, ), 
                     line = oden.models.line.Line(
                         id = '', 
                         name = '', 

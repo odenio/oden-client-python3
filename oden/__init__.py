@@ -45,6 +45,7 @@ __all__ = [
     "BatchMetadata",
     "BulkDeleteIntervals200Response",
     "BulkDeleteQualityTestsRequest",
+    "BulkSetTargetsRequest",
     "BulkUpdateIntervals200Response",
     "BulkUpdateIntervals200ResponseFailedIntervalsInner",
     "CustomMetadata",
@@ -108,6 +109,7 @@ __all__ = [
     "SetMetricGroupRequest",
     "SetMetricsRequest",
     "SetMetricsRequestMetricsInner",
+    "SetPerformanceTargetRequest",
     "SetScrapYieldRequest",
     "StateCategory",
     "StateCategoryDetail",
@@ -155,6 +157,7 @@ from oden.exceptions import ApiException as ApiException
 from oden.models.batch_metadata import BatchMetadata as BatchMetadata
 from oden.models.bulk_delete_intervals200_response import BulkDeleteIntervals200Response as BulkDeleteIntervals200Response
 from oden.models.bulk_delete_quality_tests_request import BulkDeleteQualityTestsRequest as BulkDeleteQualityTestsRequest
+from oden.models.bulk_set_targets_request import BulkSetTargetsRequest as BulkSetTargetsRequest
 from oden.models.bulk_update_intervals200_response import BulkUpdateIntervals200Response as BulkUpdateIntervals200Response
 from oden.models.bulk_update_intervals200_response_failed_intervals_inner import BulkUpdateIntervals200ResponseFailedIntervalsInner as BulkUpdateIntervals200ResponseFailedIntervalsInner
 from oden.models.custom_metadata import CustomMetadata as CustomMetadata
@@ -218,6 +221,7 @@ from oden.models.set_metric_group_mappings_request import SetMetricGroupMappings
 from oden.models.set_metric_group_request import SetMetricGroupRequest as SetMetricGroupRequest
 from oden.models.set_metrics_request import SetMetricsRequest as SetMetricsRequest
 from oden.models.set_metrics_request_metrics_inner import SetMetricsRequestMetricsInner as SetMetricsRequestMetricsInner
+from oden.models.set_performance_target_request import SetPerformanceTargetRequest as SetPerformanceTargetRequest
 from oden.models.set_scrap_yield_request import SetScrapYieldRequest as SetScrapYieldRequest
 from oden.models.state_category import StateCategory as StateCategory
 from oden.models.state_category_detail import StateCategoryDetail as StateCategoryDetail

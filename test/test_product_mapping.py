@@ -39,6 +39,7 @@ class TestProductMapping(unittest.TestCase):
                 product = oden.models.product.Product(
                     id = '', 
                     name = '', 
+                    output_multiplier = 1, 
                     match = 'unique', ),
                 line = oden.models.line.Line(
                     id = '', 

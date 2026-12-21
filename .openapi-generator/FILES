@@ -7,6 +7,7 @@ README.md
 docs/BatchMetadata.md
 docs/BulkDeleteIntervals200Response.md
 docs/BulkDeleteQualityTestsRequest.md
+docs/BulkSetTargetsRequest.md
 docs/BulkUpdateIntervals200Response.md
 docs/BulkUpdateIntervals200ResponseFailedIntervalsInner.md
 docs/CustomMetadata.md
@@ -82,6 +83,7 @@ docs/SetMetricGroupMappingsRequest.md
 docs/SetMetricGroupRequest.md
 docs/SetMetricsRequest.md
 docs/SetMetricsRequestMetricsInner.md
+docs/SetPerformanceTargetRequest.md
 docs/SetScrapYieldRequest.md
 docs/StateCategory.md
 docs/StateCategoryDetail.md
@@ -123,6 +125,7 @@ oden/models/__init__.py
 oden/models/batch_metadata.py
 oden/models/bulk_delete_intervals200_response.py
 oden/models/bulk_delete_quality_tests_request.py
+oden/models/bulk_set_targets_request.py
 oden/models/bulk_update_intervals200_response.py
 oden/models/bulk_update_intervals200_response_failed_intervals_inner.py
 oden/models/custom_metadata.py
@@ -186,6 +189,7 @@ oden/models/set_metric_group_mappings_request.py
 oden/models/set_metric_group_request.py
 oden/models/set_metrics_request.py
 oden/models/set_metrics_request_metrics_inner.py
+oden/models/set_performance_target_request.py
 oden/models/set_scrap_yield_request.py
 oden/models/state_category.py
 oden/models/state_category_detail.py
@@ -211,6 +215,7 @@ test/__init__.py
 test/test_batch_metadata.py
 test/test_bulk_delete_intervals200_response.py
 test/test_bulk_delete_quality_tests_request.py
+test/test_bulk_set_targets_request.py
 test/test_bulk_update_intervals200_response.py
 test/test_bulk_update_intervals200_response_failed_intervals_inner.py
 test/test_custom_metadata.py
@@ -286,6 +291,7 @@ test/test_set_metric_group_mappings_request.py
 test/test_set_metric_group_request.py
 test/test_set_metrics_request.py
 test/test_set_metrics_request_metrics_inner.py
+test/test_set_performance_target_request.py
 test/test_set_scrap_yield_request.py
 test/test_state_category.py
 test/test_state_category_detail.py

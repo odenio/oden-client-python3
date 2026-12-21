@@ -18,8 +18,9 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
+from typing_extensions import Annotated
 from uuid import UUID
 from oden.models.match import Match
 from typing import Optional, Set
@@ -32,8 +33,9 @@ class Product(BaseModel):
     """ # noqa: E501
     id: Optional[UUID] = None
     name: Optional[StrictStr] = None
+    output_multiplier: Optional[Annotated[int, Field(strict=True, ge=1)]] = Field(default=None, description="How many units of output one production cycle of this product yields (for example, 4 for a four-cavity mold). Used when counting output. Only read by `product/set`; ignored by search and delete. ")
     match: Optional[Match] = Match.UNIQUE
-    __properties: ClassVar[List[str]] = ["id", "name", "match"]
+    __properties: ClassVar[List[str]] = ["id", "name", "output_multiplier", "match"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -88,6 +90,7 @@ class Product(BaseModel):
         _obj = cls.model_validate({
             "id": obj.get("id"),
             "name": obj.get("name"),
+            "output_multiplier": obj.get("output_multiplier"),
             "match": obj.get("match") if obj.get("match") is not None else Match.UNIQUE
         })
         return _obj

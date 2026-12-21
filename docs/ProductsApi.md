@@ -200,9 +200,18 @@ Name | Type | Description  | Notes
 
 Create or update a product
 
-To **create** a new Product, include `name`, and omit `id` field.
+To **create** a new Product, include `name`, and omit `id` field. `output_multiplier` is optional on
+create and defaults to 1. Creating a product whose name already exists in the organization fails with 409.
 
-To **update** an existing Product, include the `id` of the existing product the updated `name`.
+To **update** an existing Product, include the `id` of the existing product plus the fields to change:
+`name` (rename) and/or `output_multiplier`. A field that is omitted keeps its current value, so an update
+that sends only `id` and `name` leaves the output multiplier as currently stored, whatever its value.
+
+`output_multiplier`, when given, must be an integer of at least 1; an explicit 0 or negative value is
+rejected with 400 on both create and update.
+
+Requires an organization admin. The product is always created in, and updated within, the caller's
+organization.
 
 
 ### Example
