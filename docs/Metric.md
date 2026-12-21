@@ -11,7 +11,7 @@ Name | Type | Description | Notes
 **display_name** | **str** |  | [optional] 
 **kind** | **str** | How a metric is produced. Only &#x60;raw&#x60; metrics (tags read from a device) can be written through this API. | [optional] [readonly] 
 **line** | [**Line**](Line.md) |  | [optional] 
-**machine** | [**SearchMetricsRequestMachine**](SearchMetricsRequestMachine.md) |  | [optional] 
+**machine** | [**SetCalculatedMetricRequestMachine**](SetCalculatedMetricRequestMachine.md) |  | [optional] 
 **device_id** | **UUID** |  | [optional] [readonly] 
 **unit** | [**Unit**](Unit.md) |  | [optional] 
 **visible** | **bool** |  | [optional] 

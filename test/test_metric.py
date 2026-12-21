@@ -57,7 +57,7 @@ class TestMetric(unittest.TestCase):
                     workflow_batches = 'false', 
                     workflow_states = 'false', 
                     match = 'unique', ),
-                machine = oden.models.search_metrics_request_machine.search_metrics_request_machine(
+                machine = oden.models.set_calculated_metric_request_machine.set_calculated_metric_request_machine(
                     id = '', 
                     name = '', ),
                 device_id = '',

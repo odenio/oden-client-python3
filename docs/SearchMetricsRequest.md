@@ -10,7 +10,7 @@ Name | Type | Description | Notes
 **id** | **UUID** |  | [optional] 
 **name** | **str** | Exact tag name. | [optional] 
 **display_name** | **str** | Exact display name. | [optional] 
-**machine** | [**SearchMetricsRequestMachine**](SearchMetricsRequestMachine.md) |  | [optional] 
+**machine** | [**SetCalculatedMetricRequestMachine**](SetCalculatedMetricRequestMachine.md) |  | [optional] 
 **metric_group** | [**MetricGroup**](MetricGroup.md) |  | [optional] 
 
 ## Example

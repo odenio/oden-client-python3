@@ -171,16 +171,16 @@ configuration.api_key['APIKeyAuth'] = os.environ["API_KEY"]
 # Enter a context with an instance of the API client
 with oden.ApiClient(configuration) as api_client:
     # Create an instance of the API class
-    api_instance = oden.DashboardsApi(api_client)
-    dashboard_execute_request = oden.DashboardExecuteRequest() # DashboardExecuteRequest | 
+    api_instance = oden.CalculatedMetricsApi(api_client)
+    delete_calculated_metric_request = {"line":{"id":"2fc8b5e5-fb88-48a7-9c35-4a763206608c"},"id":"9a0e6f63-1f4b-4c38-8f0e-5d6b1c2a7e44"} # DeleteCalculatedMetricRequest | 
 
     try:
-        # Execute a dashboard
-        api_response = api_instance.execute_dashboard(dashboard_execute_request)
-        print("The response of DashboardsApi->execute_dashboard:\n")
+        # Delete a calculated metric
+        api_response = api_instance.delete_calculated_metric(delete_calculated_metric_request)
+        print("The response of CalculatedMetricsApi->delete_calculated_metric:\n")
         pprint(api_response)
     except ApiException as e:
-        print("Exception when calling DashboardsApi->execute_dashboard: %s\n" % e)
+        print("Exception when calling CalculatedMetricsApi->delete_calculated_metric: %s\n" % e)
 
 ```
 
@@ -190,6 +190,9 @@ All URIs are relative to *https://api.oden.app*
 
 Class | Method | HTTP request | Description
 ------------ | ------------- | ------------- | -------------
+*CalculatedMetricsApi* | [**delete_calculated_metric**](docs/CalculatedMetricsApi.md#delete_calculated_metric) | **POST** /v2/calculated_metric/delete | Delete a calculated metric
+*CalculatedMetricsApi* | [**search_calculated_metrics**](docs/CalculatedMetricsApi.md#search_calculated_metrics) | **POST** /v2/calculated_metric/search | Search calculated metrics on a line
+*CalculatedMetricsApi* | [**set_calculated_metric**](docs/CalculatedMetricsApi.md#set_calculated_metric) | **POST** /v2/calculated_metric/set | Create or update a calculated metric
 *DashboardsApi* | [**execute_dashboard**](docs/DashboardsApi.md#execute_dashboard) | **POST** /v2/dashboard/execute | Execute a dashboard
 *IntervalsApi* | [**bulk_delete_intervals**](docs/IntervalsApi.md#bulk_delete_intervals) | **POST** /v2/intervals/delete | Delete intervals in a time range
 *IntervalsApi* | [**bulk_set_intervals**](docs/IntervalsApi.md#bulk_set_intervals) | **POST** /v2/intervals/set | Create a set of intervals
@@ -247,6 +250,9 @@ Class | Method | HTTP request | Description
 *TargetsApi* | [**search_targets**](docs/TargetsApi.md#search_targets) | **POST** /v2/target/search | Search metric targets
 *TargetsApi* | [**set_performance_target**](docs/TargetsApi.md#set_performance_target) | **POST** /v2/performance_target/set | Create or update a line&#39;s performance (rate) target for a product
 *TargetsApi* | [**set_target**](docs/TargetsApi.md#set_target) | **POST** /v2/target/set | Create or update a metric target
+*WindowedMetricsApi* | [**delete_windowed_metric**](docs/WindowedMetricsApi.md#delete_windowed_metric) | **POST** /v2/windowed_metric/delete | Delete a windowed metric
+*WindowedMetricsApi* | [**search_windowed_metric_template_functions**](docs/WindowedMetricsApi.md#search_windowed_metric_template_functions) | **POST** /v2/windowed_metric_template_function/search | List windowed metric template functions
+*WindowedMetricsApi* | [**search_windowed_metrics**](docs/WindowedMetricsApi.md#search_windowed_metrics) | **POST** /v2/windowed_metric/search | Search windowed metrics on a line
 
 
 ## Documentation For Models
@@ -257,6 +263,7 @@ Class | Method | HTTP request | Description
  - [BulkSetTargetsRequest](docs/BulkSetTargetsRequest.md)
  - [BulkUpdateIntervals200Response](docs/BulkUpdateIntervals200Response.md)
  - [BulkUpdateIntervals200ResponseFailedIntervalsInner](docs/BulkUpdateIntervals200ResponseFailedIntervalsInner.md)
+ - [CalculatedMetric](docs/CalculatedMetric.md)
  - [CustomMetadata](docs/CustomMetadata.md)
  - [DashboardColumnSpec](docs/DashboardColumnSpec.md)
  - [DashboardExecuteFilters](docs/DashboardExecuteFilters.md)
@@ -269,6 +276,7 @@ Class | Method | HTTP request | Description
  - [DashboardExecuteRequestDashboard](docs/DashboardExecuteRequestDashboard.md)
  - [DashboardExecuteResult](docs/DashboardExecuteResult.md)
  - [DashboardExecuteResultRange](docs/DashboardExecuteResultRange.md)
+ - [DeleteCalculatedMetricRequest](docs/DeleteCalculatedMetricRequest.md)
  - [DeleteMetricGroupRequest](docs/DeleteMetricGroupRequest.md)
  - [DeleteMetricsRequest](docs/DeleteMetricsRequest.md)
  - [Device](docs/Device.md)
@@ -300,6 +308,7 @@ Class | Method | HTTP request | Description
  - [RunMetadata](docs/RunMetadata.md)
  - [ScrapYieldData](docs/ScrapYieldData.md)
  - [ScrapYieldSchema](docs/ScrapYieldSchema.md)
+ - [SearchCalculatedMetricsRequest](docs/SearchCalculatedMetricsRequest.md)
  - [SearchDevicesRequest](docs/SearchDevicesRequest.md)
  - [SearchLines400Response](docs/SearchLines400Response.md)
  - [SearchLines409Response](docs/SearchLines409Response.md)
@@ -307,8 +316,11 @@ Class | Method | HTTP request | Description
  - [SearchMachinesRequest](docs/SearchMachinesRequest.md)
  - [SearchMaintenanceWorkOrdersRequest](docs/SearchMaintenanceWorkOrdersRequest.md)
  - [SearchMetricsRequest](docs/SearchMetricsRequest.md)
- - [SearchMetricsRequestMachine](docs/SearchMetricsRequestMachine.md)
  - [SearchScrapYieldRequest](docs/SearchScrapYieldRequest.md)
+ - [SearchWindowedMetricTemplateFunctionsRequest](docs/SearchWindowedMetricTemplateFunctionsRequest.md)
+ - [SetCalculatedMetricRequest](docs/SetCalculatedMetricRequest.md)
+ - [SetCalculatedMetricRequestComponentsInner](docs/SetCalculatedMetricRequestComponentsInner.md)
+ - [SetCalculatedMetricRequestMachine](docs/SetCalculatedMetricRequestMachine.md)
  - [SetDeviceRequest](docs/SetDeviceRequest.md)
  - [SetFactoryRequest](docs/SetFactoryRequest.md)
  - [SetLineRequest](docs/SetLineRequest.md)
@@ -332,6 +344,9 @@ Class | Method | HTTP request | Description
  - [StateReasonSet](docs/StateReasonSet.md)
  - [Target](docs/Target.md)
  - [Unit](docs/Unit.md)
+ - [WindowedMetric](docs/WindowedMetric.md)
+ - [WindowedMetricSourceMetricsInner](docs/WindowedMetricSourceMetricsInner.md)
+ - [WindowedMetricTemplateFunction](docs/WindowedMetricTemplateFunction.md)
  - [WorkflowMode](docs/WorkflowMode.md)
 
 

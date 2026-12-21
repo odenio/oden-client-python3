@@ -9,7 +9,7 @@ Name | Type | Description | Notes
 **id** | **UUID** |  | [optional] 
 **name** | **str** | The tag name (the key the device sends). Required on create; cannot be changed. | [optional] 
 **display_name** | **str** | Defaults to &#x60;name&#x60; on create. | [optional] 
-**machine** | [**SearchMetricsRequestMachine**](SearchMetricsRequestMachine.md) |  | [optional] 
+**machine** | [**SetCalculatedMetricRequestMachine**](SetCalculatedMetricRequestMachine.md) |  | [optional] 
 **unit** | **str** | A unit name such as &#x60;kilogram&#x60; or &#x60;Celsius&#x60;; &#x60;\&quot;\&quot;&#x60; clears the unit. | [optional] 
 **visible** | **bool** | Defaults to true on create. | [optional] 
 **use_deltasum** | **bool** | Defaults to false on create. | [optional] 

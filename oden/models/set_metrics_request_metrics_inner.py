@@ -23,7 +23,7 @@ from typing import Any, ClassVar, Dict, List, Optional
 from typing_extensions import Annotated
 from uuid import UUID
 from oden.models.metric_type import MetricType
-from oden.models.search_metrics_request_machine import SearchMetricsRequestMachine
+from oden.models.set_calculated_metric_request_machine import SetCalculatedMetricRequestMachine
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -35,7 +35,7 @@ class SetMetricsRequestMetricsInner(BaseModel):
     id: Optional[UUID] = None
     name: Optional[StrictStr] = Field(default=None, description="The tag name (the key the device sends). Required on create; cannot be changed.")
     display_name: Optional[StrictStr] = Field(default=None, description="Defaults to `name` on create.")
-    machine: Optional[SearchMetricsRequestMachine] = None
+    machine: Optional[SetCalculatedMetricRequestMachine] = None
     unit: Optional[StrictStr] = Field(default=None, description="A unit name such as `kilogram` or `Celsius`; `\"\"` clears the unit.")
     visible: Optional[StrictBool] = Field(default=None, description="Defaults to true on create.")
     use_deltasum: Optional[StrictBool] = Field(default=None, description="Defaults to false on create.")
@@ -102,7 +102,7 @@ class SetMetricsRequestMetricsInner(BaseModel):
             "id": obj.get("id"),
             "name": obj.get("name"),
             "display_name": obj.get("display_name"),
-            "machine": SearchMetricsRequestMachine.from_dict(obj["machine"]) if obj.get("machine") is not None else None,
+            "machine": SetCalculatedMetricRequestMachine.from_dict(obj["machine"]) if obj.get("machine") is not None else None,
             "unit": obj.get("unit"),
             "visible": obj.get("visible"),
             "use_deltasum": obj.get("use_deltasum"),

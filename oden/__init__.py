@@ -19,6 +19,7 @@ __version__ = "1.0.0"
 
 # Define package exports
 __all__ = [
+    "CalculatedMetricsApi",
     "DashboardsApi",
     "IntervalsApi",
     "MachineGroupsApi",
@@ -33,6 +34,7 @@ __all__ = [
     "ScrapYieldDataApi",
     "StatesApi",
     "TargetsApi",
+    "WindowedMetricsApi",
     "ApiResponse",
     "ApiClient",
     "Configuration",
@@ -48,6 +50,7 @@ __all__ = [
     "BulkSetTargetsRequest",
     "BulkUpdateIntervals200Response",
     "BulkUpdateIntervals200ResponseFailedIntervalsInner",
+    "CalculatedMetric",
     "CustomMetadata",
     "DashboardColumnSpec",
     "DashboardExecuteFilters",
@@ -60,6 +63,7 @@ __all__ = [
     "DashboardExecuteRequestDashboard",
     "DashboardExecuteResult",
     "DashboardExecuteResultRange",
+    "DeleteCalculatedMetricRequest",
     "DeleteMetricGroupRequest",
     "DeleteMetricsRequest",
     "Device",
@@ -91,6 +95,7 @@ __all__ = [
     "RunMetadata",
     "ScrapYieldData",
     "ScrapYieldSchema",
+    "SearchCalculatedMetricsRequest",
     "SearchDevicesRequest",
     "SearchLines400Response",
     "SearchLines409Response",
@@ -98,8 +103,11 @@ __all__ = [
     "SearchMachinesRequest",
     "SearchMaintenanceWorkOrdersRequest",
     "SearchMetricsRequest",
-    "SearchMetricsRequestMachine",
     "SearchScrapYieldRequest",
+    "SearchWindowedMetricTemplateFunctionsRequest",
+    "SetCalculatedMetricRequest",
+    "SetCalculatedMetricRequestComponentsInner",
+    "SetCalculatedMetricRequestMachine",
     "SetDeviceRequest",
     "SetFactoryRequest",
     "SetLineRequest",
@@ -123,10 +131,14 @@ __all__ = [
     "StateReasonSet",
     "Target",
     "Unit",
+    "WindowedMetric",
+    "WindowedMetricSourceMetricsInner",
+    "WindowedMetricTemplateFunction",
     "WorkflowMode",
 ]
 
 # import apis into sdk package
+from oden.api.calculated_metrics_api import CalculatedMetricsApi as CalculatedMetricsApi
 from oden.api.dashboards_api import DashboardsApi as DashboardsApi
 from oden.api.intervals_api import IntervalsApi as IntervalsApi
 from oden.api.machine_groups_api import MachineGroupsApi as MachineGroupsApi
@@ -141,6 +153,7 @@ from oden.api.quality_test_api import QualityTestApi as QualityTestApi
 from oden.api.scrap_yield_data_api import ScrapYieldDataApi as ScrapYieldDataApi
 from oden.api.states_api import StatesApi as StatesApi
 from oden.api.targets_api import TargetsApi as TargetsApi
+from oden.api.windowed_metrics_api import WindowedMetricsApi as WindowedMetricsApi
 
 # import ApiClient
 from oden.api_response import ApiResponse as ApiResponse
@@ -160,6 +173,7 @@ from oden.models.bulk_delete_quality_tests_request import BulkDeleteQualityTests
 from oden.models.bulk_set_targets_request import BulkSetTargetsRequest as BulkSetTargetsRequest
 from oden.models.bulk_update_intervals200_response import BulkUpdateIntervals200Response as BulkUpdateIntervals200Response
 from oden.models.bulk_update_intervals200_response_failed_intervals_inner import BulkUpdateIntervals200ResponseFailedIntervalsInner as BulkUpdateIntervals200ResponseFailedIntervalsInner
+from oden.models.calculated_metric import CalculatedMetric as CalculatedMetric
 from oden.models.custom_metadata import CustomMetadata as CustomMetadata
 from oden.models.dashboard_column_spec import DashboardColumnSpec as DashboardColumnSpec
 from oden.models.dashboard_execute_filters import DashboardExecuteFilters as DashboardExecuteFilters
@@ -172,6 +186,7 @@ from oden.models.dashboard_execute_request import DashboardExecuteRequest as Das
 from oden.models.dashboard_execute_request_dashboard import DashboardExecuteRequestDashboard as DashboardExecuteRequestDashboard
 from oden.models.dashboard_execute_result import DashboardExecuteResult as DashboardExecuteResult
 from oden.models.dashboard_execute_result_range import DashboardExecuteResultRange as DashboardExecuteResultRange
+from oden.models.delete_calculated_metric_request import DeleteCalculatedMetricRequest as DeleteCalculatedMetricRequest
 from oden.models.delete_metric_group_request import DeleteMetricGroupRequest as DeleteMetricGroupRequest
 from oden.models.delete_metrics_request import DeleteMetricsRequest as DeleteMetricsRequest
 from oden.models.device import Device as Device
@@ -203,6 +218,7 @@ from oden.models.quality_test import QualityTest as QualityTest
 from oden.models.run_metadata import RunMetadata as RunMetadata
 from oden.models.scrap_yield_data import ScrapYieldData as ScrapYieldData
 from oden.models.scrap_yield_schema import ScrapYieldSchema as ScrapYieldSchema
+from oden.models.search_calculated_metrics_request import SearchCalculatedMetricsRequest as SearchCalculatedMetricsRequest
 from oden.models.search_devices_request import SearchDevicesRequest as SearchDevicesRequest
 from oden.models.search_lines400_response import SearchLines400Response as SearchLines400Response
 from oden.models.search_lines409_response import SearchLines409Response as SearchLines409Response
@@ -210,8 +226,11 @@ from oden.models.search_lines500_response import SearchLines500Response as Searc
 from oden.models.search_machines_request import SearchMachinesRequest as SearchMachinesRequest
 from oden.models.search_maintenance_work_orders_request import SearchMaintenanceWorkOrdersRequest as SearchMaintenanceWorkOrdersRequest
 from oden.models.search_metrics_request import SearchMetricsRequest as SearchMetricsRequest
-from oden.models.search_metrics_request_machine import SearchMetricsRequestMachine as SearchMetricsRequestMachine
 from oden.models.search_scrap_yield_request import SearchScrapYieldRequest as SearchScrapYieldRequest
+from oden.models.search_windowed_metric_template_functions_request import SearchWindowedMetricTemplateFunctionsRequest as SearchWindowedMetricTemplateFunctionsRequest
+from oden.models.set_calculated_metric_request import SetCalculatedMetricRequest as SetCalculatedMetricRequest
+from oden.models.set_calculated_metric_request_components_inner import SetCalculatedMetricRequestComponentsInner as SetCalculatedMetricRequestComponentsInner
+from oden.models.set_calculated_metric_request_machine import SetCalculatedMetricRequestMachine as SetCalculatedMetricRequestMachine
 from oden.models.set_device_request import SetDeviceRequest as SetDeviceRequest
 from oden.models.set_factory_request import SetFactoryRequest as SetFactoryRequest
 from oden.models.set_line_request import SetLineRequest as SetLineRequest
@@ -235,5 +254,8 @@ from oden.models.state_reason_search import StateReasonSearch as StateReasonSear
 from oden.models.state_reason_set import StateReasonSet as StateReasonSet
 from oden.models.target import Target as Target
 from oden.models.unit import Unit as Unit
+from oden.models.windowed_metric import WindowedMetric as WindowedMetric
+from oden.models.windowed_metric_source_metrics_inner import WindowedMetricSourceMetricsInner as WindowedMetricSourceMetricsInner
+from oden.models.windowed_metric_template_function import WindowedMetricTemplateFunction as WindowedMetricTemplateFunction
 from oden.models.workflow_mode import WorkflowMode as WorkflowMode
 

@@ -10,6 +10,8 @@ docs/BulkDeleteQualityTestsRequest.md
 docs/BulkSetTargetsRequest.md
 docs/BulkUpdateIntervals200Response.md
 docs/BulkUpdateIntervals200ResponseFailedIntervalsInner.md
+docs/CalculatedMetric.md
+docs/CalculatedMetricsApi.md
 docs/CustomMetadata.md
 docs/DashboardColumnSpec.md
 docs/DashboardExecuteFilters.md
@@ -23,6 +25,7 @@ docs/DashboardExecuteRequestDashboard.md
 docs/DashboardExecuteResult.md
 docs/DashboardExecuteResultRange.md
 docs/DashboardsApi.md
+docs/DeleteCalculatedMetricRequest.md
 docs/DeleteMetricGroupRequest.md
 docs/DeleteMetricsRequest.md
 docs/Device.md
@@ -65,6 +68,7 @@ docs/RunMetadata.md
 docs/ScrapYieldData.md
 docs/ScrapYieldDataApi.md
 docs/ScrapYieldSchema.md
+docs/SearchCalculatedMetricsRequest.md
 docs/SearchDevicesRequest.md
 docs/SearchLines400Response.md
 docs/SearchLines409Response.md
@@ -72,8 +76,11 @@ docs/SearchLines500Response.md
 docs/SearchMachinesRequest.md
 docs/SearchMaintenanceWorkOrdersRequest.md
 docs/SearchMetricsRequest.md
-docs/SearchMetricsRequestMachine.md
 docs/SearchScrapYieldRequest.md
+docs/SearchWindowedMetricTemplateFunctionsRequest.md
+docs/SetCalculatedMetricRequest.md
+docs/SetCalculatedMetricRequestComponentsInner.md
+docs/SetCalculatedMetricRequestMachine.md
 docs/SetDeviceRequest.md
 docs/SetFactoryRequest.md
 docs/SetLineRequest.md
@@ -99,10 +106,15 @@ docs/StatesApi.md
 docs/Target.md
 docs/TargetsApi.md
 docs/Unit.md
+docs/WindowedMetric.md
+docs/WindowedMetricSourceMetricsInner.md
+docs/WindowedMetricTemplateFunction.md
+docs/WindowedMetricsApi.md
 docs/WorkflowMode.md
 git_push.sh
 oden/__init__.py
 oden/api/__init__.py
+oden/api/calculated_metrics_api.py
 oden/api/dashboards_api.py
 oden/api/intervals_api.py
 oden/api/machine_groups_api.py
@@ -117,6 +129,7 @@ oden/api/quality_test_api.py
 oden/api/scrap_yield_data_api.py
 oden/api/states_api.py
 oden/api/targets_api.py
+oden/api/windowed_metrics_api.py
 oden/api_client.py
 oden/api_response.py
 oden/configuration.py
@@ -128,6 +141,7 @@ oden/models/bulk_delete_quality_tests_request.py
 oden/models/bulk_set_targets_request.py
 oden/models/bulk_update_intervals200_response.py
 oden/models/bulk_update_intervals200_response_failed_intervals_inner.py
+oden/models/calculated_metric.py
 oden/models/custom_metadata.py
 oden/models/dashboard_column_spec.py
 oden/models/dashboard_execute_filters.py
@@ -140,6 +154,7 @@ oden/models/dashboard_execute_request.py
 oden/models/dashboard_execute_request_dashboard.py
 oden/models/dashboard_execute_result.py
 oden/models/dashboard_execute_result_range.py
+oden/models/delete_calculated_metric_request.py
 oden/models/delete_metric_group_request.py
 oden/models/delete_metrics_request.py
 oden/models/device.py
@@ -171,6 +186,7 @@ oden/models/quality_test.py
 oden/models/run_metadata.py
 oden/models/scrap_yield_data.py
 oden/models/scrap_yield_schema.py
+oden/models/search_calculated_metrics_request.py
 oden/models/search_devices_request.py
 oden/models/search_lines400_response.py
 oden/models/search_lines409_response.py
@@ -178,8 +194,11 @@ oden/models/search_lines500_response.py
 oden/models/search_machines_request.py
 oden/models/search_maintenance_work_orders_request.py
 oden/models/search_metrics_request.py
-oden/models/search_metrics_request_machine.py
 oden/models/search_scrap_yield_request.py
+oden/models/search_windowed_metric_template_functions_request.py
+oden/models/set_calculated_metric_request.py
+oden/models/set_calculated_metric_request_components_inner.py
+oden/models/set_calculated_metric_request_machine.py
 oden/models/set_device_request.py
 oden/models/set_factory_request.py
 oden/models/set_line_request.py
@@ -203,6 +222,9 @@ oden/models/state_reason_search.py
 oden/models/state_reason_set.py
 oden/models/target.py
 oden/models/unit.py
+oden/models/windowed_metric.py
+oden/models/windowed_metric_source_metrics_inner.py
+oden/models/windowed_metric_template_function.py
 oden/models/workflow_mode.py
 oden/py.typed
 oden/rest.py
@@ -218,6 +240,8 @@ test/test_bulk_delete_quality_tests_request.py
 test/test_bulk_set_targets_request.py
 test/test_bulk_update_intervals200_response.py
 test/test_bulk_update_intervals200_response_failed_intervals_inner.py
+test/test_calculated_metric.py
+test/test_calculated_metrics_api.py
 test/test_custom_metadata.py
 test/test_dashboard_column_spec.py
 test/test_dashboard_execute_filters.py
@@ -231,6 +255,7 @@ test/test_dashboard_execute_request_dashboard.py
 test/test_dashboard_execute_result.py
 test/test_dashboard_execute_result_range.py
 test/test_dashboards_api.py
+test/test_delete_calculated_metric_request.py
 test/test_delete_metric_group_request.py
 test/test_delete_metrics_request.py
 test/test_device.py
@@ -273,6 +298,7 @@ test/test_run_metadata.py
 test/test_scrap_yield_data.py
 test/test_scrap_yield_data_api.py
 test/test_scrap_yield_schema.py
+test/test_search_calculated_metrics_request.py
 test/test_search_devices_request.py
 test/test_search_lines400_response.py
 test/test_search_lines409_response.py
@@ -280,8 +306,11 @@ test/test_search_lines500_response.py
 test/test_search_machines_request.py
 test/test_search_maintenance_work_orders_request.py
 test/test_search_metrics_request.py
-test/test_search_metrics_request_machine.py
 test/test_search_scrap_yield_request.py
+test/test_search_windowed_metric_template_functions_request.py
+test/test_set_calculated_metric_request.py
+test/test_set_calculated_metric_request_components_inner.py
+test/test_set_calculated_metric_request_machine.py
 test/test_set_device_request.py
 test/test_set_factory_request.py
 test/test_set_line_request.py
@@ -307,5 +336,9 @@ test/test_states_api.py
 test/test_target.py
 test/test_targets_api.py
 test/test_unit.py
+test/test_windowed_metric.py
+test/test_windowed_metric_source_metrics_inner.py
+test/test_windowed_metric_template_function.py
+test/test_windowed_metrics_api.py
 test/test_workflow_mode.py
 tox.ini

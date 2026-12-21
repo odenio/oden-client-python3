@@ -15,10 +15,10 @@
 
 import unittest
 
-from oden.models.search_metrics_request_machine import SearchMetricsRequestMachine
+from oden.models.windowed_metric_template_function import WindowedMetricTemplateFunction
 
-class TestSearchMetricsRequestMachine(unittest.TestCase):
-    """SearchMetricsRequestMachine unit test stubs"""
+class TestWindowedMetricTemplateFunction(unittest.TestCase):
+    """WindowedMetricTemplateFunction unit test stubs"""
 
     def setUp(self):
         pass
@@ -26,26 +26,31 @@ class TestSearchMetricsRequestMachine(unittest.TestCase):
     def tearDown(self):
         pass
 
-    def make_instance(self, include_optional) -> SearchMetricsRequestMachine:
-        """Test SearchMetricsRequestMachine
+    def make_instance(self, include_optional) -> WindowedMetricTemplateFunction:
+        """Test WindowedMetricTemplateFunction
             include_optional is a boolean, when False only required
             params are included, when True both required and
             optional params are included """
-        # uncomment below to create an instance of `SearchMetricsRequestMachine`
+        # uncomment below to create an instance of `WindowedMetricTemplateFunction`
         """
-        model = SearchMetricsRequestMachine()
+        model = WindowedMetricTemplateFunction()
         if include_optional:
-            return SearchMetricsRequestMachine(
-                id = '',
-                name = ''
+            return WindowedMetricTemplateFunction(
+                name = '',
+                variables = [
+                    ''
+                    ],
+                descriptions = [
+                    ''
+                    ]
             )
         else:
-            return SearchMetricsRequestMachine(
+            return WindowedMetricTemplateFunction(
         )
         """
 
-    def testSearchMetricsRequestMachine(self):
-        """Test SearchMetricsRequestMachine"""
+    def testWindowedMetricTemplateFunction(self):
+        """Test WindowedMetricTemplateFunction"""
         # inst_req_only = self.make_instance(include_optional=False)
         # inst_req_and_optional = self.make_instance(include_optional=True)
 

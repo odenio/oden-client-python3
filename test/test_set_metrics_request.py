@@ -58,7 +58,7 @@ class TestSetMetricsRequest(unittest.TestCase):
                         id = '', 
                         name = '', 
                         display_name = '', 
-                        machine = oden.models.search_metrics_request_machine.search_metrics_request_machine(
+                        machine = oden.models.set_calculated_metric_request_machine.set_calculated_metric_request_machine(
                             id = '', 
                             name = '', ), 
                         unit = '', 
@@ -94,7 +94,7 @@ class TestSetMetricsRequest(unittest.TestCase):
                         id = '', 
                         name = '', 
                         display_name = '', 
-                        machine = oden.models.search_metrics_request_machine.search_metrics_request_machine(
+                        machine = oden.models.set_calculated_metric_request_machine.set_calculated_metric_request_machine(
                             id = '', 
                             name = '', ), 
                         unit = '', 

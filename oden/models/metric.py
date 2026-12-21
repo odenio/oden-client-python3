@@ -23,7 +23,7 @@ from typing import Any, ClassVar, Dict, List, Optional
 from uuid import UUID
 from oden.models.line import Line
 from oden.models.metric_type import MetricType
-from oden.models.search_metrics_request_machine import SearchMetricsRequestMachine
+from oden.models.set_calculated_metric_request_machine import SetCalculatedMetricRequestMachine
 from oden.models.unit import Unit
 from typing import Optional, Set
 from typing_extensions import Self
@@ -38,7 +38,7 @@ class Metric(BaseModel):
     display_name: Optional[StrictStr] = None
     kind: Optional[StrictStr] = Field(default=None, description="How a metric is produced. Only `raw` metrics (tags read from a device) can be written through this API.")
     line: Optional[Line] = None
-    machine: Optional[SearchMetricsRequestMachine] = None
+    machine: Optional[SetCalculatedMetricRequestMachine] = None
     device_id: Optional[UUID] = None
     unit: Optional[Unit] = None
     visible: Optional[StrictBool] = None
@@ -130,7 +130,7 @@ class Metric(BaseModel):
             "display_name": obj.get("display_name"),
             "kind": obj.get("kind"),
             "line": Line.from_dict(obj["line"]) if obj.get("line") is not None else None,
-            "machine": SearchMetricsRequestMachine.from_dict(obj["machine"]) if obj.get("machine") is not None else None,
+            "machine": SetCalculatedMetricRequestMachine.from_dict(obj["machine"]) if obj.get("machine") is not None else None,
             "device_id": obj.get("device_id"),
             "unit": Unit.from_dict(obj["unit"]) if obj.get("unit") is not None else None,
             "visible": obj.get("visible"),

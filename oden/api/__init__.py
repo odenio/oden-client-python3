@@ -1,6 +1,7 @@
 # flake8: noqa
 
 # import apis into api package
+from oden.api.calculated_metrics_api import CalculatedMetricsApi
 from oden.api.dashboards_api import DashboardsApi
 from oden.api.intervals_api import IntervalsApi
 from oden.api.machine_groups_api import MachineGroupsApi
@@ -15,4 +16,5 @@ from oden.api.quality_test_api import QualityTestApi
 from oden.api.scrap_yield_data_api import ScrapYieldDataApi
 from oden.api.states_api import StatesApi
 from oden.api.targets_api import TargetsApi
+from oden.api.windowed_metrics_api import WindowedMetricsApi
 

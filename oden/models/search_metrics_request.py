@@ -23,7 +23,7 @@ from typing import Any, ClassVar, Dict, List, Optional
 from uuid import UUID
 from oden.models.line import Line
 from oden.models.metric_group import MetricGroup
-from oden.models.search_metrics_request_machine import SearchMetricsRequestMachine
+from oden.models.set_calculated_metric_request_machine import SetCalculatedMetricRequestMachine
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -36,7 +36,7 @@ class SearchMetricsRequest(BaseModel):
     id: Optional[UUID] = None
     name: Optional[StrictStr] = Field(default=None, description="Exact tag name.")
     display_name: Optional[StrictStr] = Field(default=None, description="Exact display name.")
-    machine: Optional[SearchMetricsRequestMachine] = None
+    machine: Optional[SetCalculatedMetricRequestMachine] = None
     metric_group: Optional[MetricGroup] = None
     __properties: ClassVar[List[str]] = ["line", "id", "name", "display_name", "machine", "metric_group"]
 
@@ -104,7 +104,7 @@ class SearchMetricsRequest(BaseModel):
             "id": obj.get("id"),
             "name": obj.get("name"),
             "display_name": obj.get("display_name"),
-            "machine": SearchMetricsRequestMachine.from_dict(obj["machine"]) if obj.get("machine") is not None else None,
+            "machine": SetCalculatedMetricRequestMachine.from_dict(obj["machine"]) if obj.get("machine") is not None else None,
             "metric_group": MetricGroup.from_dict(obj["metric_group"]) if obj.get("metric_group") is not None else None
         })
         return _obj
