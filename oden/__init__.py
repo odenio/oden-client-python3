@@ -24,6 +24,7 @@ __all__ = [
     "MachineGroupsApi",
     "MaintenanceWorkOrdersApi",
     "MetricGroupsApi",
+    "MetricsApi",
     "OQLApi",
     "ProductAttributesApi",
     "ProductMappingsApi",
@@ -58,6 +59,7 @@ __all__ = [
     "DashboardExecuteRequestDashboard",
     "DashboardExecuteResult",
     "DashboardExecuteResultRange",
+    "DeleteMetricsRequest",
     "Factory",
     "GenericError",
     "Interval",
@@ -70,7 +72,9 @@ __all__ = [
     "Line",
     "MaintenanceWorkOrder",
     "Match",
+    "Metric",
     "MetricGroup",
+    "MetricType",
     "OQLQuery",
     "ParameterError",
     "Product",
@@ -85,7 +89,11 @@ __all__ = [
     "SearchLines409Response",
     "SearchLines500Response",
     "SearchMaintenanceWorkOrdersRequest",
+    "SearchMetricsRequest",
+    "SearchMetricsRequestMachine",
     "SearchScrapYieldRequest",
+    "SetMetricsRequest",
+    "SetMetricsRequestMetricsInner",
     "SetScrapYieldRequest",
     "StateCategory",
     "StateCategoryDetail",
@@ -107,6 +115,7 @@ from oden.api.intervals_api import IntervalsApi as IntervalsApi
 from oden.api.machine_groups_api import MachineGroupsApi as MachineGroupsApi
 from oden.api.maintenance_work_orders_api import MaintenanceWorkOrdersApi as MaintenanceWorkOrdersApi
 from oden.api.metric_groups_api import MetricGroupsApi as MetricGroupsApi
+from oden.api.metrics_api import MetricsApi as MetricsApi
 from oden.api.oql_api import OQLApi as OQLApi
 from oden.api.product_attributes_api import ProductAttributesApi as ProductAttributesApi
 from oden.api.product_mappings_api import ProductMappingsApi as ProductMappingsApi
@@ -145,6 +154,7 @@ from oden.models.dashboard_execute_request import DashboardExecuteRequest as Das
 from oden.models.dashboard_execute_request_dashboard import DashboardExecuteRequestDashboard as DashboardExecuteRequestDashboard
 from oden.models.dashboard_execute_result import DashboardExecuteResult as DashboardExecuteResult
 from oden.models.dashboard_execute_result_range import DashboardExecuteResultRange as DashboardExecuteResultRange
+from oden.models.delete_metrics_request import DeleteMetricsRequest as DeleteMetricsRequest
 from oden.models.factory import Factory as Factory
 from oden.models.generic_error import GenericError as GenericError
 from oden.models.interval import Interval as Interval
@@ -157,7 +167,9 @@ from oden.models.interval_type_set import IntervalTypeSet as IntervalTypeSet
 from oden.models.line import Line as Line
 from oden.models.maintenance_work_order import MaintenanceWorkOrder as MaintenanceWorkOrder
 from oden.models.match import Match as Match
+from oden.models.metric import Metric as Metric
 from oden.models.metric_group import MetricGroup as MetricGroup
+from oden.models.metric_type import MetricType as MetricType
 from oden.models.oql_query import OQLQuery as OQLQuery
 from oden.models.parameter_error import ParameterError as ParameterError
 from oden.models.product import Product as Product
@@ -172,7 +184,11 @@ from oden.models.search_lines400_response import SearchLines400Response as Searc
 from oden.models.search_lines409_response import SearchLines409Response as SearchLines409Response
 from oden.models.search_lines500_response import SearchLines500Response as SearchLines500Response
 from oden.models.search_maintenance_work_orders_request import SearchMaintenanceWorkOrdersRequest as SearchMaintenanceWorkOrdersRequest
+from oden.models.search_metrics_request import SearchMetricsRequest as SearchMetricsRequest
+from oden.models.search_metrics_request_machine import SearchMetricsRequestMachine as SearchMetricsRequestMachine
 from oden.models.search_scrap_yield_request import SearchScrapYieldRequest as SearchScrapYieldRequest
+from oden.models.set_metrics_request import SetMetricsRequest as SetMetricsRequest
+from oden.models.set_metrics_request_metrics_inner import SetMetricsRequestMetricsInner as SetMetricsRequestMetricsInner
 from oden.models.set_scrap_yield_request import SetScrapYieldRequest as SetScrapYieldRequest
 from oden.models.state_category import StateCategory as StateCategory
 from oden.models.state_category_detail import StateCategoryDetail as StateCategoryDetail
