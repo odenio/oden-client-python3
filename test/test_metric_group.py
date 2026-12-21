@@ -40,6 +40,11 @@ class TestMetricGroup(unittest.TestCase):
                 description = '',
                 id = '',
                 unit_kind_of_quantity = '',
+                labels = [
+                    oden.models.metric_group_label.MetricGroupLabel(
+                        name = 'CONTROLLABLE', 
+                        priority = 1, )
+                    ],
                 match = 'unique'
             )
         else:

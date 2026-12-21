@@ -22,6 +22,7 @@ docs/DashboardExecuteRequestDashboard.md
 docs/DashboardExecuteResult.md
 docs/DashboardExecuteResultRange.md
 docs/DashboardsApi.md
+docs/DeleteMetricGroupRequest.md
 docs/DeleteMetricsRequest.md
 docs/Factory.md
 docs/GenericError.md
@@ -40,6 +41,8 @@ docs/MaintenanceWorkOrdersApi.md
 docs/Match.md
 docs/Metric.md
 docs/MetricGroup.md
+docs/MetricGroupLabel.md
+docs/MetricGroupMapping.md
 docs/MetricGroupsApi.md
 docs/MetricType.md
 docs/MetricsApi.md
@@ -66,6 +69,9 @@ docs/SearchMaintenanceWorkOrdersRequest.md
 docs/SearchMetricsRequest.md
 docs/SearchMetricsRequestMachine.md
 docs/SearchScrapYieldRequest.md
+docs/SetMetricGroupLabelsRequest.md
+docs/SetMetricGroupMappingsRequest.md
+docs/SetMetricGroupRequest.md
 docs/SetMetricsRequest.md
 docs/SetMetricsRequestMetricsInner.md
 docs/SetScrapYieldRequest.md
@@ -122,6 +128,7 @@ oden/models/dashboard_execute_request.py
 oden/models/dashboard_execute_request_dashboard.py
 oden/models/dashboard_execute_result.py
 oden/models/dashboard_execute_result_range.py
+oden/models/delete_metric_group_request.py
 oden/models/delete_metrics_request.py
 oden/models/factory.py
 oden/models/generic_error.py
@@ -137,6 +144,8 @@ oden/models/maintenance_work_order.py
 oden/models/match.py
 oden/models/metric.py
 oden/models/metric_group.py
+oden/models/metric_group_label.py
+oden/models/metric_group_mapping.py
 oden/models/metric_type.py
 oden/models/oql_query.py
 oden/models/parameter_error.py
@@ -155,6 +164,9 @@ oden/models/search_maintenance_work_orders_request.py
 oden/models/search_metrics_request.py
 oden/models/search_metrics_request_machine.py
 oden/models/search_scrap_yield_request.py
+oden/models/set_metric_group_labels_request.py
+oden/models/set_metric_group_mappings_request.py
+oden/models/set_metric_group_request.py
 oden/models/set_metrics_request.py
 oden/models/set_metrics_request_metrics_inner.py
 oden/models/set_scrap_yield_request.py
@@ -196,6 +208,7 @@ test/test_dashboard_execute_request_dashboard.py
 test/test_dashboard_execute_result.py
 test/test_dashboard_execute_result_range.py
 test/test_dashboards_api.py
+test/test_delete_metric_group_request.py
 test/test_delete_metrics_request.py
 test/test_factory.py
 test/test_generic_error.py
@@ -214,6 +227,8 @@ test/test_maintenance_work_orders_api.py
 test/test_match.py
 test/test_metric.py
 test/test_metric_group.py
+test/test_metric_group_label.py
+test/test_metric_group_mapping.py
 test/test_metric_groups_api.py
 test/test_metric_type.py
 test/test_metrics_api.py
@@ -240,6 +255,9 @@ test/test_search_maintenance_work_orders_request.py
 test/test_search_metrics_request.py
 test/test_search_metrics_request_machine.py
 test/test_search_scrap_yield_request.py
+test/test_set_metric_group_labels_request.py
+test/test_set_metric_group_mappings_request.py
+test/test_set_metric_group_request.py
 test/test_set_metrics_request.py
 test/test_set_metrics_request_metrics_inner.py
 test/test_set_scrap_yield_request.py

@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 **description** | **str** |  | [optional] 
 **id** | **UUID** |  | [optional] 
 **unit_kind_of_quantity** | **str** |  | [optional] 
+**labels** | [**List[MetricGroupLabel]**](MetricGroupLabel.md) | The group&#39;s labels. Returned by search and by the metric group write endpoints; ignored on input.  | [optional] [readonly] 
 **match** | [**Match**](Match.md) |  | [optional] [default to Match.UNIQUE]
 
 ## Example

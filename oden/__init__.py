@@ -59,6 +59,7 @@ __all__ = [
     "DashboardExecuteRequestDashboard",
     "DashboardExecuteResult",
     "DashboardExecuteResultRange",
+    "DeleteMetricGroupRequest",
     "DeleteMetricsRequest",
     "Factory",
     "GenericError",
@@ -74,6 +75,8 @@ __all__ = [
     "Match",
     "Metric",
     "MetricGroup",
+    "MetricGroupLabel",
+    "MetricGroupMapping",
     "MetricType",
     "OQLQuery",
     "ParameterError",
@@ -92,6 +95,9 @@ __all__ = [
     "SearchMetricsRequest",
     "SearchMetricsRequestMachine",
     "SearchScrapYieldRequest",
+    "SetMetricGroupLabelsRequest",
+    "SetMetricGroupMappingsRequest",
+    "SetMetricGroupRequest",
     "SetMetricsRequest",
     "SetMetricsRequestMetricsInner",
     "SetScrapYieldRequest",
@@ -154,6 +160,7 @@ from oden.models.dashboard_execute_request import DashboardExecuteRequest as Das
 from oden.models.dashboard_execute_request_dashboard import DashboardExecuteRequestDashboard as DashboardExecuteRequestDashboard
 from oden.models.dashboard_execute_result import DashboardExecuteResult as DashboardExecuteResult
 from oden.models.dashboard_execute_result_range import DashboardExecuteResultRange as DashboardExecuteResultRange
+from oden.models.delete_metric_group_request import DeleteMetricGroupRequest as DeleteMetricGroupRequest
 from oden.models.delete_metrics_request import DeleteMetricsRequest as DeleteMetricsRequest
 from oden.models.factory import Factory as Factory
 from oden.models.generic_error import GenericError as GenericError
@@ -169,6 +176,8 @@ from oden.models.maintenance_work_order import MaintenanceWorkOrder as Maintenan
 from oden.models.match import Match as Match
 from oden.models.metric import Metric as Metric
 from oden.models.metric_group import MetricGroup as MetricGroup
+from oden.models.metric_group_label import MetricGroupLabel as MetricGroupLabel
+from oden.models.metric_group_mapping import MetricGroupMapping as MetricGroupMapping
 from oden.models.metric_type import MetricType as MetricType
 from oden.models.oql_query import OQLQuery as OQLQuery
 from oden.models.parameter_error import ParameterError as ParameterError
@@ -187,6 +196,9 @@ from oden.models.search_maintenance_work_orders_request import SearchMaintenance
 from oden.models.search_metrics_request import SearchMetricsRequest as SearchMetricsRequest
 from oden.models.search_metrics_request_machine import SearchMetricsRequestMachine as SearchMetricsRequestMachine
 from oden.models.search_scrap_yield_request import SearchScrapYieldRequest as SearchScrapYieldRequest
+from oden.models.set_metric_group_labels_request import SetMetricGroupLabelsRequest as SetMetricGroupLabelsRequest
+from oden.models.set_metric_group_mappings_request import SetMetricGroupMappingsRequest as SetMetricGroupMappingsRequest
+from oden.models.set_metric_group_request import SetMetricGroupRequest as SetMetricGroupRequest
 from oden.models.set_metrics_request import SetMetricsRequest as SetMetricsRequest
 from oden.models.set_metrics_request_metrics_inner import SetMetricsRequestMetricsInner as SetMetricsRequestMetricsInner
 from oden.models.set_scrap_yield_request import SetScrapYieldRequest as SetScrapYieldRequest

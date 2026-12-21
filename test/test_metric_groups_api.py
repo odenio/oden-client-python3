@@ -27,10 +27,45 @@ class TestMetricGroupsApi(unittest.TestCase):
     def tearDown(self) -> None:
         pass
 
+    def test_delete_metric_group(self) -> None:
+        """Test case for delete_metric_group
+
+        Delete a metric group
+        """
+        pass
+
+    def test_delete_metric_group_mappings(self) -> None:
+        """Test case for delete_metric_group_mappings
+
+        Unmap metrics from metric groups
+        """
+        pass
+
     def test_search_metric_groups(self) -> None:
         """Test case for search_metric_groups
 
         Search metric groups
+        """
+        pass
+
+    def test_set_metric_group(self) -> None:
+        """Test case for set_metric_group
+
+        Create or update a metric group
+        """
+        pass
+
+    def test_set_metric_group_labels(self) -> None:
+        """Test case for set_metric_group_labels
+
+        Replace a metric group's labels
+        """
+        pass
+
+    def test_set_metric_group_mappings(self) -> None:
+        """Test case for set_metric_group_mappings
+
+        Map metrics into metric groups
         """
         pass
 

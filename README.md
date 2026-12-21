@@ -206,7 +206,12 @@ Class | Method | HTTP request | Description
 *MaintenanceWorkOrdersApi* | [**delete_maintenance_work_order**](docs/MaintenanceWorkOrdersApi.md#delete_maintenance_work_order) | **POST** /v2/maintenance_work_order/delete | Delete a maintenance work order
 *MaintenanceWorkOrdersApi* | [**search_maintenance_work_orders**](docs/MaintenanceWorkOrdersApi.md#search_maintenance_work_orders) | **POST** /v2/maintenance_work_order/search | Search maintenance work orders
 *MaintenanceWorkOrdersApi* | [**set_maintenance_work_order**](docs/MaintenanceWorkOrdersApi.md#set_maintenance_work_order) | **POST** /v2/maintenance_work_order/set | Create or update a maintenance work order
+*MetricGroupsApi* | [**delete_metric_group**](docs/MetricGroupsApi.md#delete_metric_group) | **POST** /v2/metric_group/delete | Delete a metric group
+*MetricGroupsApi* | [**delete_metric_group_mappings**](docs/MetricGroupsApi.md#delete_metric_group_mappings) | **POST** /v2/metric_group_mappings/delete | Unmap metrics from metric groups
 *MetricGroupsApi* | [**search_metric_groups**](docs/MetricGroupsApi.md#search_metric_groups) | **POST** /v2/metric_group/search | Search metric groups
+*MetricGroupsApi* | [**set_metric_group**](docs/MetricGroupsApi.md#set_metric_group) | **POST** /v2/metric_group/set | Create or update a metric group
+*MetricGroupsApi* | [**set_metric_group_labels**](docs/MetricGroupsApi.md#set_metric_group_labels) | **POST** /v2/metric_group_labels/set | Replace a metric group&#39;s labels
+*MetricGroupsApi* | [**set_metric_group_mappings**](docs/MetricGroupsApi.md#set_metric_group_mappings) | **POST** /v2/metric_group_mappings/set | Map metrics into metric groups
 *MetricsApi* | [**delete_metrics**](docs/MetricsApi.md#delete_metrics) | **POST** /v2/metrics/delete | Delete raw metrics from a line
 *MetricsApi* | [**search_metrics**](docs/MetricsApi.md#search_metrics) | **POST** /v2/metrics/search | Search metrics on a line
 *MetricsApi* | [**set_metrics**](docs/MetricsApi.md#set_metrics) | **POST** /v2/metrics/set | Create or update raw metrics on a line
@@ -253,6 +258,7 @@ Class | Method | HTTP request | Description
  - [DashboardExecuteRequestDashboard](docs/DashboardExecuteRequestDashboard.md)
  - [DashboardExecuteResult](docs/DashboardExecuteResult.md)
  - [DashboardExecuteResultRange](docs/DashboardExecuteResultRange.md)
+ - [DeleteMetricGroupRequest](docs/DeleteMetricGroupRequest.md)
  - [DeleteMetricsRequest](docs/DeleteMetricsRequest.md)
  - [Factory](docs/Factory.md)
  - [GenericError](docs/GenericError.md)
@@ -268,6 +274,8 @@ Class | Method | HTTP request | Description
  - [Match](docs/Match.md)
  - [Metric](docs/Metric.md)
  - [MetricGroup](docs/MetricGroup.md)
+ - [MetricGroupLabel](docs/MetricGroupLabel.md)
+ - [MetricGroupMapping](docs/MetricGroupMapping.md)
  - [MetricType](docs/MetricType.md)
  - [OQLQuery](docs/OQLQuery.md)
  - [ParameterError](docs/ParameterError.md)
@@ -286,6 +294,9 @@ Class | Method | HTTP request | Description
  - [SearchMetricsRequest](docs/SearchMetricsRequest.md)
  - [SearchMetricsRequestMachine](docs/SearchMetricsRequestMachine.md)
  - [SearchScrapYieldRequest](docs/SearchScrapYieldRequest.md)
+ - [SetMetricGroupLabelsRequest](docs/SetMetricGroupLabelsRequest.md)
+ - [SetMetricGroupMappingsRequest](docs/SetMetricGroupMappingsRequest.md)
+ - [SetMetricGroupRequest](docs/SetMetricGroupRequest.md)
  - [SetMetricsRequest](docs/SetMetricsRequest.md)
  - [SetMetricsRequestMetricsInner](docs/SetMetricsRequestMetricsInner.md)
  - [SetScrapYieldRequest](docs/SetScrapYieldRequest.md)

@@ -31,6 +31,7 @@ from oden.models.dashboard_execute_request import DashboardExecuteRequest
 from oden.models.dashboard_execute_request_dashboard import DashboardExecuteRequestDashboard
 from oden.models.dashboard_execute_result import DashboardExecuteResult
 from oden.models.dashboard_execute_result_range import DashboardExecuteResultRange
+from oden.models.delete_metric_group_request import DeleteMetricGroupRequest
 from oden.models.delete_metrics_request import DeleteMetricsRequest
 from oden.models.factory import Factory
 from oden.models.generic_error import GenericError
@@ -46,6 +47,8 @@ from oden.models.maintenance_work_order import MaintenanceWorkOrder
 from oden.models.match import Match
 from oden.models.metric import Metric
 from oden.models.metric_group import MetricGroup
+from oden.models.metric_group_label import MetricGroupLabel
+from oden.models.metric_group_mapping import MetricGroupMapping
 from oden.models.metric_type import MetricType
 from oden.models.oql_query import OQLQuery
 from oden.models.parameter_error import ParameterError
@@ -64,6 +67,9 @@ from oden.models.search_maintenance_work_orders_request import SearchMaintenance
 from oden.models.search_metrics_request import SearchMetricsRequest
 from oden.models.search_metrics_request_machine import SearchMetricsRequestMachine
 from oden.models.search_scrap_yield_request import SearchScrapYieldRequest
+from oden.models.set_metric_group_labels_request import SetMetricGroupLabelsRequest
+from oden.models.set_metric_group_mappings_request import SetMetricGroupMappingsRequest
+from oden.models.set_metric_group_request import SetMetricGroupRequest
 from oden.models.set_metrics_request import SetMetricsRequest
 from oden.models.set_metrics_request_metrics_inner import SetMetricsRequestMetricsInner
 from oden.models.set_scrap_yield_request import SetScrapYieldRequest

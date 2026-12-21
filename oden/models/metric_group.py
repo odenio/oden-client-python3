@@ -18,10 +18,11 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from uuid import UUID
 from oden.models.match import Match
+from oden.models.metric_group_label import MetricGroupLabel
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -34,8 +35,9 @@ class MetricGroup(BaseModel):
     description: Optional[StrictStr] = None
     id: Optional[UUID] = None
     unit_kind_of_quantity: Optional[StrictStr] = None
+    labels: Optional[List[MetricGroupLabel]] = Field(default=None, description="The group's labels. Returned by search and by the metric group write endpoints; ignored on input. ")
     match: Optional[Match] = Match.UNIQUE
-    __properties: ClassVar[List[str]] = ["name", "description", "id", "unit_kind_of_quantity", "match"]
+    __properties: ClassVar[List[str]] = ["name", "description", "id", "unit_kind_of_quantity", "labels", "match"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -67,8 +69,10 @@ class MetricGroup(BaseModel):
         * `None` is only added to the output dict for nullable fields that
           were set at model initialization. Other fields with value `None`
           are ignored.
+        * OpenAPI `readOnly` fields are excluded.
         """
         excluded_fields: Set[str] = set([
+            "labels",
         ])
 
         _dict = self.model_dump(
@@ -76,6 +80,13 @@ class MetricGroup(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of each item in labels (list)
+        _items = []
+        if self.labels:
+            for _item_labels in self.labels:
+                if _item_labels:
+                    _items.append(_item_labels.to_dict())
+            _dict['labels'] = _items
         return _dict
 
     @classmethod
@@ -92,6 +103,7 @@ class MetricGroup(BaseModel):
             "description": obj.get("description"),
             "id": obj.get("id"),
             "unit_kind_of_quantity": obj.get("unit_kind_of_quantity"),
+            "labels": [MetricGroupLabel.from_dict(_item) for _item in obj["labels"]] if obj.get("labels") is not None else None,
             "match": obj.get("match") if obj.get("match") is not None else Match.UNIQUE
         })
         return _obj
