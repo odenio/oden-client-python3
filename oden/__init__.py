@@ -27,6 +27,7 @@ __all__ = [
     "MetricGroupsApi",
     "MetricsApi",
     "OQLApi",
+    "ProcessAIApi",
     "ProductAttributesApi",
     "ProductMappingsApi",
     "ProductsApi",
@@ -70,6 +71,7 @@ __all__ = [
     "Device",
     "Factory",
     "GenericError",
+    "GetProcessAiConfigRequest",
     "Interval",
     "IntervalBulkCreate",
     "IntervalBulkDelete",
@@ -91,6 +93,7 @@ __all__ = [
     "MetricType",
     "OQLQuery",
     "ParameterError",
+    "ProcessAIConfig",
     "Product",
     "ProductAttribute",
     "ProductMapping",
@@ -109,6 +112,7 @@ __all__ = [
     "SearchMaintenanceWorkOrdersRequest",
     "SearchMetricIntervalTypeMappingsRequest",
     "SearchMetricsRequest",
+    "SearchProcessAiConfigRevisionsRequest",
     "SearchScrapYieldRequest",
     "SearchWindowedMetricTemplateFunctionsRequest",
     "SetCalculatedMetricRequest",
@@ -127,6 +131,7 @@ __all__ = [
     "SetMetricsRequest",
     "SetMetricsRequestMetricsInner",
     "SetPerformanceTargetRequest",
+    "SetProcessAiConfigRequest",
     "SetScrapYieldRequest",
     "StateCategory",
     "StateCategoryDetail",
@@ -155,6 +160,7 @@ from oden.api.maintenance_work_orders_api import MaintenanceWorkOrdersApi as Mai
 from oden.api.metric_groups_api import MetricGroupsApi as MetricGroupsApi
 from oden.api.metrics_api import MetricsApi as MetricsApi
 from oden.api.oql_api import OQLApi as OQLApi
+from oden.api.process_ai_api import ProcessAIApi as ProcessAIApi
 from oden.api.product_attributes_api import ProductAttributesApi as ProductAttributesApi
 from oden.api.product_mappings_api import ProductMappingsApi as ProductMappingsApi
 from oden.api.products_api import ProductsApi as ProductsApi
@@ -202,6 +208,7 @@ from oden.models.delete_metrics_request import DeleteMetricsRequest as DeleteMet
 from oden.models.device import Device as Device
 from oden.models.factory import Factory as Factory
 from oden.models.generic_error import GenericError as GenericError
+from oden.models.get_process_ai_config_request import GetProcessAiConfigRequest as GetProcessAiConfigRequest
 from oden.models.interval import Interval as Interval
 from oden.models.interval_bulk_create import IntervalBulkCreate as IntervalBulkCreate
 from oden.models.interval_bulk_delete import IntervalBulkDelete as IntervalBulkDelete
@@ -223,6 +230,7 @@ from oden.models.metric_interval_type_mapping import MetricIntervalTypeMapping a
 from oden.models.metric_type import MetricType as MetricType
 from oden.models.oql_query import OQLQuery as OQLQuery
 from oden.models.parameter_error import ParameterError as ParameterError
+from oden.models.process_ai_config import ProcessAIConfig as ProcessAIConfig
 from oden.models.product import Product as Product
 from oden.models.product_attribute import ProductAttribute as ProductAttribute
 from oden.models.product_mapping import ProductMapping as ProductMapping
@@ -241,6 +249,7 @@ from oden.models.search_machines_request import SearchMachinesRequest as SearchM
 from oden.models.search_maintenance_work_orders_request import SearchMaintenanceWorkOrdersRequest as SearchMaintenanceWorkOrdersRequest
 from oden.models.search_metric_interval_type_mappings_request import SearchMetricIntervalTypeMappingsRequest as SearchMetricIntervalTypeMappingsRequest
 from oden.models.search_metrics_request import SearchMetricsRequest as SearchMetricsRequest
+from oden.models.search_process_ai_config_revisions_request import SearchProcessAiConfigRevisionsRequest as SearchProcessAiConfigRevisionsRequest
 from oden.models.search_scrap_yield_request import SearchScrapYieldRequest as SearchScrapYieldRequest
 from oden.models.search_windowed_metric_template_functions_request import SearchWindowedMetricTemplateFunctionsRequest as SearchWindowedMetricTemplateFunctionsRequest
 from oden.models.set_calculated_metric_request import SetCalculatedMetricRequest as SetCalculatedMetricRequest
@@ -259,6 +268,7 @@ from oden.models.set_metric_interval_type_mapping_request import SetMetricInterv
 from oden.models.set_metrics_request import SetMetricsRequest as SetMetricsRequest
 from oden.models.set_metrics_request_metrics_inner import SetMetricsRequestMetricsInner as SetMetricsRequestMetricsInner
 from oden.models.set_performance_target_request import SetPerformanceTargetRequest as SetPerformanceTargetRequest
+from oden.models.set_process_ai_config_request import SetProcessAiConfigRequest as SetProcessAiConfigRequest
 from oden.models.set_scrap_yield_request import SetScrapYieldRequest as SetScrapYieldRequest
 from oden.models.state_category import StateCategory as StateCategory
 from oden.models.state_category_detail import StateCategoryDetail as StateCategoryDetail

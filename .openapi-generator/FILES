@@ -32,6 +32,7 @@ docs/DeleteMetricsRequest.md
 docs/Device.md
 docs/Factory.md
 docs/GenericError.md
+docs/GetProcessAiConfigRequest.md
 docs/Interval.md
 docs/IntervalBulkCreate.md
 docs/IntervalBulkDelete.md
@@ -59,6 +60,8 @@ docs/MetricsApi.md
 docs/OQLApi.md
 docs/OQLQuery.md
 docs/ParameterError.md
+docs/ProcessAIApi.md
+docs/ProcessAIConfig.md
 docs/Product.md
 docs/ProductAttribute.md
 docs/ProductAttributesApi.md
@@ -82,6 +85,7 @@ docs/SearchMachinesRequest.md
 docs/SearchMaintenanceWorkOrdersRequest.md
 docs/SearchMetricIntervalTypeMappingsRequest.md
 docs/SearchMetricsRequest.md
+docs/SearchProcessAiConfigRevisionsRequest.md
 docs/SearchScrapYieldRequest.md
 docs/SearchWindowedMetricTemplateFunctionsRequest.md
 docs/SetCalculatedMetricRequest.md
@@ -100,6 +104,7 @@ docs/SetMetricIntervalTypeMappingRequest.md
 docs/SetMetricsRequest.md
 docs/SetMetricsRequestMetricsInner.md
 docs/SetPerformanceTargetRequest.md
+docs/SetProcessAiConfigRequest.md
 docs/SetScrapYieldRequest.md
 docs/StateCategory.md
 docs/StateCategoryDetail.md
@@ -131,6 +136,7 @@ oden/api/maintenance_work_orders_api.py
 oden/api/metric_groups_api.py
 oden/api/metrics_api.py
 oden/api/oql_api.py
+oden/api/process_ai_api.py
 oden/api/product_attributes_api.py
 oden/api/product_mappings_api.py
 oden/api/products_api.py
@@ -170,6 +176,7 @@ oden/models/delete_metrics_request.py
 oden/models/device.py
 oden/models/factory.py
 oden/models/generic_error.py
+oden/models/get_process_ai_config_request.py
 oden/models/interval.py
 oden/models/interval_bulk_create.py
 oden/models/interval_bulk_delete.py
@@ -191,6 +198,7 @@ oden/models/metric_interval_type_mapping.py
 oden/models/metric_type.py
 oden/models/oql_query.py
 oden/models/parameter_error.py
+oden/models/process_ai_config.py
 oden/models/product.py
 oden/models/product_attribute.py
 oden/models/product_mapping.py
@@ -209,6 +217,7 @@ oden/models/search_machines_request.py
 oden/models/search_maintenance_work_orders_request.py
 oden/models/search_metric_interval_type_mappings_request.py
 oden/models/search_metrics_request.py
+oden/models/search_process_ai_config_revisions_request.py
 oden/models/search_scrap_yield_request.py
 oden/models/search_windowed_metric_template_functions_request.py
 oden/models/set_calculated_metric_request.py
@@ -227,6 +236,7 @@ oden/models/set_metric_interval_type_mapping_request.py
 oden/models/set_metrics_request.py
 oden/models/set_metrics_request_metrics_inner.py
 oden/models/set_performance_target_request.py
+oden/models/set_process_ai_config_request.py
 oden/models/set_scrap_yield_request.py
 oden/models/state_category.py
 oden/models/state_category_detail.py
@@ -280,6 +290,7 @@ test/test_delete_metrics_request.py
 test/test_device.py
 test/test_factory.py
 test/test_generic_error.py
+test/test_get_process_ai_config_request.py
 test/test_interval.py
 test/test_interval_bulk_create.py
 test/test_interval_bulk_delete.py
@@ -307,6 +318,8 @@ test/test_metrics_api.py
 test/test_oql_api.py
 test/test_oql_query.py
 test/test_parameter_error.py
+test/test_process_ai_api.py
+test/test_process_ai_config.py
 test/test_product.py
 test/test_product_attribute.py
 test/test_product_attributes_api.py
@@ -330,6 +343,7 @@ test/test_search_machines_request.py
 test/test_search_maintenance_work_orders_request.py
 test/test_search_metric_interval_type_mappings_request.py
 test/test_search_metrics_request.py
+test/test_search_process_ai_config_revisions_request.py
 test/test_search_scrap_yield_request.py
 test/test_search_windowed_metric_template_functions_request.py
 test/test_set_calculated_metric_request.py
@@ -348,6 +362,7 @@ test/test_set_metric_interval_type_mapping_request.py
 test/test_set_metrics_request.py
 test/test_set_metrics_request_metrics_inner.py
 test/test_set_performance_target_request.py
+test/test_set_process_ai_config_request.py
 test/test_set_scrap_yield_request.py
 test/test_state_category.py
 test/test_state_category_detail.py
