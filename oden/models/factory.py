@@ -18,7 +18,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from uuid import UUID
 from oden.models.match import Match
@@ -34,8 +34,10 @@ class Factory(BaseModel):
     name: Optional[StrictStr] = None
     secondary_name: Optional[StrictStr] = None
     timezone: Optional[StrictStr] = None
+    organization_id: Optional[UUID] = None
+    visible: Optional[StrictBool] = Field(default=None, description="Hidden factories are kept but not shown to users.")
     match: Optional[Match] = Match.UNIQUE
-    __properties: ClassVar[List[str]] = ["id", "name", "secondary_name", "timezone", "match"]
+    __properties: ClassVar[List[str]] = ["id", "name", "secondary_name", "timezone", "organization_id", "visible", "match"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -67,8 +69,10 @@ class Factory(BaseModel):
         * `None` is only added to the output dict for nullable fields that
           were set at model initialization. Other fields with value `None`
           are ignored.
+        * OpenAPI `readOnly` fields are excluded.
         """
         excluded_fields: Set[str] = set([
+            "organization_id",
         ])
 
         _dict = self.model_dump(
@@ -97,6 +101,8 @@ class Factory(BaseModel):
             "name": obj.get("name"),
             "secondary_name": obj.get("secondary_name"),
             "timezone": obj.get("timezone"),
+            "organization_id": obj.get("organization_id"),
+            "visible": obj.get("visible"),
             "match": obj.get("match") if obj.get("match") is not None else Match.UNIQUE
         })
         return _obj

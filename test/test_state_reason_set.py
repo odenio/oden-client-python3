@@ -46,7 +46,13 @@ class TestStateReasonSet(unittest.TestCase):
                             name = '', 
                             secondary_name = '', 
                             timezone = '', 
+                            organization_id = '', 
+                            visible = True, 
                             match = 'unique', ), 
+                        visible = True, 
+                        workflow_runs = 'false', 
+                        workflow_batches = 'false', 
+                        workflow_states = 'false', 
                         match = 'unique', )
                     ],
                 category = oden.models.state_category.StateCategory(
@@ -67,7 +73,13 @@ class TestStateReasonSet(unittest.TestCase):
                             name = '', 
                             secondary_name = '', 
                             timezone = '', 
+                            organization_id = '', 
+                            visible = True, 
                             match = 'unique', ), 
+                        visible = True, 
+                        workflow_runs = 'false', 
+                        workflow_batches = 'false', 
+                        workflow_states = 'false', 
                         match = 'unique', )
                     ],
                 category = oden.models.state_category.StateCategory(

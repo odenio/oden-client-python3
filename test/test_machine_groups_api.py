@@ -27,6 +27,13 @@ class TestMachineGroupsApi(unittest.TestCase):
     def tearDown(self) -> None:
         pass
 
+    def test_search_devices(self) -> None:
+        """Test case for search_devices
+
+        Search devices
+        """
+        pass
+
     def test_search_factories(self) -> None:
         """Test case for search_factories
 
@@ -38,6 +45,41 @@ class TestMachineGroupsApi(unittest.TestCase):
         """Test case for search_lines
 
         Search production lines
+        """
+        pass
+
+    def test_search_machines(self) -> None:
+        """Test case for search_machines
+
+        List the machines on a line
+        """
+        pass
+
+    def test_set_device(self) -> None:
+        """Test case for set_device
+
+        Create or update a device
+        """
+        pass
+
+    def test_set_factory(self) -> None:
+        """Test case for set_factory
+
+        Create or update a factory
+        """
+        pass
+
+    def test_set_line(self) -> None:
+        """Test case for set_line
+
+        Create or update a production line
+        """
+        pass
+
+    def test_set_machine(self) -> None:
+        """Test case for set_machine
+
+        Create or update a machine on a line
         """
         pass
 

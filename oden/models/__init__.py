@@ -33,6 +33,7 @@ from oden.models.dashboard_execute_result import DashboardExecuteResult
 from oden.models.dashboard_execute_result_range import DashboardExecuteResultRange
 from oden.models.delete_metric_group_request import DeleteMetricGroupRequest
 from oden.models.delete_metrics_request import DeleteMetricsRequest
+from oden.models.device import Device
 from oden.models.factory import Factory
 from oden.models.generic_error import GenericError
 from oden.models.interval import Interval
@@ -43,6 +44,7 @@ from oden.models.interval_metadata import IntervalMetadata
 from oden.models.interval_type import IntervalType
 from oden.models.interval_type_set import IntervalTypeSet
 from oden.models.line import Line
+from oden.models.machine import Machine
 from oden.models.maintenance_work_order import MaintenanceWorkOrder
 from oden.models.match import Match
 from oden.models.metric import Metric
@@ -60,13 +62,19 @@ from oden.models.quality_test import QualityTest
 from oden.models.run_metadata import RunMetadata
 from oden.models.scrap_yield_data import ScrapYieldData
 from oden.models.scrap_yield_schema import ScrapYieldSchema
+from oden.models.search_devices_request import SearchDevicesRequest
 from oden.models.search_lines400_response import SearchLines400Response
 from oden.models.search_lines409_response import SearchLines409Response
 from oden.models.search_lines500_response import SearchLines500Response
+from oden.models.search_machines_request import SearchMachinesRequest
 from oden.models.search_maintenance_work_orders_request import SearchMaintenanceWorkOrdersRequest
 from oden.models.search_metrics_request import SearchMetricsRequest
 from oden.models.search_metrics_request_machine import SearchMetricsRequestMachine
 from oden.models.search_scrap_yield_request import SearchScrapYieldRequest
+from oden.models.set_device_request import SetDeviceRequest
+from oden.models.set_factory_request import SetFactoryRequest
+from oden.models.set_line_request import SetLineRequest
+from oden.models.set_machine_request import SetMachineRequest
 from oden.models.set_metric_group_labels_request import SetMetricGroupLabelsRequest
 from oden.models.set_metric_group_mappings_request import SetMetricGroupMappingsRequest
 from oden.models.set_metric_group_request import SetMetricGroupRequest
@@ -85,4 +93,5 @@ from oden.models.state_reason_search import StateReasonSearch
 from oden.models.state_reason_set import StateReasonSet
 from oden.models.target import Target
 from oden.models.unit import Unit
+from oden.models.workflow_mode import WorkflowMode
 

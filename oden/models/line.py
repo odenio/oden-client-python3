@@ -18,11 +18,12 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from uuid import UUID
 from oden.models.factory import Factory
 from oden.models.match import Match
+from oden.models.workflow_mode import WorkflowMode
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -35,8 +36,12 @@ class Line(BaseModel):
     name: Optional[StrictStr] = None
     secondary_name: Optional[StrictStr] = None
     factory: Optional[Factory] = None
+    visible: Optional[StrictBool] = Field(default=None, description="Hidden lines are kept but not shown to users.")
+    workflow_runs: Optional[WorkflowMode] = None
+    workflow_batches: Optional[WorkflowMode] = None
+    workflow_states: Optional[WorkflowMode] = None
     match: Optional[Match] = Match.UNIQUE
-    __properties: ClassVar[List[str]] = ["id", "name", "secondary_name", "factory", "match"]
+    __properties: ClassVar[List[str]] = ["id", "name", "secondary_name", "factory", "visible", "workflow_runs", "workflow_batches", "workflow_states", "match"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -96,6 +101,10 @@ class Line(BaseModel):
             "name": obj.get("name"),
             "secondary_name": obj.get("secondary_name"),
             "factory": Factory.from_dict(obj["factory"]) if obj.get("factory") is not None else None,
+            "visible": obj.get("visible"),
+            "workflow_runs": obj.get("workflow_runs"),
+            "workflow_batches": obj.get("workflow_batches"),
+            "workflow_states": obj.get("workflow_states"),
             "match": obj.get("match") if obj.get("match") is not None else Match.UNIQUE
         })
         return _obj

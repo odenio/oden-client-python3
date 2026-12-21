@@ -45,6 +45,8 @@ class TestScrapYieldData(unittest.TestCase):
                         name = '', 
                         secondary_name = '', 
                         timezone = '', 
+                        organization_id = '', 
+                        visible = True, 
                         match = 'unique', ), 
                     scrap_conversion_factor = 1.337, 
                     scrap_unit = oden.models.unit.Unit(

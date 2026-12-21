@@ -10,6 +10,8 @@ Name | Type | Description | Notes
 **name** | **str** |  | [optional] 
 **secondary_name** | **str** |  | [optional] 
 **timezone** | **str** |  | [optional] 
+**organization_id** | **UUID** |  | [optional] [readonly] 
+**visible** | **bool** | Hidden factories are kept but not shown to users. | [optional] 
 **match** | [**Match**](Match.md) |  | [optional] [default to Match.UNIQUE]
 
 ## Example

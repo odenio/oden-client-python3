@@ -48,7 +48,13 @@ class TestBulkDeleteQualityTestsRequest(unittest.TestCase):
                         name = '', 
                         secondary_name = '', 
                         timezone = '', 
+                        organization_id = '', 
+                        visible = True, 
                         match = 'unique', ), 
+                    visible = True, 
+                    workflow_runs = 'false', 
+                    workflow_batches = 'false', 
+                    workflow_states = 'false', 
                     match = 'unique', ),
                 start_time = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
                 end_time = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f')

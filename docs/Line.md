@@ -10,6 +10,10 @@ Name | Type | Description | Notes
 **name** | **str** |  | [optional] 
 **secondary_name** | **str** |  | [optional] 
 **factory** | [**Factory**](Factory.md) |  | [optional] 
+**visible** | **bool** | Hidden lines are kept but not shown to users. | [optional] 
+**workflow_runs** | [**WorkflowMode**](WorkflowMode.md) |  | [optional] 
+**workflow_batches** | [**WorkflowMode**](WorkflowMode.md) |  | [optional] 
+**workflow_states** | [**WorkflowMode**](WorkflowMode.md) |  | [optional] 
 **match** | [**Match**](Match.md) |  | [optional] [default to Match.UNIQUE]
 
 ## Example

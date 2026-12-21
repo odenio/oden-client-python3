@@ -49,7 +49,13 @@ class TestMetric(unittest.TestCase):
                         name = '', 
                         secondary_name = '', 
                         timezone = '', 
+                        organization_id = '', 
+                        visible = True, 
                         match = 'unique', ), 
+                    visible = True, 
+                    workflow_runs = 'false', 
+                    workflow_batches = 'false', 
+                    workflow_states = 'false', 
                     match = 'unique', ),
                 machine = oden.models.search_metrics_request_machine.search_metrics_request_machine(
                     id = '', 

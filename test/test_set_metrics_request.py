@@ -45,7 +45,13 @@ class TestSetMetricsRequest(unittest.TestCase):
                         name = '', 
                         secondary_name = '', 
                         timezone = '', 
+                        organization_id = '', 
+                        visible = True, 
                         match = 'unique', ), 
+                    visible = True, 
+                    workflow_runs = 'false', 
+                    workflow_batches = 'false', 
+                    workflow_states = 'false', 
                     match = 'unique', ),
                 metrics = [
                     oden.models.set_metrics_request_metrics_inner.set_metrics_request_metrics_inner(
@@ -75,7 +81,13 @@ class TestSetMetricsRequest(unittest.TestCase):
                         name = '', 
                         secondary_name = '', 
                         timezone = '', 
+                        organization_id = '', 
+                        visible = True, 
                         match = 'unique', ), 
+                    visible = True, 
+                    workflow_runs = 'false', 
+                    workflow_batches = 'false', 
+                    workflow_states = 'false', 
                     match = 'unique', ),
                 metrics = [
                     oden.models.set_metrics_request_metrics_inner.set_metrics_request_metrics_inner(

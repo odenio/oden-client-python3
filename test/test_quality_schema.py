@@ -42,6 +42,8 @@ class TestQualitySchema(unittest.TestCase):
                     name = '', 
                     secondary_name = '', 
                     timezone = '', 
+                    organization_id = '', 
+                    visible = True, 
                     match = 'unique', ),
                 var_schema = '',
                 description = '',

@@ -201,8 +201,14 @@ Class | Method | HTTP request | Description
 *IntervalsApi* | [**set_interval**](docs/IntervalsApi.md#set_interval) | **POST** /v2/interval/set | Create or update an interval
 *IntervalsApi* | [**set_interval_type**](docs/IntervalsApi.md#set_interval_type) | **POST** /v2/interval_type/set | Create or update a custom interval type
 *IntervalsApi* | [**update_interval**](docs/IntervalsApi.md#update_interval) | **POST** /v2/interval/update | Update an interval
+*MachineGroupsApi* | [**search_devices**](docs/MachineGroupsApi.md#search_devices) | **POST** /v2/device/search | Search devices
 *MachineGroupsApi* | [**search_factories**](docs/MachineGroupsApi.md#search_factories) | **POST** /v2/factory/search | Search factories
 *MachineGroupsApi* | [**search_lines**](docs/MachineGroupsApi.md#search_lines) | **POST** /v2/line/search | Search production lines
+*MachineGroupsApi* | [**search_machines**](docs/MachineGroupsApi.md#search_machines) | **POST** /v2/machine/search | List the machines on a line
+*MachineGroupsApi* | [**set_device**](docs/MachineGroupsApi.md#set_device) | **POST** /v2/device/set | Create or update a device
+*MachineGroupsApi* | [**set_factory**](docs/MachineGroupsApi.md#set_factory) | **POST** /v2/factory/set | Create or update a factory
+*MachineGroupsApi* | [**set_line**](docs/MachineGroupsApi.md#set_line) | **POST** /v2/line/set | Create or update a production line
+*MachineGroupsApi* | [**set_machine**](docs/MachineGroupsApi.md#set_machine) | **POST** /v2/machine/set | Create or update a machine on a line
 *MaintenanceWorkOrdersApi* | [**delete_maintenance_work_order**](docs/MaintenanceWorkOrdersApi.md#delete_maintenance_work_order) | **POST** /v2/maintenance_work_order/delete | Delete a maintenance work order
 *MaintenanceWorkOrdersApi* | [**search_maintenance_work_orders**](docs/MaintenanceWorkOrdersApi.md#search_maintenance_work_orders) | **POST** /v2/maintenance_work_order/search | Search maintenance work orders
 *MaintenanceWorkOrdersApi* | [**set_maintenance_work_order**](docs/MaintenanceWorkOrdersApi.md#set_maintenance_work_order) | **POST** /v2/maintenance_work_order/set | Create or update a maintenance work order
@@ -260,6 +266,7 @@ Class | Method | HTTP request | Description
  - [DashboardExecuteResultRange](docs/DashboardExecuteResultRange.md)
  - [DeleteMetricGroupRequest](docs/DeleteMetricGroupRequest.md)
  - [DeleteMetricsRequest](docs/DeleteMetricsRequest.md)
+ - [Device](docs/Device.md)
  - [Factory](docs/Factory.md)
  - [GenericError](docs/GenericError.md)
  - [Interval](docs/Interval.md)
@@ -270,6 +277,7 @@ Class | Method | HTTP request | Description
  - [IntervalType](docs/IntervalType.md)
  - [IntervalTypeSet](docs/IntervalTypeSet.md)
  - [Line](docs/Line.md)
+ - [Machine](docs/Machine.md)
  - [MaintenanceWorkOrder](docs/MaintenanceWorkOrder.md)
  - [Match](docs/Match.md)
  - [Metric](docs/Metric.md)
@@ -287,13 +295,19 @@ Class | Method | HTTP request | Description
  - [RunMetadata](docs/RunMetadata.md)
  - [ScrapYieldData](docs/ScrapYieldData.md)
  - [ScrapYieldSchema](docs/ScrapYieldSchema.md)
+ - [SearchDevicesRequest](docs/SearchDevicesRequest.md)
  - [SearchLines400Response](docs/SearchLines400Response.md)
  - [SearchLines409Response](docs/SearchLines409Response.md)
  - [SearchLines500Response](docs/SearchLines500Response.md)
+ - [SearchMachinesRequest](docs/SearchMachinesRequest.md)
  - [SearchMaintenanceWorkOrdersRequest](docs/SearchMaintenanceWorkOrdersRequest.md)
  - [SearchMetricsRequest](docs/SearchMetricsRequest.md)
  - [SearchMetricsRequestMachine](docs/SearchMetricsRequestMachine.md)
  - [SearchScrapYieldRequest](docs/SearchScrapYieldRequest.md)
+ - [SetDeviceRequest](docs/SetDeviceRequest.md)
+ - [SetFactoryRequest](docs/SetFactoryRequest.md)
+ - [SetLineRequest](docs/SetLineRequest.md)
+ - [SetMachineRequest](docs/SetMachineRequest.md)
  - [SetMetricGroupLabelsRequest](docs/SetMetricGroupLabelsRequest.md)
  - [SetMetricGroupMappingsRequest](docs/SetMetricGroupMappingsRequest.md)
  - [SetMetricGroupRequest](docs/SetMetricGroupRequest.md)
@@ -312,6 +326,7 @@ Class | Method | HTTP request | Description
  - [StateReasonSet](docs/StateReasonSet.md)
  - [Target](docs/Target.md)
  - [Unit](docs/Unit.md)
+ - [WorkflowMode](docs/WorkflowMode.md)
 
 
 <a id="documentation-for-authorization"></a>
