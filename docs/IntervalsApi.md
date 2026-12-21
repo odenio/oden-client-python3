@@ -9,10 +9,15 @@ Method | HTTP request | Description
 [**bulk_update_intervals**](IntervalsApi.md#bulk_update_intervals) | **POST** /v2/intervals/update | Update a set of intervals
 [**delete_interval**](IntervalsApi.md#delete_interval) | **POST** /v2/interval/delete | Delete an interval
 [**delete_interval_type**](IntervalsApi.md#delete_interval_type) | **POST** /v2/interval_type/delete | Delete a custom interval type
+[**delete_metric_interval_type_mapping**](IntervalsApi.md#delete_metric_interval_type_mapping) | **POST** /v2/metric_interval_type_mapping/delete | Unmap a metric from its custom interval type
+[**search_interval_type_line_workflows**](IntervalsApi.md#search_interval_type_line_workflows) | **POST** /v2/interval_type_line_workflows/search | Search per-line workflows of custom interval types
 [**search_interval_types**](IntervalsApi.md#search_interval_types) | **POST** /v2/interval_type/search | Search interval types
 [**search_intervals**](IntervalsApi.md#search_intervals) | **POST** /v2/interval/search | Search intervals on a line
+[**search_metric_interval_type_mappings**](IntervalsApi.md#search_metric_interval_type_mappings) | **POST** /v2/metric_interval_type_mapping/search | Search metric to custom interval type mappings
 [**set_interval**](IntervalsApi.md#set_interval) | **POST** /v2/interval/set | Create or update an interval
 [**set_interval_type**](IntervalsApi.md#set_interval_type) | **POST** /v2/interval_type/set | Create or update a custom interval type
+[**set_interval_type_line_workflows**](IntervalsApi.md#set_interval_type_line_workflows) | **POST** /v2/interval_type_line_workflows/set | Set per-line workflows of a custom interval type
+[**set_metric_interval_type_mapping**](IntervalsApi.md#set_metric_interval_type_mapping) | **POST** /v2/metric_interval_type_mapping/set | Map a metric to a custom interval type
 [**update_interval**](IntervalsApi.md#update_interval) | **POST** /v2/interval/update | Update an interval
 
 
@@ -482,6 +487,192 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **delete_metric_interval_type_mapping**
+> MetricIntervalTypeMapping delete_metric_interval_type_mapping(delete_metric_interval_type_mapping_request)
+
+Unmap a metric from its custom interval type
+
+Stop a metric from feeding its custom interval type. `metric_id` is required; returns 404 if the metric
+has no mapping.
+
+If no other metric on the same line still feeds that type, the type's workflow on the line is removed
+too (it would no longer produce intervals); otherwise it is kept. The response's `workflow_type` is the
+workflow left on the line (`NONE` when removed). Requires an organization admin and write permission on
+the metric's line.
+
+
+### Example
+
+* Api Key Authentication (APIKeyAuth):
+
+```python
+import oden
+from oden.models.delete_metric_interval_type_mapping_request import DeleteMetricIntervalTypeMappingRequest
+from oden.models.metric_interval_type_mapping import MetricIntervalTypeMapping
+from oden.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://api.oden.app
+# See configuration.py for a list of all supported configuration parameters.
+configuration = oden.Configuration(
+    host = "https://api.oden.app"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: APIKeyAuth
+configuration.api_key['APIKeyAuth'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['APIKeyAuth'] = 'Bearer'
+
+# Enter a context with an instance of the API client
+with oden.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = oden.IntervalsApi(api_client)
+    delete_metric_interval_type_mapping_request = {"metric_id":"9a1c7e0e-3f55-4b8e-9d6f-2c4b8f1e7a20"} # DeleteMetricIntervalTypeMappingRequest | 
+
+    try:
+        # Unmap a metric from its custom interval type
+        api_response = api_instance.delete_metric_interval_type_mapping(delete_metric_interval_type_mapping_request)
+        print("The response of IntervalsApi->delete_metric_interval_type_mapping:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling IntervalsApi->delete_metric_interval_type_mapping: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **delete_metric_interval_type_mapping_request** | [**DeleteMetricIntervalTypeMappingRequest**](DeleteMetricIntervalTypeMappingRequest.md)|  | 
+
+### Return type
+
+[**MetricIntervalTypeMapping**](MetricIntervalTypeMapping.md)
+
+### Authorization
+
+[APIKeyAuth](../README.md#APIKeyAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | The removed mapping. |  -  |
+**400** | The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed \&quot;Unimplemented:\&quot;).  |  -  |
+**401** | User has provided either no credentials or invalid credentials |  -  |
+**404** | Entity not found |  -  |
+**500** | An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.  |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **search_interval_type_line_workflows**
+> List[IntervalTypeLineWorkflow] search_interval_type_line_workflows(search_interval_type_line_workflows_request)
+
+Search per-line workflows of custom interval types
+
+List the per-line workflow (`AUTO`, `MANUAL`, or `OFF`) configured for custom interval types.
+
+Scope the search with either `lines` (one or more lines, by id or by name plus factory) or `factory`
+(every line in that factory). One of the two is required. Add `interval_type` (id or name, as returned
+by `search_interval_types`) to only return workflows of that type.
+
+Only lines that have a workflow configured are returned; a line with no entry has no workflow for that
+type. Built-in interval types (RUN, BATCH, STATE) do not use these workflows and are rejected as a filter.
+
+Requires read permission on every requested line (or on the factory).
+
+
+### Example
+
+* Api Key Authentication (APIKeyAuth):
+
+```python
+import oden
+from oden.models.interval_type_line_workflow import IntervalTypeLineWorkflow
+from oden.models.search_interval_type_line_workflows_request import SearchIntervalTypeLineWorkflowsRequest
+from oden.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://api.oden.app
+# See configuration.py for a list of all supported configuration parameters.
+configuration = oden.Configuration(
+    host = "https://api.oden.app"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: APIKeyAuth
+configuration.api_key['APIKeyAuth'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['APIKeyAuth'] = 'Bearer'
+
+# Enter a context with an instance of the API client
+with oden.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = oden.IntervalsApi(api_client)
+    search_interval_type_line_workflows_request = {"interval_type":{"name":"scrap"},"lines":[{"id":"2fc8b5e5-fb88-48a7-9c35-4a763206608c"}]} # SearchIntervalTypeLineWorkflowsRequest | 
+
+    try:
+        # Search per-line workflows of custom interval types
+        api_response = api_instance.search_interval_type_line_workflows(search_interval_type_line_workflows_request)
+        print("The response of IntervalsApi->search_interval_type_line_workflows:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling IntervalsApi->search_interval_type_line_workflows: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **search_interval_type_line_workflows_request** | [**SearchIntervalTypeLineWorkflowsRequest**](SearchIntervalTypeLineWorkflowsRequest.md)|  | 
+
+### Return type
+
+[**List[IntervalTypeLineWorkflow]**](IntervalTypeLineWorkflow.md)
+
+### Authorization
+
+[APIKeyAuth](../README.md#APIKeyAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | The configured workflows. |  -  |
+**400** | The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed \&quot;Unimplemented:\&quot;).  |  -  |
+**401** | User has provided either no credentials or invalid credentials |  -  |
+**404** | Entity not found |  -  |
+**409** | A {match: \&quot;unique\&quot;} was requested, but multiple entities matched the search parameters.  |  -  |
+**500** | An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.  |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **search_interval_types**
 > List[IntervalType] search_interval_types(interval_type)
 
@@ -675,6 +866,99 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **search_metric_interval_type_mappings**
+> List[MetricIntervalTypeMapping] search_metric_interval_type_mappings(search_metric_interval_type_mappings_request)
+
+Search metric to custom interval type mappings
+
+List the metrics that feed custom interval types. A mapped metric's values become intervals of the
+mapped type on the metric's line (when the type's workflow on that line is `AUTO`).
+
+Scope the search with `metric_id`, `lines`, or `factory`; at least one is required. Add `interval_type`
+(id or name) to only return mappings to that type. Each result includes the type's current workflow on
+the metric's line (`NONE` if there is none, in which case the mapping produces no intervals).
+
+Requires read permission on the lines (or factory) searched.
+
+
+### Example
+
+* Api Key Authentication (APIKeyAuth):
+
+```python
+import oden
+from oden.models.metric_interval_type_mapping import MetricIntervalTypeMapping
+from oden.models.search_metric_interval_type_mappings_request import SearchMetricIntervalTypeMappingsRequest
+from oden.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://api.oden.app
+# See configuration.py for a list of all supported configuration parameters.
+configuration = oden.Configuration(
+    host = "https://api.oden.app"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: APIKeyAuth
+configuration.api_key['APIKeyAuth'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['APIKeyAuth'] = 'Bearer'
+
+# Enter a context with an instance of the API client
+with oden.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = oden.IntervalsApi(api_client)
+    search_metric_interval_type_mappings_request = {"metric_id":"9a1c7e0e-3f55-4b8e-9d6f-2c4b8f1e7a20"} # SearchMetricIntervalTypeMappingsRequest | 
+
+    try:
+        # Search metric to custom interval type mappings
+        api_response = api_instance.search_metric_interval_type_mappings(search_metric_interval_type_mappings_request)
+        print("The response of IntervalsApi->search_metric_interval_type_mappings:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling IntervalsApi->search_metric_interval_type_mappings: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **search_metric_interval_type_mappings_request** | [**SearchMetricIntervalTypeMappingsRequest**](SearchMetricIntervalTypeMappingsRequest.md)|  | 
+
+### Return type
+
+[**List[MetricIntervalTypeMapping]**](MetricIntervalTypeMapping.md)
+
+### Authorization
+
+[APIKeyAuth](../README.md#APIKeyAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | The matching mappings. |  -  |
+**400** | The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed \&quot;Unimplemented:\&quot;).  |  -  |
+**401** | User has provided either no credentials or invalid credentials |  -  |
+**404** | Entity not found |  -  |
+**409** | A {match: \&quot;unique\&quot;} was requested, but multiple entities matched the search parameters.  |  -  |
+**500** | An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.  |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **set_interval**
 > List[Interval] set_interval(interval)
 
@@ -864,6 +1148,207 @@ Name | Type | Description  | Notes
 **401** | User has provided either no credentials or invalid credentials |  -  |
 **403** | User has provided valid credentials but is not authorized to access the entity  |  -  |
 **404** | Entity not found |  -  |
+**500** | An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.  |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **set_interval_type_line_workflows**
+> List[IntervalTypeLineWorkflow] set_interval_type_line_workflows(set_interval_type_line_workflows_request)
+
+Set per-line workflows of a custom interval type
+
+Set the workflow of one custom interval type on one or more lines. `interval_type` (id or name) and
+`workflows` (at least one `{line, workflow_type}` entry) are required.
+
+`workflow_type` is the desired state on that line:
+- `AUTO`: intervals of this type are generated automatically (from a mapped metric; see
+  `set_metric_interval_type_mapping`).
+- `MANUAL`: intervals are entered by operators.
+- `OFF`: the type is disabled on the line but its workflow row is kept.
+- `NONE`: remove the workflow from the line entirely.
+
+Idempotent: a line already in the requested state is left untouched. Lines not listed are not changed.
+A line may appear only once. If the interval type has never been used on a line's factory, it is
+registered on that factory first (that requires the type to already be registered on another factory of
+the organization; types that exist only through `set_interval_type` cannot be configured per line yet
+and return 400). All changes are applied in one transaction.
+
+Built-in interval types (RUN, BATCH, STATE) are rejected. Requires an organization admin and write
+permission on every listed line. Returns one entry per requested line, in request order, with the
+resulting workflow (`NONE` for removed).
+
+
+### Example
+
+* Api Key Authentication (APIKeyAuth):
+
+```python
+import oden
+from oden.models.interval_type_line_workflow import IntervalTypeLineWorkflow
+from oden.models.set_interval_type_line_workflows_request import SetIntervalTypeLineWorkflowsRequest
+from oden.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://api.oden.app
+# See configuration.py for a list of all supported configuration parameters.
+configuration = oden.Configuration(
+    host = "https://api.oden.app"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: APIKeyAuth
+configuration.api_key['APIKeyAuth'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['APIKeyAuth'] = 'Bearer'
+
+# Enter a context with an instance of the API client
+with oden.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = oden.IntervalsApi(api_client)
+    set_interval_type_line_workflows_request = {"interval_type":{"name":"scrap"},"workflows":[{"line":{"id":"2fc8b5e5-fb88-48a7-9c35-4a763206608c"},"workflow_type":"AUTO"},{"line":{"name":"Line 2","factory":{"name":"Plant 1"}},"workflow_type":"MANUAL"}]} # SetIntervalTypeLineWorkflowsRequest | 
+
+    try:
+        # Set per-line workflows of a custom interval type
+        api_response = api_instance.set_interval_type_line_workflows(set_interval_type_line_workflows_request)
+        print("The response of IntervalsApi->set_interval_type_line_workflows:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling IntervalsApi->set_interval_type_line_workflows: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **set_interval_type_line_workflows_request** | [**SetIntervalTypeLineWorkflowsRequest**](SetIntervalTypeLineWorkflowsRequest.md)|  | 
+
+### Return type
+
+[**List[IntervalTypeLineWorkflow]**](IntervalTypeLineWorkflow.md)
+
+### Authorization
+
+[APIKeyAuth](../README.md#APIKeyAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | The resulting workflow on every requested line. |  -  |
+**400** | The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed \&quot;Unimplemented:\&quot;).  |  -  |
+**401** | User has provided either no credentials or invalid credentials |  -  |
+**404** | Entity not found |  -  |
+**409** | A {match: \&quot;unique\&quot;} was requested, but multiple entities matched the search parameters.  |  -  |
+**500** | An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.  |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **set_metric_interval_type_mapping**
+> MetricIntervalTypeMapping set_metric_interval_type_mapping(set_metric_interval_type_mapping_request)
+
+Map a metric to a custom interval type
+
+Make a metric feed a custom interval type on the metric's line. `metric_id` and `interval_type`
+(id or name) are required. A metric feeds at most one type: mapping it again to a different type
+replaces the previous mapping, and mapping it to the type it already feeds changes nothing.
+
+Because a mapping only produces intervals when the type's workflow on the line is `AUTO`, this also sets
+that workflow to `AUTO` on the metric's line (creating it, or switching it from `MANUAL`/`OFF`). The
+workflow of a previously mapped type is left as it was. If the type has never been used on the line's
+factory it is registered there first (same rule as `set_interval_type_line_workflows`). All changes are
+applied in one transaction.
+
+Built-in interval types (RUN, BATCH, STATE) are rejected. The metric and the interval type must belong to
+the caller's organization. Requires an organization admin and write permission on the metric's line.
+
+
+### Example
+
+* Api Key Authentication (APIKeyAuth):
+
+```python
+import oden
+from oden.models.metric_interval_type_mapping import MetricIntervalTypeMapping
+from oden.models.set_metric_interval_type_mapping_request import SetMetricIntervalTypeMappingRequest
+from oden.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://api.oden.app
+# See configuration.py for a list of all supported configuration parameters.
+configuration = oden.Configuration(
+    host = "https://api.oden.app"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: APIKeyAuth
+configuration.api_key['APIKeyAuth'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['APIKeyAuth'] = 'Bearer'
+
+# Enter a context with an instance of the API client
+with oden.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = oden.IntervalsApi(api_client)
+    set_metric_interval_type_mapping_request = {"metric_id":"9a1c7e0e-3f55-4b8e-9d6f-2c4b8f1e7a20","interval_type":{"name":"scrap"}} # SetMetricIntervalTypeMappingRequest | 
+
+    try:
+        # Map a metric to a custom interval type
+        api_response = api_instance.set_metric_interval_type_mapping(set_metric_interval_type_mapping_request)
+        print("The response of IntervalsApi->set_metric_interval_type_mapping:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling IntervalsApi->set_metric_interval_type_mapping: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **set_metric_interval_type_mapping_request** | [**SetMetricIntervalTypeMappingRequest**](SetMetricIntervalTypeMappingRequest.md)|  | 
+
+### Return type
+
+[**MetricIntervalTypeMapping**](MetricIntervalTypeMapping.md)
+
+### Authorization
+
+[APIKeyAuth](../README.md#APIKeyAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | The mapping after set. |  -  |
+**400** | The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed \&quot;Unimplemented:\&quot;).  |  -  |
+**401** | User has provided either no credentials or invalid credentials |  -  |
+**404** | Entity not found |  -  |
+**409** | A {match: \&quot;unique\&quot;} was requested, but multiple entities matched the search parameters.  |  -  |
 **500** | An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.  |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)

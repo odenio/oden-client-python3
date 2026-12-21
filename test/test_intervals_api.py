@@ -62,6 +62,20 @@ class TestIntervalsApi(unittest.TestCase):
         """
         pass
 
+    def test_delete_metric_interval_type_mapping(self) -> None:
+        """Test case for delete_metric_interval_type_mapping
+
+        Unmap a metric from its custom interval type
+        """
+        pass
+
+    def test_search_interval_type_line_workflows(self) -> None:
+        """Test case for search_interval_type_line_workflows
+
+        Search per-line workflows of custom interval types
+        """
+        pass
+
     def test_search_interval_types(self) -> None:
         """Test case for search_interval_types
 
@@ -76,6 +90,13 @@ class TestIntervalsApi(unittest.TestCase):
         """
         pass
 
+    def test_search_metric_interval_type_mappings(self) -> None:
+        """Test case for search_metric_interval_type_mappings
+
+        Search metric to custom interval type mappings
+        """
+        pass
+
     def test_set_interval(self) -> None:
         """Test case for set_interval
 
@@ -87,6 +108,20 @@ class TestIntervalsApi(unittest.TestCase):
         """Test case for set_interval_type
 
         Create or update a custom interval type
+        """
+        pass
+
+    def test_set_interval_type_line_workflows(self) -> None:
+        """Test case for set_interval_type_line_workflows
+
+        Set per-line workflows of a custom interval type
+        """
+        pass
+
+    def test_set_metric_interval_type_mapping(self) -> None:
+        """Test case for set_metric_interval_type_mapping
+
+        Map a metric to a custom interval type
         """
         pass
 

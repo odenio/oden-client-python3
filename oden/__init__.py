@@ -65,6 +65,7 @@ __all__ = [
     "DashboardExecuteResultRange",
     "DeleteCalculatedMetricRequest",
     "DeleteMetricGroupRequest",
+    "DeleteMetricIntervalTypeMappingRequest",
     "DeleteMetricsRequest",
     "Device",
     "Factory",
@@ -75,7 +76,9 @@ __all__ = [
     "IntervalBulkUpdate",
     "IntervalMetadata",
     "IntervalType",
+    "IntervalTypeLineWorkflow",
     "IntervalTypeSet",
+    "IntervalTypeWorkflowType",
     "Line",
     "Machine",
     "MaintenanceWorkOrder",
@@ -84,6 +87,7 @@ __all__ = [
     "MetricGroup",
     "MetricGroupLabel",
     "MetricGroupMapping",
+    "MetricIntervalTypeMapping",
     "MetricType",
     "OQLQuery",
     "ParameterError",
@@ -97,11 +101,13 @@ __all__ = [
     "ScrapYieldSchema",
     "SearchCalculatedMetricsRequest",
     "SearchDevicesRequest",
+    "SearchIntervalTypeLineWorkflowsRequest",
     "SearchLines400Response",
     "SearchLines409Response",
     "SearchLines500Response",
     "SearchMachinesRequest",
     "SearchMaintenanceWorkOrdersRequest",
+    "SearchMetricIntervalTypeMappingsRequest",
     "SearchMetricsRequest",
     "SearchScrapYieldRequest",
     "SearchWindowedMetricTemplateFunctionsRequest",
@@ -110,11 +116,14 @@ __all__ = [
     "SetCalculatedMetricRequestMachine",
     "SetDeviceRequest",
     "SetFactoryRequest",
+    "SetIntervalTypeLineWorkflowsRequest",
+    "SetIntervalTypeLineWorkflowsRequestWorkflowsInner",
     "SetLineRequest",
     "SetMachineRequest",
     "SetMetricGroupLabelsRequest",
     "SetMetricGroupMappingsRequest",
     "SetMetricGroupRequest",
+    "SetMetricIntervalTypeMappingRequest",
     "SetMetricsRequest",
     "SetMetricsRequestMetricsInner",
     "SetPerformanceTargetRequest",
@@ -188,6 +197,7 @@ from oden.models.dashboard_execute_result import DashboardExecuteResult as Dashb
 from oden.models.dashboard_execute_result_range import DashboardExecuteResultRange as DashboardExecuteResultRange
 from oden.models.delete_calculated_metric_request import DeleteCalculatedMetricRequest as DeleteCalculatedMetricRequest
 from oden.models.delete_metric_group_request import DeleteMetricGroupRequest as DeleteMetricGroupRequest
+from oden.models.delete_metric_interval_type_mapping_request import DeleteMetricIntervalTypeMappingRequest as DeleteMetricIntervalTypeMappingRequest
 from oden.models.delete_metrics_request import DeleteMetricsRequest as DeleteMetricsRequest
 from oden.models.device import Device as Device
 from oden.models.factory import Factory as Factory
@@ -198,7 +208,9 @@ from oden.models.interval_bulk_delete import IntervalBulkDelete as IntervalBulkD
 from oden.models.interval_bulk_update import IntervalBulkUpdate as IntervalBulkUpdate
 from oden.models.interval_metadata import IntervalMetadata as IntervalMetadata
 from oden.models.interval_type import IntervalType as IntervalType
+from oden.models.interval_type_line_workflow import IntervalTypeLineWorkflow as IntervalTypeLineWorkflow
 from oden.models.interval_type_set import IntervalTypeSet as IntervalTypeSet
+from oden.models.interval_type_workflow_type import IntervalTypeWorkflowType as IntervalTypeWorkflowType
 from oden.models.line import Line as Line
 from oden.models.machine import Machine as Machine
 from oden.models.maintenance_work_order import MaintenanceWorkOrder as MaintenanceWorkOrder
@@ -207,6 +219,7 @@ from oden.models.metric import Metric as Metric
 from oden.models.metric_group import MetricGroup as MetricGroup
 from oden.models.metric_group_label import MetricGroupLabel as MetricGroupLabel
 from oden.models.metric_group_mapping import MetricGroupMapping as MetricGroupMapping
+from oden.models.metric_interval_type_mapping import MetricIntervalTypeMapping as MetricIntervalTypeMapping
 from oden.models.metric_type import MetricType as MetricType
 from oden.models.oql_query import OQLQuery as OQLQuery
 from oden.models.parameter_error import ParameterError as ParameterError
@@ -220,11 +233,13 @@ from oden.models.scrap_yield_data import ScrapYieldData as ScrapYieldData
 from oden.models.scrap_yield_schema import ScrapYieldSchema as ScrapYieldSchema
 from oden.models.search_calculated_metrics_request import SearchCalculatedMetricsRequest as SearchCalculatedMetricsRequest
 from oden.models.search_devices_request import SearchDevicesRequest as SearchDevicesRequest
+from oden.models.search_interval_type_line_workflows_request import SearchIntervalTypeLineWorkflowsRequest as SearchIntervalTypeLineWorkflowsRequest
 from oden.models.search_lines400_response import SearchLines400Response as SearchLines400Response
 from oden.models.search_lines409_response import SearchLines409Response as SearchLines409Response
 from oden.models.search_lines500_response import SearchLines500Response as SearchLines500Response
 from oden.models.search_machines_request import SearchMachinesRequest as SearchMachinesRequest
 from oden.models.search_maintenance_work_orders_request import SearchMaintenanceWorkOrdersRequest as SearchMaintenanceWorkOrdersRequest
+from oden.models.search_metric_interval_type_mappings_request import SearchMetricIntervalTypeMappingsRequest as SearchMetricIntervalTypeMappingsRequest
 from oden.models.search_metrics_request import SearchMetricsRequest as SearchMetricsRequest
 from oden.models.search_scrap_yield_request import SearchScrapYieldRequest as SearchScrapYieldRequest
 from oden.models.search_windowed_metric_template_functions_request import SearchWindowedMetricTemplateFunctionsRequest as SearchWindowedMetricTemplateFunctionsRequest
@@ -233,11 +248,14 @@ from oden.models.set_calculated_metric_request_components_inner import SetCalcul
 from oden.models.set_calculated_metric_request_machine import SetCalculatedMetricRequestMachine as SetCalculatedMetricRequestMachine
 from oden.models.set_device_request import SetDeviceRequest as SetDeviceRequest
 from oden.models.set_factory_request import SetFactoryRequest as SetFactoryRequest
+from oden.models.set_interval_type_line_workflows_request import SetIntervalTypeLineWorkflowsRequest as SetIntervalTypeLineWorkflowsRequest
+from oden.models.set_interval_type_line_workflows_request_workflows_inner import SetIntervalTypeLineWorkflowsRequestWorkflowsInner as SetIntervalTypeLineWorkflowsRequestWorkflowsInner
 from oden.models.set_line_request import SetLineRequest as SetLineRequest
 from oden.models.set_machine_request import SetMachineRequest as SetMachineRequest
 from oden.models.set_metric_group_labels_request import SetMetricGroupLabelsRequest as SetMetricGroupLabelsRequest
 from oden.models.set_metric_group_mappings_request import SetMetricGroupMappingsRequest as SetMetricGroupMappingsRequest
 from oden.models.set_metric_group_request import SetMetricGroupRequest as SetMetricGroupRequest
+from oden.models.set_metric_interval_type_mapping_request import SetMetricIntervalTypeMappingRequest as SetMetricIntervalTypeMappingRequest
 from oden.models.set_metrics_request import SetMetricsRequest as SetMetricsRequest
 from oden.models.set_metrics_request_metrics_inner import SetMetricsRequestMetricsInner as SetMetricsRequestMetricsInner
 from oden.models.set_performance_target_request import SetPerformanceTargetRequest as SetPerformanceTargetRequest

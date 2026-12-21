@@ -20,12 +20,19 @@ from pydantic import StrictStr
 from typing import List
 from oden.models.bulk_delete_intervals200_response import BulkDeleteIntervals200Response
 from oden.models.bulk_update_intervals200_response import BulkUpdateIntervals200Response
+from oden.models.delete_metric_interval_type_mapping_request import DeleteMetricIntervalTypeMappingRequest
 from oden.models.interval import Interval
 from oden.models.interval_bulk_create import IntervalBulkCreate
 from oden.models.interval_bulk_delete import IntervalBulkDelete
 from oden.models.interval_bulk_update import IntervalBulkUpdate
 from oden.models.interval_type import IntervalType
+from oden.models.interval_type_line_workflow import IntervalTypeLineWorkflow
 from oden.models.interval_type_set import IntervalTypeSet
+from oden.models.metric_interval_type_mapping import MetricIntervalTypeMapping
+from oden.models.search_interval_type_line_workflows_request import SearchIntervalTypeLineWorkflowsRequest
+from oden.models.search_metric_interval_type_mappings_request import SearchMetricIntervalTypeMappingsRequest
+from oden.models.set_interval_type_line_workflows_request import SetIntervalTypeLineWorkflowsRequest
+from oden.models.set_metric_interval_type_mapping_request import SetMetricIntervalTypeMappingRequest
 
 from oden.api_client import ApiClient, RequestSerialized
 from oden.api_response import ApiResponse
@@ -1500,6 +1507,581 @@ class IntervalsApi:
 
 
     @validate_call
+    def delete_metric_interval_type_mapping(
+        self,
+        delete_metric_interval_type_mapping_request: DeleteMetricIntervalTypeMappingRequest,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> MetricIntervalTypeMapping:
+        """Unmap a metric from its custom interval type
+
+        Stop a metric from feeding its custom interval type. `metric_id` is required; returns 404 if the metric has no mapping.  If no other metric on the same line still feeds that type, the type's workflow on the line is removed too (it would no longer produce intervals); otherwise it is kept. The response's `workflow_type` is the workflow left on the line (`NONE` when removed). Requires an organization admin and write permission on the metric's line. 
+
+        :param delete_metric_interval_type_mapping_request: (required)
+        :type delete_metric_interval_type_mapping_request: DeleteMetricIntervalTypeMappingRequest
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._delete_metric_interval_type_mapping_serialize(
+            delete_metric_interval_type_mapping_request=delete_metric_interval_type_mapping_request,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "MetricIntervalTypeMapping",
+            '400': "SearchLines400Response",
+            '401': "GenericError",
+            '404': "GenericError",
+            '500': "SearchLines500Response",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    def delete_metric_interval_type_mapping_with_http_info(
+        self,
+        delete_metric_interval_type_mapping_request: DeleteMetricIntervalTypeMappingRequest,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[MetricIntervalTypeMapping]:
+        """Unmap a metric from its custom interval type
+
+        Stop a metric from feeding its custom interval type. `metric_id` is required; returns 404 if the metric has no mapping.  If no other metric on the same line still feeds that type, the type's workflow on the line is removed too (it would no longer produce intervals); otherwise it is kept. The response's `workflow_type` is the workflow left on the line (`NONE` when removed). Requires an organization admin and write permission on the metric's line. 
+
+        :param delete_metric_interval_type_mapping_request: (required)
+        :type delete_metric_interval_type_mapping_request: DeleteMetricIntervalTypeMappingRequest
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._delete_metric_interval_type_mapping_serialize(
+            delete_metric_interval_type_mapping_request=delete_metric_interval_type_mapping_request,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "MetricIntervalTypeMapping",
+            '400': "SearchLines400Response",
+            '401': "GenericError",
+            '404': "GenericError",
+            '500': "SearchLines500Response",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    def delete_metric_interval_type_mapping_without_preload_content(
+        self,
+        delete_metric_interval_type_mapping_request: DeleteMetricIntervalTypeMappingRequest,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """Unmap a metric from its custom interval type
+
+        Stop a metric from feeding its custom interval type. `metric_id` is required; returns 404 if the metric has no mapping.  If no other metric on the same line still feeds that type, the type's workflow on the line is removed too (it would no longer produce intervals); otherwise it is kept. The response's `workflow_type` is the workflow left on the line (`NONE` when removed). Requires an organization admin and write permission on the metric's line. 
+
+        :param delete_metric_interval_type_mapping_request: (required)
+        :type delete_metric_interval_type_mapping_request: DeleteMetricIntervalTypeMappingRequest
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._delete_metric_interval_type_mapping_serialize(
+            delete_metric_interval_type_mapping_request=delete_metric_interval_type_mapping_request,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "MetricIntervalTypeMapping",
+            '400': "SearchLines400Response",
+            '401': "GenericError",
+            '404': "GenericError",
+            '500': "SearchLines500Response",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _delete_metric_interval_type_mapping_serialize(
+        self,
+        delete_metric_interval_type_mapping_request,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        # process the query parameters
+        # process the header parameters
+        # process the form parameters
+        # process the body parameter
+        if delete_metric_interval_type_mapping_request is not None:
+            _body_params = delete_metric_interval_type_mapping_request
+
+
+        # set the HTTP header `Accept`
+        if 'Accept' not in _header_params:
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json'
+                ]
+            )
+
+        # set the HTTP header `Content-Type`
+        if _content_type:
+            _header_params['Content-Type'] = _content_type
+        else:
+            _default_content_type = (
+                self.api_client.select_header_content_type(
+                    [
+                        'application/json'
+                    ]
+                )
+            )
+            if _default_content_type is not None:
+                _header_params['Content-Type'] = _default_content_type
+
+        # authentication setting
+        _auth_settings: List[str] = [
+            'APIKeyAuth'
+        ]
+
+        return self.api_client.param_serialize(
+            method='POST',
+            resource_path='/v2/metric_interval_type_mapping/delete',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
+    def search_interval_type_line_workflows(
+        self,
+        search_interval_type_line_workflows_request: SearchIntervalTypeLineWorkflowsRequest,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> List[IntervalTypeLineWorkflow]:
+        """Search per-line workflows of custom interval types
+
+        List the per-line workflow (`AUTO`, `MANUAL`, or `OFF`) configured for custom interval types.  Scope the search with either `lines` (one or more lines, by id or by name plus factory) or `factory` (every line in that factory). One of the two is required. Add `interval_type` (id or name, as returned by `search_interval_types`) to only return workflows of that type.  Only lines that have a workflow configured are returned; a line with no entry has no workflow for that type. Built-in interval types (RUN, BATCH, STATE) do not use these workflows and are rejected as a filter.  Requires read permission on every requested line (or on the factory). 
+
+        :param search_interval_type_line_workflows_request: (required)
+        :type search_interval_type_line_workflows_request: SearchIntervalTypeLineWorkflowsRequest
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._search_interval_type_line_workflows_serialize(
+            search_interval_type_line_workflows_request=search_interval_type_line_workflows_request,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "List[IntervalTypeLineWorkflow]",
+            '400': "SearchLines400Response",
+            '401': "GenericError",
+            '404': "GenericError",
+            '409': "SearchLines409Response",
+            '500': "SearchLines500Response",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    def search_interval_type_line_workflows_with_http_info(
+        self,
+        search_interval_type_line_workflows_request: SearchIntervalTypeLineWorkflowsRequest,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[List[IntervalTypeLineWorkflow]]:
+        """Search per-line workflows of custom interval types
+
+        List the per-line workflow (`AUTO`, `MANUAL`, or `OFF`) configured for custom interval types.  Scope the search with either `lines` (one or more lines, by id or by name plus factory) or `factory` (every line in that factory). One of the two is required. Add `interval_type` (id or name, as returned by `search_interval_types`) to only return workflows of that type.  Only lines that have a workflow configured are returned; a line with no entry has no workflow for that type. Built-in interval types (RUN, BATCH, STATE) do not use these workflows and are rejected as a filter.  Requires read permission on every requested line (or on the factory). 
+
+        :param search_interval_type_line_workflows_request: (required)
+        :type search_interval_type_line_workflows_request: SearchIntervalTypeLineWorkflowsRequest
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._search_interval_type_line_workflows_serialize(
+            search_interval_type_line_workflows_request=search_interval_type_line_workflows_request,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "List[IntervalTypeLineWorkflow]",
+            '400': "SearchLines400Response",
+            '401': "GenericError",
+            '404': "GenericError",
+            '409': "SearchLines409Response",
+            '500': "SearchLines500Response",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    def search_interval_type_line_workflows_without_preload_content(
+        self,
+        search_interval_type_line_workflows_request: SearchIntervalTypeLineWorkflowsRequest,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """Search per-line workflows of custom interval types
+
+        List the per-line workflow (`AUTO`, `MANUAL`, or `OFF`) configured for custom interval types.  Scope the search with either `lines` (one or more lines, by id or by name plus factory) or `factory` (every line in that factory). One of the two is required. Add `interval_type` (id or name, as returned by `search_interval_types`) to only return workflows of that type.  Only lines that have a workflow configured are returned; a line with no entry has no workflow for that type. Built-in interval types (RUN, BATCH, STATE) do not use these workflows and are rejected as a filter.  Requires read permission on every requested line (or on the factory). 
+
+        :param search_interval_type_line_workflows_request: (required)
+        :type search_interval_type_line_workflows_request: SearchIntervalTypeLineWorkflowsRequest
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._search_interval_type_line_workflows_serialize(
+            search_interval_type_line_workflows_request=search_interval_type_line_workflows_request,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "List[IntervalTypeLineWorkflow]",
+            '400': "SearchLines400Response",
+            '401': "GenericError",
+            '404': "GenericError",
+            '409': "SearchLines409Response",
+            '500': "SearchLines500Response",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _search_interval_type_line_workflows_serialize(
+        self,
+        search_interval_type_line_workflows_request,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        # process the query parameters
+        # process the header parameters
+        # process the form parameters
+        # process the body parameter
+        if search_interval_type_line_workflows_request is not None:
+            _body_params = search_interval_type_line_workflows_request
+
+
+        # set the HTTP header `Accept`
+        if 'Accept' not in _header_params:
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json'
+                ]
+            )
+
+        # set the HTTP header `Content-Type`
+        if _content_type:
+            _header_params['Content-Type'] = _content_type
+        else:
+            _default_content_type = (
+                self.api_client.select_header_content_type(
+                    [
+                        'application/json'
+                    ]
+                )
+            )
+            if _default_content_type is not None:
+                _header_params['Content-Type'] = _default_content_type
+
+        # authentication setting
+        _auth_settings: List[str] = [
+            'APIKeyAuth'
+        ]
+
+        return self.api_client.param_serialize(
+            method='POST',
+            resource_path='/v2/interval_type_line_workflows/search',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
     def search_interval_types(
         self,
         interval_type: IntervalType,
@@ -2081,6 +2663,295 @@ class IntervalsApi:
 
 
     @validate_call
+    def search_metric_interval_type_mappings(
+        self,
+        search_metric_interval_type_mappings_request: SearchMetricIntervalTypeMappingsRequest,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> List[MetricIntervalTypeMapping]:
+        """Search metric to custom interval type mappings
+
+        List the metrics that feed custom interval types. A mapped metric's values become intervals of the mapped type on the metric's line (when the type's workflow on that line is `AUTO`).  Scope the search with `metric_id`, `lines`, or `factory`; at least one is required. Add `interval_type` (id or name) to only return mappings to that type. Each result includes the type's current workflow on the metric's line (`NONE` if there is none, in which case the mapping produces no intervals).  Requires read permission on the lines (or factory) searched. 
+
+        :param search_metric_interval_type_mappings_request: (required)
+        :type search_metric_interval_type_mappings_request: SearchMetricIntervalTypeMappingsRequest
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._search_metric_interval_type_mappings_serialize(
+            search_metric_interval_type_mappings_request=search_metric_interval_type_mappings_request,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "List[MetricIntervalTypeMapping]",
+            '400': "SearchLines400Response",
+            '401': "GenericError",
+            '404': "GenericError",
+            '409': "SearchLines409Response",
+            '500': "SearchLines500Response",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    def search_metric_interval_type_mappings_with_http_info(
+        self,
+        search_metric_interval_type_mappings_request: SearchMetricIntervalTypeMappingsRequest,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[List[MetricIntervalTypeMapping]]:
+        """Search metric to custom interval type mappings
+
+        List the metrics that feed custom interval types. A mapped metric's values become intervals of the mapped type on the metric's line (when the type's workflow on that line is `AUTO`).  Scope the search with `metric_id`, `lines`, or `factory`; at least one is required. Add `interval_type` (id or name) to only return mappings to that type. Each result includes the type's current workflow on the metric's line (`NONE` if there is none, in which case the mapping produces no intervals).  Requires read permission on the lines (or factory) searched. 
+
+        :param search_metric_interval_type_mappings_request: (required)
+        :type search_metric_interval_type_mappings_request: SearchMetricIntervalTypeMappingsRequest
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._search_metric_interval_type_mappings_serialize(
+            search_metric_interval_type_mappings_request=search_metric_interval_type_mappings_request,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "List[MetricIntervalTypeMapping]",
+            '400': "SearchLines400Response",
+            '401': "GenericError",
+            '404': "GenericError",
+            '409': "SearchLines409Response",
+            '500': "SearchLines500Response",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    def search_metric_interval_type_mappings_without_preload_content(
+        self,
+        search_metric_interval_type_mappings_request: SearchMetricIntervalTypeMappingsRequest,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """Search metric to custom interval type mappings
+
+        List the metrics that feed custom interval types. A mapped metric's values become intervals of the mapped type on the metric's line (when the type's workflow on that line is `AUTO`).  Scope the search with `metric_id`, `lines`, or `factory`; at least one is required. Add `interval_type` (id or name) to only return mappings to that type. Each result includes the type's current workflow on the metric's line (`NONE` if there is none, in which case the mapping produces no intervals).  Requires read permission on the lines (or factory) searched. 
+
+        :param search_metric_interval_type_mappings_request: (required)
+        :type search_metric_interval_type_mappings_request: SearchMetricIntervalTypeMappingsRequest
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._search_metric_interval_type_mappings_serialize(
+            search_metric_interval_type_mappings_request=search_metric_interval_type_mappings_request,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "List[MetricIntervalTypeMapping]",
+            '400': "SearchLines400Response",
+            '401': "GenericError",
+            '404': "GenericError",
+            '409': "SearchLines409Response",
+            '500': "SearchLines500Response",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _search_metric_interval_type_mappings_serialize(
+        self,
+        search_metric_interval_type_mappings_request,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        # process the query parameters
+        # process the header parameters
+        # process the form parameters
+        # process the body parameter
+        if search_metric_interval_type_mappings_request is not None:
+            _body_params = search_metric_interval_type_mappings_request
+
+
+        # set the HTTP header `Accept`
+        if 'Accept' not in _header_params:
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json'
+                ]
+            )
+
+        # set the HTTP header `Content-Type`
+        if _content_type:
+            _header_params['Content-Type'] = _content_type
+        else:
+            _default_content_type = (
+                self.api_client.select_header_content_type(
+                    [
+                        'application/json'
+                    ]
+                )
+            )
+            if _default_content_type is not None:
+                _header_params['Content-Type'] = _default_content_type
+
+        # authentication setting
+        _auth_settings: List[str] = [
+            'APIKeyAuth'
+        ]
+
+        return self.api_client.param_serialize(
+            method='POST',
+            resource_path='/v2/metric_interval_type_mapping/search',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
     def set_interval(
         self,
         interval: Interval,
@@ -2640,6 +3511,584 @@ class IntervalsApi:
         return self.api_client.param_serialize(
             method='POST',
             resource_path='/v2/interval_type/set',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
+    def set_interval_type_line_workflows(
+        self,
+        set_interval_type_line_workflows_request: SetIntervalTypeLineWorkflowsRequest,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> List[IntervalTypeLineWorkflow]:
+        """Set per-line workflows of a custom interval type
+
+        Set the workflow of one custom interval type on one or more lines. `interval_type` (id or name) and `workflows` (at least one `{line, workflow_type}` entry) are required.  `workflow_type` is the desired state on that line: - `AUTO`: intervals of this type are generated automatically (from a mapped metric; see   `set_metric_interval_type_mapping`). - `MANUAL`: intervals are entered by operators. - `OFF`: the type is disabled on the line but its workflow row is kept. - `NONE`: remove the workflow from the line entirely.  Idempotent: a line already in the requested state is left untouched. Lines not listed are not changed. A line may appear only once. If the interval type has never been used on a line's factory, it is registered on that factory first (that requires the type to already be registered on another factory of the organization; types that exist only through `set_interval_type` cannot be configured per line yet and return 400). All changes are applied in one transaction.  Built-in interval types (RUN, BATCH, STATE) are rejected. Requires an organization admin and write permission on every listed line. Returns one entry per requested line, in request order, with the resulting workflow (`NONE` for removed). 
+
+        :param set_interval_type_line_workflows_request: (required)
+        :type set_interval_type_line_workflows_request: SetIntervalTypeLineWorkflowsRequest
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._set_interval_type_line_workflows_serialize(
+            set_interval_type_line_workflows_request=set_interval_type_line_workflows_request,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "List[IntervalTypeLineWorkflow]",
+            '400': "SearchLines400Response",
+            '401': "GenericError",
+            '404': "GenericError",
+            '409': "SearchLines409Response",
+            '500': "SearchLines500Response",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    def set_interval_type_line_workflows_with_http_info(
+        self,
+        set_interval_type_line_workflows_request: SetIntervalTypeLineWorkflowsRequest,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[List[IntervalTypeLineWorkflow]]:
+        """Set per-line workflows of a custom interval type
+
+        Set the workflow of one custom interval type on one or more lines. `interval_type` (id or name) and `workflows` (at least one `{line, workflow_type}` entry) are required.  `workflow_type` is the desired state on that line: - `AUTO`: intervals of this type are generated automatically (from a mapped metric; see   `set_metric_interval_type_mapping`). - `MANUAL`: intervals are entered by operators. - `OFF`: the type is disabled on the line but its workflow row is kept. - `NONE`: remove the workflow from the line entirely.  Idempotent: a line already in the requested state is left untouched. Lines not listed are not changed. A line may appear only once. If the interval type has never been used on a line's factory, it is registered on that factory first (that requires the type to already be registered on another factory of the organization; types that exist only through `set_interval_type` cannot be configured per line yet and return 400). All changes are applied in one transaction.  Built-in interval types (RUN, BATCH, STATE) are rejected. Requires an organization admin and write permission on every listed line. Returns one entry per requested line, in request order, with the resulting workflow (`NONE` for removed). 
+
+        :param set_interval_type_line_workflows_request: (required)
+        :type set_interval_type_line_workflows_request: SetIntervalTypeLineWorkflowsRequest
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._set_interval_type_line_workflows_serialize(
+            set_interval_type_line_workflows_request=set_interval_type_line_workflows_request,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "List[IntervalTypeLineWorkflow]",
+            '400': "SearchLines400Response",
+            '401': "GenericError",
+            '404': "GenericError",
+            '409': "SearchLines409Response",
+            '500': "SearchLines500Response",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    def set_interval_type_line_workflows_without_preload_content(
+        self,
+        set_interval_type_line_workflows_request: SetIntervalTypeLineWorkflowsRequest,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """Set per-line workflows of a custom interval type
+
+        Set the workflow of one custom interval type on one or more lines. `interval_type` (id or name) and `workflows` (at least one `{line, workflow_type}` entry) are required.  `workflow_type` is the desired state on that line: - `AUTO`: intervals of this type are generated automatically (from a mapped metric; see   `set_metric_interval_type_mapping`). - `MANUAL`: intervals are entered by operators. - `OFF`: the type is disabled on the line but its workflow row is kept. - `NONE`: remove the workflow from the line entirely.  Idempotent: a line already in the requested state is left untouched. Lines not listed are not changed. A line may appear only once. If the interval type has never been used on a line's factory, it is registered on that factory first (that requires the type to already be registered on another factory of the organization; types that exist only through `set_interval_type` cannot be configured per line yet and return 400). All changes are applied in one transaction.  Built-in interval types (RUN, BATCH, STATE) are rejected. Requires an organization admin and write permission on every listed line. Returns one entry per requested line, in request order, with the resulting workflow (`NONE` for removed). 
+
+        :param set_interval_type_line_workflows_request: (required)
+        :type set_interval_type_line_workflows_request: SetIntervalTypeLineWorkflowsRequest
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._set_interval_type_line_workflows_serialize(
+            set_interval_type_line_workflows_request=set_interval_type_line_workflows_request,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "List[IntervalTypeLineWorkflow]",
+            '400': "SearchLines400Response",
+            '401': "GenericError",
+            '404': "GenericError",
+            '409': "SearchLines409Response",
+            '500': "SearchLines500Response",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _set_interval_type_line_workflows_serialize(
+        self,
+        set_interval_type_line_workflows_request,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        # process the query parameters
+        # process the header parameters
+        # process the form parameters
+        # process the body parameter
+        if set_interval_type_line_workflows_request is not None:
+            _body_params = set_interval_type_line_workflows_request
+
+
+        # set the HTTP header `Accept`
+        if 'Accept' not in _header_params:
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json'
+                ]
+            )
+
+        # set the HTTP header `Content-Type`
+        if _content_type:
+            _header_params['Content-Type'] = _content_type
+        else:
+            _default_content_type = (
+                self.api_client.select_header_content_type(
+                    [
+                        'application/json'
+                    ]
+                )
+            )
+            if _default_content_type is not None:
+                _header_params['Content-Type'] = _default_content_type
+
+        # authentication setting
+        _auth_settings: List[str] = [
+            'APIKeyAuth'
+        ]
+
+        return self.api_client.param_serialize(
+            method='POST',
+            resource_path='/v2/interval_type_line_workflows/set',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
+    def set_metric_interval_type_mapping(
+        self,
+        set_metric_interval_type_mapping_request: SetMetricIntervalTypeMappingRequest,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> MetricIntervalTypeMapping:
+        """Map a metric to a custom interval type
+
+        Make a metric feed a custom interval type on the metric's line. `metric_id` and `interval_type` (id or name) are required. A metric feeds at most one type: mapping it again to a different type replaces the previous mapping, and mapping it to the type it already feeds changes nothing.  Because a mapping only produces intervals when the type's workflow on the line is `AUTO`, this also sets that workflow to `AUTO` on the metric's line (creating it, or switching it from `MANUAL`/`OFF`). The workflow of a previously mapped type is left as it was. If the type has never been used on the line's factory it is registered there first (same rule as `set_interval_type_line_workflows`). All changes are applied in one transaction.  Built-in interval types (RUN, BATCH, STATE) are rejected. The metric and the interval type must belong to the caller's organization. Requires an organization admin and write permission on the metric's line. 
+
+        :param set_metric_interval_type_mapping_request: (required)
+        :type set_metric_interval_type_mapping_request: SetMetricIntervalTypeMappingRequest
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._set_metric_interval_type_mapping_serialize(
+            set_metric_interval_type_mapping_request=set_metric_interval_type_mapping_request,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "MetricIntervalTypeMapping",
+            '400': "SearchLines400Response",
+            '401': "GenericError",
+            '404': "GenericError",
+            '409': "SearchLines409Response",
+            '500': "SearchLines500Response",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    def set_metric_interval_type_mapping_with_http_info(
+        self,
+        set_metric_interval_type_mapping_request: SetMetricIntervalTypeMappingRequest,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[MetricIntervalTypeMapping]:
+        """Map a metric to a custom interval type
+
+        Make a metric feed a custom interval type on the metric's line. `metric_id` and `interval_type` (id or name) are required. A metric feeds at most one type: mapping it again to a different type replaces the previous mapping, and mapping it to the type it already feeds changes nothing.  Because a mapping only produces intervals when the type's workflow on the line is `AUTO`, this also sets that workflow to `AUTO` on the metric's line (creating it, or switching it from `MANUAL`/`OFF`). The workflow of a previously mapped type is left as it was. If the type has never been used on the line's factory it is registered there first (same rule as `set_interval_type_line_workflows`). All changes are applied in one transaction.  Built-in interval types (RUN, BATCH, STATE) are rejected. The metric and the interval type must belong to the caller's organization. Requires an organization admin and write permission on the metric's line. 
+
+        :param set_metric_interval_type_mapping_request: (required)
+        :type set_metric_interval_type_mapping_request: SetMetricIntervalTypeMappingRequest
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._set_metric_interval_type_mapping_serialize(
+            set_metric_interval_type_mapping_request=set_metric_interval_type_mapping_request,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "MetricIntervalTypeMapping",
+            '400': "SearchLines400Response",
+            '401': "GenericError",
+            '404': "GenericError",
+            '409': "SearchLines409Response",
+            '500': "SearchLines500Response",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    def set_metric_interval_type_mapping_without_preload_content(
+        self,
+        set_metric_interval_type_mapping_request: SetMetricIntervalTypeMappingRequest,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """Map a metric to a custom interval type
+
+        Make a metric feed a custom interval type on the metric's line. `metric_id` and `interval_type` (id or name) are required. A metric feeds at most one type: mapping it again to a different type replaces the previous mapping, and mapping it to the type it already feeds changes nothing.  Because a mapping only produces intervals when the type's workflow on the line is `AUTO`, this also sets that workflow to `AUTO` on the metric's line (creating it, or switching it from `MANUAL`/`OFF`). The workflow of a previously mapped type is left as it was. If the type has never been used on the line's factory it is registered there first (same rule as `set_interval_type_line_workflows`). All changes are applied in one transaction.  Built-in interval types (RUN, BATCH, STATE) are rejected. The metric and the interval type must belong to the caller's organization. Requires an organization admin and write permission on the metric's line. 
+
+        :param set_metric_interval_type_mapping_request: (required)
+        :type set_metric_interval_type_mapping_request: SetMetricIntervalTypeMappingRequest
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._set_metric_interval_type_mapping_serialize(
+            set_metric_interval_type_mapping_request=set_metric_interval_type_mapping_request,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "MetricIntervalTypeMapping",
+            '400': "SearchLines400Response",
+            '401': "GenericError",
+            '404': "GenericError",
+            '409': "SearchLines409Response",
+            '500': "SearchLines500Response",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _set_metric_interval_type_mapping_serialize(
+        self,
+        set_metric_interval_type_mapping_request,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        # process the query parameters
+        # process the header parameters
+        # process the form parameters
+        # process the body parameter
+        if set_metric_interval_type_mapping_request is not None:
+            _body_params = set_metric_interval_type_mapping_request
+
+
+        # set the HTTP header `Accept`
+        if 'Accept' not in _header_params:
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json'
+                ]
+            )
+
+        # set the HTTP header `Content-Type`
+        if _content_type:
+            _header_params['Content-Type'] = _content_type
+        else:
+            _default_content_type = (
+                self.api_client.select_header_content_type(
+                    [
+                        'application/json'
+                    ]
+                )
+            )
+            if _default_content_type is not None:
+                _header_params['Content-Type'] = _default_content_type
+
+        # authentication setting
+        _auth_settings: List[str] = [
+            'APIKeyAuth'
+        ]
+
+        return self.api_client.param_serialize(
+            method='POST',
+            resource_path='/v2/metric_interval_type_mapping/set',
             path_params=_path_params,
             query_params=_query_params,
             header_params=_header_params,

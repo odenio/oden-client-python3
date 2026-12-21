@@ -199,10 +199,15 @@ Class | Method | HTTP request | Description
 *IntervalsApi* | [**bulk_update_intervals**](docs/IntervalsApi.md#bulk_update_intervals) | **POST** /v2/intervals/update | Update a set of intervals
 *IntervalsApi* | [**delete_interval**](docs/IntervalsApi.md#delete_interval) | **POST** /v2/interval/delete | Delete an interval
 *IntervalsApi* | [**delete_interval_type**](docs/IntervalsApi.md#delete_interval_type) | **POST** /v2/interval_type/delete | Delete a custom interval type
+*IntervalsApi* | [**delete_metric_interval_type_mapping**](docs/IntervalsApi.md#delete_metric_interval_type_mapping) | **POST** /v2/metric_interval_type_mapping/delete | Unmap a metric from its custom interval type
+*IntervalsApi* | [**search_interval_type_line_workflows**](docs/IntervalsApi.md#search_interval_type_line_workflows) | **POST** /v2/interval_type_line_workflows/search | Search per-line workflows of custom interval types
 *IntervalsApi* | [**search_interval_types**](docs/IntervalsApi.md#search_interval_types) | **POST** /v2/interval_type/search | Search interval types
 *IntervalsApi* | [**search_intervals**](docs/IntervalsApi.md#search_intervals) | **POST** /v2/interval/search | Search intervals on a line
+*IntervalsApi* | [**search_metric_interval_type_mappings**](docs/IntervalsApi.md#search_metric_interval_type_mappings) | **POST** /v2/metric_interval_type_mapping/search | Search metric to custom interval type mappings
 *IntervalsApi* | [**set_interval**](docs/IntervalsApi.md#set_interval) | **POST** /v2/interval/set | Create or update an interval
 *IntervalsApi* | [**set_interval_type**](docs/IntervalsApi.md#set_interval_type) | **POST** /v2/interval_type/set | Create or update a custom interval type
+*IntervalsApi* | [**set_interval_type_line_workflows**](docs/IntervalsApi.md#set_interval_type_line_workflows) | **POST** /v2/interval_type_line_workflows/set | Set per-line workflows of a custom interval type
+*IntervalsApi* | [**set_metric_interval_type_mapping**](docs/IntervalsApi.md#set_metric_interval_type_mapping) | **POST** /v2/metric_interval_type_mapping/set | Map a metric to a custom interval type
 *IntervalsApi* | [**update_interval**](docs/IntervalsApi.md#update_interval) | **POST** /v2/interval/update | Update an interval
 *MachineGroupsApi* | [**search_devices**](docs/MachineGroupsApi.md#search_devices) | **POST** /v2/device/search | Search devices
 *MachineGroupsApi* | [**search_factories**](docs/MachineGroupsApi.md#search_factories) | **POST** /v2/factory/search | Search factories
@@ -278,6 +283,7 @@ Class | Method | HTTP request | Description
  - [DashboardExecuteResultRange](docs/DashboardExecuteResultRange.md)
  - [DeleteCalculatedMetricRequest](docs/DeleteCalculatedMetricRequest.md)
  - [DeleteMetricGroupRequest](docs/DeleteMetricGroupRequest.md)
+ - [DeleteMetricIntervalTypeMappingRequest](docs/DeleteMetricIntervalTypeMappingRequest.md)
  - [DeleteMetricsRequest](docs/DeleteMetricsRequest.md)
  - [Device](docs/Device.md)
  - [Factory](docs/Factory.md)
@@ -288,7 +294,9 @@ Class | Method | HTTP request | Description
  - [IntervalBulkUpdate](docs/IntervalBulkUpdate.md)
  - [IntervalMetadata](docs/IntervalMetadata.md)
  - [IntervalType](docs/IntervalType.md)
+ - [IntervalTypeLineWorkflow](docs/IntervalTypeLineWorkflow.md)
  - [IntervalTypeSet](docs/IntervalTypeSet.md)
+ - [IntervalTypeWorkflowType](docs/IntervalTypeWorkflowType.md)
  - [Line](docs/Line.md)
  - [Machine](docs/Machine.md)
  - [MaintenanceWorkOrder](docs/MaintenanceWorkOrder.md)
@@ -297,6 +305,7 @@ Class | Method | HTTP request | Description
  - [MetricGroup](docs/MetricGroup.md)
  - [MetricGroupLabel](docs/MetricGroupLabel.md)
  - [MetricGroupMapping](docs/MetricGroupMapping.md)
+ - [MetricIntervalTypeMapping](docs/MetricIntervalTypeMapping.md)
  - [MetricType](docs/MetricType.md)
  - [OQLQuery](docs/OQLQuery.md)
  - [ParameterError](docs/ParameterError.md)
@@ -310,11 +319,13 @@ Class | Method | HTTP request | Description
  - [ScrapYieldSchema](docs/ScrapYieldSchema.md)
  - [SearchCalculatedMetricsRequest](docs/SearchCalculatedMetricsRequest.md)
  - [SearchDevicesRequest](docs/SearchDevicesRequest.md)
+ - [SearchIntervalTypeLineWorkflowsRequest](docs/SearchIntervalTypeLineWorkflowsRequest.md)
  - [SearchLines400Response](docs/SearchLines400Response.md)
  - [SearchLines409Response](docs/SearchLines409Response.md)
  - [SearchLines500Response](docs/SearchLines500Response.md)
  - [SearchMachinesRequest](docs/SearchMachinesRequest.md)
  - [SearchMaintenanceWorkOrdersRequest](docs/SearchMaintenanceWorkOrdersRequest.md)
+ - [SearchMetricIntervalTypeMappingsRequest](docs/SearchMetricIntervalTypeMappingsRequest.md)
  - [SearchMetricsRequest](docs/SearchMetricsRequest.md)
  - [SearchScrapYieldRequest](docs/SearchScrapYieldRequest.md)
  - [SearchWindowedMetricTemplateFunctionsRequest](docs/SearchWindowedMetricTemplateFunctionsRequest.md)
@@ -323,11 +334,14 @@ Class | Method | HTTP request | Description
  - [SetCalculatedMetricRequestMachine](docs/SetCalculatedMetricRequestMachine.md)
  - [SetDeviceRequest](docs/SetDeviceRequest.md)
  - [SetFactoryRequest](docs/SetFactoryRequest.md)
+ - [SetIntervalTypeLineWorkflowsRequest](docs/SetIntervalTypeLineWorkflowsRequest.md)
+ - [SetIntervalTypeLineWorkflowsRequestWorkflowsInner](docs/SetIntervalTypeLineWorkflowsRequestWorkflowsInner.md)
  - [SetLineRequest](docs/SetLineRequest.md)
  - [SetMachineRequest](docs/SetMachineRequest.md)
  - [SetMetricGroupLabelsRequest](docs/SetMetricGroupLabelsRequest.md)
  - [SetMetricGroupMappingsRequest](docs/SetMetricGroupMappingsRequest.md)
  - [SetMetricGroupRequest](docs/SetMetricGroupRequest.md)
+ - [SetMetricIntervalTypeMappingRequest](docs/SetMetricIntervalTypeMappingRequest.md)
  - [SetMetricsRequest](docs/SetMetricsRequest.md)
  - [SetMetricsRequestMetricsInner](docs/SetMetricsRequestMetricsInner.md)
  - [SetPerformanceTargetRequest](docs/SetPerformanceTargetRequest.md)
