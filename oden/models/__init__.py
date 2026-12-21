@@ -37,6 +37,7 @@ from oden.models.delete_calculated_metric_request import DeleteCalculatedMetricR
 from oden.models.delete_metric_group_request import DeleteMetricGroupRequest
 from oden.models.delete_metric_interval_type_mapping_request import DeleteMetricIntervalTypeMappingRequest
 from oden.models.delete_metrics_request import DeleteMetricsRequest
+from oden.models.delete_state_reasons_request import DeleteStateReasonsRequest
 from oden.models.device import Device
 from oden.models.factory import Factory
 from oden.models.generic_error import GenericError
@@ -114,6 +115,7 @@ from oden.models.state_reason_search import StateReasonSearch
 from oden.models.state_reason_set import StateReasonSet
 from oden.models.target import Target
 from oden.models.unit import Unit
+from oden.models.update_state_reasons_request import UpdateStateReasonsRequest
 from oden.models.windowed_metric import WindowedMetric
 from oden.models.windowed_metric_source_metrics_inner import WindowedMetricSourceMetricsInner
 from oden.models.windowed_metric_template_function import WindowedMetricTemplateFunction

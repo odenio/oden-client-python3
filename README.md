@@ -249,10 +249,13 @@ Class | Method | HTTP request | Description
 *ScrapYieldDataApi* | [**delete_scrap_yield**](docs/ScrapYieldDataApi.md#delete_scrap_yield) | **POST** /v2/scrap_yield/delete | Delete a scrap/yield record
 *ScrapYieldDataApi* | [**search_scrap_yield**](docs/ScrapYieldDataApi.md#search_scrap_yield) | **POST** /v2/scrap_yield/search | Search scrap/yield records
 *ScrapYieldDataApi* | [**set_scrap_yield**](docs/ScrapYieldDataApi.md#set_scrap_yield) | **POST** /v2/scrap_yield/set | Create or update a scrap/yield record
+*StatesApi* | [**delete_state_category**](docs/StatesApi.md#delete_state_category) | **POST** /v2/state_category/delete | Delete a state category
+*StatesApi* | [**delete_state_reasons**](docs/StatesApi.md#delete_state_reasons) | **POST** /v2/state_reason/delete | Remove a state reason from one or more lines
 *StatesApi* | [**search_state_categories**](docs/StatesApi.md#search_state_categories) | **POST** /v2/state_category/search | Search state categories
 *StatesApi* | [**search_state_reasons**](docs/StatesApi.md#search_state_reasons) | **POST** /v2/state_reason/search | Search state reasons on one or more lines
 *StatesApi* | [**set_state_category**](docs/StatesApi.md#set_state_category) | **POST** /v2/state_category/set | Create or update a state category
 *StatesApi* | [**set_state_reasons**](docs/StatesApi.md#set_state_reasons) | **POST** /v2/state_reason/set | Create a state reason on one or more lines
+*StatesApi* | [**update_state_reasons**](docs/StatesApi.md#update_state_reasons) | **POST** /v2/state_reason/update | Rename, activate or deactivate a state reason on one or more lines
 *TargetsApi* | [**bulk_set_targets**](docs/TargetsApi.md#bulk_set_targets) | **POST** /v2/targets/set | Create or update many metric targets at once
 *TargetsApi* | [**delete_target**](docs/TargetsApi.md#delete_target) | **POST** /v2/target/delete | Delete a metric target
 *TargetsApi* | [**search_targets**](docs/TargetsApi.md#search_targets) | **POST** /v2/target/search | Search metric targets
@@ -288,6 +291,7 @@ Class | Method | HTTP request | Description
  - [DeleteMetricGroupRequest](docs/DeleteMetricGroupRequest.md)
  - [DeleteMetricIntervalTypeMappingRequest](docs/DeleteMetricIntervalTypeMappingRequest.md)
  - [DeleteMetricsRequest](docs/DeleteMetricsRequest.md)
+ - [DeleteStateReasonsRequest](docs/DeleteStateReasonsRequest.md)
  - [Device](docs/Device.md)
  - [Factory](docs/Factory.md)
  - [GenericError](docs/GenericError.md)
@@ -365,6 +369,7 @@ Class | Method | HTTP request | Description
  - [StateReasonSet](docs/StateReasonSet.md)
  - [Target](docs/Target.md)
  - [Unit](docs/Unit.md)
+ - [UpdateStateReasonsRequest](docs/UpdateStateReasonsRequest.md)
  - [WindowedMetric](docs/WindowedMetric.md)
  - [WindowedMetricSourceMetricsInner](docs/WindowedMetricSourceMetricsInner.md)
  - [WindowedMetricTemplateFunction](docs/WindowedMetricTemplateFunction.md)

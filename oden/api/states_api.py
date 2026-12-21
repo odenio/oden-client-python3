@@ -17,12 +17,15 @@ from typing import Any, Dict, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 
 from typing import List
+from oden.models.delete_state_reasons_request import DeleteStateReasonsRequest
+from oden.models.state_category import StateCategory
 from oden.models.state_category_detail import StateCategoryDetail
 from oden.models.state_category_search import StateCategorySearch
 from oden.models.state_category_set import StateCategorySet
 from oden.models.state_reason_detail import StateReasonDetail
 from oden.models.state_reason_search import StateReasonSearch
 from oden.models.state_reason_set import StateReasonSet
+from oden.models.update_state_reasons_request import UpdateStateReasonsRequest
 
 from oden.api_client import ApiClient, RequestSerialized
 from oden.api_response import ApiResponse
@@ -40,6 +43,587 @@ class StatesApi:
         if api_client is None:
             api_client = ApiClient.get_default()
         self.api_client = api_client
+
+
+    @validate_call
+    def delete_state_category(
+        self,
+        state_category: StateCategory,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> StateCategoryDetail:
+        """Delete a state category
+
+        Permanently deletes one of your organization's own state categories, named by `id` or by `name`. Oden's built-in categories cannot be deleted (400), and a category of another organization is reported as not found.  Only a category that nothing refers to can be deleted. A category that has ever had state reasons (including ones since removed with `delete_state_reasons`), labeled states, or state duration thresholds is kept, and the call returns 409; deactivate it instead with `set_state_category` and `active: false`, which hides it from operators without losing history. Reasons are never deleted as a side effect.  Deleting is not repeatable: once the category is gone, a second call returns 404. Returns the deleted category.  Requires an organization admin token. 
+
+        :param state_category: (required)
+        :type state_category: StateCategory
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._delete_state_category_serialize(
+            state_category=state_category,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "StateCategoryDetail",
+            '400': "SearchLines400Response",
+            '401': "GenericError",
+            '403': "GenericError",
+            '404': "GenericError",
+            '409': "GenericError",
+            '500': "SearchLines500Response",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    def delete_state_category_with_http_info(
+        self,
+        state_category: StateCategory,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[StateCategoryDetail]:
+        """Delete a state category
+
+        Permanently deletes one of your organization's own state categories, named by `id` or by `name`. Oden's built-in categories cannot be deleted (400), and a category of another organization is reported as not found.  Only a category that nothing refers to can be deleted. A category that has ever had state reasons (including ones since removed with `delete_state_reasons`), labeled states, or state duration thresholds is kept, and the call returns 409; deactivate it instead with `set_state_category` and `active: false`, which hides it from operators without losing history. Reasons are never deleted as a side effect.  Deleting is not repeatable: once the category is gone, a second call returns 404. Returns the deleted category.  Requires an organization admin token. 
+
+        :param state_category: (required)
+        :type state_category: StateCategory
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._delete_state_category_serialize(
+            state_category=state_category,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "StateCategoryDetail",
+            '400': "SearchLines400Response",
+            '401': "GenericError",
+            '403': "GenericError",
+            '404': "GenericError",
+            '409': "GenericError",
+            '500': "SearchLines500Response",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    def delete_state_category_without_preload_content(
+        self,
+        state_category: StateCategory,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """Delete a state category
+
+        Permanently deletes one of your organization's own state categories, named by `id` or by `name`. Oden's built-in categories cannot be deleted (400), and a category of another organization is reported as not found.  Only a category that nothing refers to can be deleted. A category that has ever had state reasons (including ones since removed with `delete_state_reasons`), labeled states, or state duration thresholds is kept, and the call returns 409; deactivate it instead with `set_state_category` and `active: false`, which hides it from operators without losing history. Reasons are never deleted as a side effect.  Deleting is not repeatable: once the category is gone, a second call returns 404. Returns the deleted category.  Requires an organization admin token. 
+
+        :param state_category: (required)
+        :type state_category: StateCategory
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._delete_state_category_serialize(
+            state_category=state_category,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "StateCategoryDetail",
+            '400': "SearchLines400Response",
+            '401': "GenericError",
+            '403': "GenericError",
+            '404': "GenericError",
+            '409': "GenericError",
+            '500': "SearchLines500Response",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _delete_state_category_serialize(
+        self,
+        state_category,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        # process the query parameters
+        # process the header parameters
+        # process the form parameters
+        # process the body parameter
+        if state_category is not None:
+            _body_params = state_category
+
+
+        # set the HTTP header `Accept`
+        if 'Accept' not in _header_params:
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json'
+                ]
+            )
+
+        # set the HTTP header `Content-Type`
+        if _content_type:
+            _header_params['Content-Type'] = _content_type
+        else:
+            _default_content_type = (
+                self.api_client.select_header_content_type(
+                    [
+                        'application/json'
+                    ]
+                )
+            )
+            if _default_content_type is not None:
+                _header_params['Content-Type'] = _default_content_type
+
+        # authentication setting
+        _auth_settings: List[str] = [
+            'APIKeyAuth'
+        ]
+
+        return self.api_client.param_serialize(
+            method='POST',
+            resource_path='/v2/state_category/delete',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
+    def delete_state_reasons(
+        self,
+        delete_state_reasons_request: DeleteStateReasonsRequest,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> List[StateReasonDetail]:
+        """Remove a state reason from one or more lines
+
+        Removes the reason `name` under `category` from every line in `lines`. States already labeled with it keep their label; the reason is just no longer defined on the line. To hide a reason while keeping it, use `update_state_reasons` with `active: false` instead.  Lines that do not have the reason are skipped, so calling this again is a no-op. Returns the reasons that were removed, in request order (empty when there was nothing to remove).  `category` may be given by `id` or `name`, and may be one of Oden's built-in categories; only reasons on your own lines are removed.  Requires an organization admin token and write access to every line. 
+
+        :param delete_state_reasons_request: (required)
+        :type delete_state_reasons_request: DeleteStateReasonsRequest
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._delete_state_reasons_serialize(
+            delete_state_reasons_request=delete_state_reasons_request,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "List[StateReasonDetail]",
+            '400': "SearchLines400Response",
+            '401': "GenericError",
+            '403': "GenericError",
+            '404': "GenericError",
+            '500': "SearchLines500Response",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    def delete_state_reasons_with_http_info(
+        self,
+        delete_state_reasons_request: DeleteStateReasonsRequest,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[List[StateReasonDetail]]:
+        """Remove a state reason from one or more lines
+
+        Removes the reason `name` under `category` from every line in `lines`. States already labeled with it keep their label; the reason is just no longer defined on the line. To hide a reason while keeping it, use `update_state_reasons` with `active: false` instead.  Lines that do not have the reason are skipped, so calling this again is a no-op. Returns the reasons that were removed, in request order (empty when there was nothing to remove).  `category` may be given by `id` or `name`, and may be one of Oden's built-in categories; only reasons on your own lines are removed.  Requires an organization admin token and write access to every line. 
+
+        :param delete_state_reasons_request: (required)
+        :type delete_state_reasons_request: DeleteStateReasonsRequest
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._delete_state_reasons_serialize(
+            delete_state_reasons_request=delete_state_reasons_request,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "List[StateReasonDetail]",
+            '400': "SearchLines400Response",
+            '401': "GenericError",
+            '403': "GenericError",
+            '404': "GenericError",
+            '500': "SearchLines500Response",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    def delete_state_reasons_without_preload_content(
+        self,
+        delete_state_reasons_request: DeleteStateReasonsRequest,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """Remove a state reason from one or more lines
+
+        Removes the reason `name` under `category` from every line in `lines`. States already labeled with it keep their label; the reason is just no longer defined on the line. To hide a reason while keeping it, use `update_state_reasons` with `active: false` instead.  Lines that do not have the reason are skipped, so calling this again is a no-op. Returns the reasons that were removed, in request order (empty when there was nothing to remove).  `category` may be given by `id` or `name`, and may be one of Oden's built-in categories; only reasons on your own lines are removed.  Requires an organization admin token and write access to every line. 
+
+        :param delete_state_reasons_request: (required)
+        :type delete_state_reasons_request: DeleteStateReasonsRequest
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._delete_state_reasons_serialize(
+            delete_state_reasons_request=delete_state_reasons_request,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "List[StateReasonDetail]",
+            '400': "SearchLines400Response",
+            '401': "GenericError",
+            '403': "GenericError",
+            '404': "GenericError",
+            '500': "SearchLines500Response",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _delete_state_reasons_serialize(
+        self,
+        delete_state_reasons_request,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        # process the query parameters
+        # process the header parameters
+        # process the form parameters
+        # process the body parameter
+        if delete_state_reasons_request is not None:
+            _body_params = delete_state_reasons_request
+
+
+        # set the HTTP header `Accept`
+        if 'Accept' not in _header_params:
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json'
+                ]
+            )
+
+        # set the HTTP header `Content-Type`
+        if _content_type:
+            _header_params['Content-Type'] = _content_type
+        else:
+            _default_content_type = (
+                self.api_client.select_header_content_type(
+                    [
+                        'application/json'
+                    ]
+                )
+            )
+            if _default_content_type is not None:
+                _header_params['Content-Type'] = _default_content_type
+
+        # authentication setting
+        _auth_settings: List[str] = [
+            'APIKeyAuth'
+        ]
+
+        return self.api_client.param_serialize(
+            method='POST',
+            resource_path='/v2/state_reason/delete',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
 
 
     @validate_call
@@ -928,7 +1512,7 @@ class StatesApi:
     ) -> List[StateReasonDetail]:
         """Create a state reason on one or more lines
 
-        Ensures the reason `name` exists under `category` on every line in `lines`. Lines that already have it are returned as they are; the rest are created in one transaction. The response has one entry per line, in request order, so calling this again is a no-op.  `category` may be given by `id` or `name` and must be one of your organization's own categories; Oden's built-in categories are read-only. `active` defaults to true and also re-activates an existing inactive reason (or deactivates with `false`).  Requires an organization admin token. 
+        Ensures the reason `name` exists under `category` on every line in `lines`. Lines that already have it are returned as they are; the rest are created in one transaction. The response has one entry per line, in request order, so calling this again is a no-op.  `category` may be given by `id` or `name` and must be one of your organization's own categories; Oden's built-in categories are read-only. `active` defaults to true and also re-activates an existing inactive reason (or deactivates with `false`).  Requires an organization admin token and write access to every line. 
 
         :param state_reason_set: (required)
         :type state_reason_set: StateReasonSet
@@ -1001,7 +1585,7 @@ class StatesApi:
     ) -> ApiResponse[List[StateReasonDetail]]:
         """Create a state reason on one or more lines
 
-        Ensures the reason `name` exists under `category` on every line in `lines`. Lines that already have it are returned as they are; the rest are created in one transaction. The response has one entry per line, in request order, so calling this again is a no-op.  `category` may be given by `id` or `name` and must be one of your organization's own categories; Oden's built-in categories are read-only. `active` defaults to true and also re-activates an existing inactive reason (or deactivates with `false`).  Requires an organization admin token. 
+        Ensures the reason `name` exists under `category` on every line in `lines`. Lines that already have it are returned as they are; the rest are created in one transaction. The response has one entry per line, in request order, so calling this again is a no-op.  `category` may be given by `id` or `name` and must be one of your organization's own categories; Oden's built-in categories are read-only. `active` defaults to true and also re-activates an existing inactive reason (or deactivates with `false`).  Requires an organization admin token and write access to every line. 
 
         :param state_reason_set: (required)
         :type state_reason_set: StateReasonSet
@@ -1074,7 +1658,7 @@ class StatesApi:
     ) -> RESTResponseType:
         """Create a state reason on one or more lines
 
-        Ensures the reason `name` exists under `category` on every line in `lines`. Lines that already have it are returned as they are; the rest are created in one transaction. The response has one entry per line, in request order, so calling this again is a no-op.  `category` may be given by `id` or `name` and must be one of your organization's own categories; Oden's built-in categories are read-only. `active` defaults to true and also re-activates an existing inactive reason (or deactivates with `false`).  Requires an organization admin token. 
+        Ensures the reason `name` exists under `category` on every line in `lines`. Lines that already have it are returned as they are; the rest are created in one transaction. The response has one entry per line, in request order, so calling this again is a no-op.  `category` may be given by `id` or `name` and must be one of your organization's own categories; Oden's built-in categories are read-only. `active` defaults to true and also re-activates an existing inactive reason (or deactivates with `false`).  Requires an organization admin token and write access to every line. 
 
         :param state_reason_set: (required)
         :type state_reason_set: StateReasonSet
@@ -1186,6 +1770,298 @@ class StatesApi:
         return self.api_client.param_serialize(
             method='POST',
             resource_path='/v2/state_reason/set',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
+    def update_state_reasons(
+        self,
+        update_state_reasons_request: UpdateStateReasonsRequest,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> List[StateReasonDetail]:
+        """Rename, activate or deactivate a state reason on one or more lines
+
+        Changes the existing reason `name` under `category` on every line in `lines`: `new_name` renames it, and `active` activates (`true`) or deactivates (`false`) it. Give at least one of the two; fields you omit keep each line's current value. Deactivated reasons stay on the line and in history but are no longer offered to operators.  Every line must already have the reason (create it with `set_state_reasons`); a line without it is a 404 and nothing is changed. A line that already has a reason called `new_name` under the category, besides the one being renamed, is a 409.  Calling this again is a no-op: a line whose reason already carries `new_name` (and no longer `name`) counts as renamed, and lines already in the requested state are returned unchanged. The response has one entry per line, in request order. Lines are updated one at a time, so if the call fails part way, call it again to finish.  `category` may be given by `id` or `name`, and may be one of Oden's built-in categories; only reasons on your own lines are changed.  Requires an organization admin token and write access to every line. 
+
+        :param update_state_reasons_request: (required)
+        :type update_state_reasons_request: UpdateStateReasonsRequest
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._update_state_reasons_serialize(
+            update_state_reasons_request=update_state_reasons_request,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "List[StateReasonDetail]",
+            '400': "SearchLines400Response",
+            '401': "GenericError",
+            '403': "GenericError",
+            '404': "GenericError",
+            '409': "GenericError",
+            '500': "SearchLines500Response",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    def update_state_reasons_with_http_info(
+        self,
+        update_state_reasons_request: UpdateStateReasonsRequest,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[List[StateReasonDetail]]:
+        """Rename, activate or deactivate a state reason on one or more lines
+
+        Changes the existing reason `name` under `category` on every line in `lines`: `new_name` renames it, and `active` activates (`true`) or deactivates (`false`) it. Give at least one of the two; fields you omit keep each line's current value. Deactivated reasons stay on the line and in history but are no longer offered to operators.  Every line must already have the reason (create it with `set_state_reasons`); a line without it is a 404 and nothing is changed. A line that already has a reason called `new_name` under the category, besides the one being renamed, is a 409.  Calling this again is a no-op: a line whose reason already carries `new_name` (and no longer `name`) counts as renamed, and lines already in the requested state are returned unchanged. The response has one entry per line, in request order. Lines are updated one at a time, so if the call fails part way, call it again to finish.  `category` may be given by `id` or `name`, and may be one of Oden's built-in categories; only reasons on your own lines are changed.  Requires an organization admin token and write access to every line. 
+
+        :param update_state_reasons_request: (required)
+        :type update_state_reasons_request: UpdateStateReasonsRequest
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._update_state_reasons_serialize(
+            update_state_reasons_request=update_state_reasons_request,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "List[StateReasonDetail]",
+            '400': "SearchLines400Response",
+            '401': "GenericError",
+            '403': "GenericError",
+            '404': "GenericError",
+            '409': "GenericError",
+            '500': "SearchLines500Response",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    def update_state_reasons_without_preload_content(
+        self,
+        update_state_reasons_request: UpdateStateReasonsRequest,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """Rename, activate or deactivate a state reason on one or more lines
+
+        Changes the existing reason `name` under `category` on every line in `lines`: `new_name` renames it, and `active` activates (`true`) or deactivates (`false`) it. Give at least one of the two; fields you omit keep each line's current value. Deactivated reasons stay on the line and in history but are no longer offered to operators.  Every line must already have the reason (create it with `set_state_reasons`); a line without it is a 404 and nothing is changed. A line that already has a reason called `new_name` under the category, besides the one being renamed, is a 409.  Calling this again is a no-op: a line whose reason already carries `new_name` (and no longer `name`) counts as renamed, and lines already in the requested state are returned unchanged. The response has one entry per line, in request order. Lines are updated one at a time, so if the call fails part way, call it again to finish.  `category` may be given by `id` or `name`, and may be one of Oden's built-in categories; only reasons on your own lines are changed.  Requires an organization admin token and write access to every line. 
+
+        :param update_state_reasons_request: (required)
+        :type update_state_reasons_request: UpdateStateReasonsRequest
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._update_state_reasons_serialize(
+            update_state_reasons_request=update_state_reasons_request,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "List[StateReasonDetail]",
+            '400': "SearchLines400Response",
+            '401': "GenericError",
+            '403': "GenericError",
+            '404': "GenericError",
+            '409': "GenericError",
+            '500': "SearchLines500Response",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _update_state_reasons_serialize(
+        self,
+        update_state_reasons_request,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        # process the query parameters
+        # process the header parameters
+        # process the form parameters
+        # process the body parameter
+        if update_state_reasons_request is not None:
+            _body_params = update_state_reasons_request
+
+
+        # set the HTTP header `Accept`
+        if 'Accept' not in _header_params:
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json'
+                ]
+            )
+
+        # set the HTTP header `Content-Type`
+        if _content_type:
+            _header_params['Content-Type'] = _content_type
+        else:
+            _default_content_type = (
+                self.api_client.select_header_content_type(
+                    [
+                        'application/json'
+                    ]
+                )
+            )
+            if _default_content_type is not None:
+                _header_params['Content-Type'] = _default_content_type
+
+        # authentication setting
+        _auth_settings: List[str] = [
+            'APIKeyAuth'
+        ]
+
+        return self.api_client.param_serialize(
+            method='POST',
+            resource_path='/v2/state_reason/update',
             path_params=_path_params,
             query_params=_query_params,
             header_params=_header_params,

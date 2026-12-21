@@ -27,6 +27,20 @@ class TestStatesApi(unittest.TestCase):
     def tearDown(self) -> None:
         pass
 
+    def test_delete_state_category(self) -> None:
+        """Test case for delete_state_category
+
+        Delete a state category
+        """
+        pass
+
+    def test_delete_state_reasons(self) -> None:
+        """Test case for delete_state_reasons
+
+        Remove a state reason from one or more lines
+        """
+        pass
+
     def test_search_state_categories(self) -> None:
         """Test case for search_state_categories
 
@@ -52,6 +66,13 @@ class TestStatesApi(unittest.TestCase):
         """Test case for set_state_reasons
 
         Create a state reason on one or more lines
+        """
+        pass
+
+    def test_update_state_reasons(self) -> None:
+        """Test case for update_state_reasons
+
+        Rename, activate or deactivate a state reason on one or more lines
         """
         pass
 

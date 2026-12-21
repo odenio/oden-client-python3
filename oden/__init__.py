@@ -68,6 +68,7 @@ __all__ = [
     "DeleteMetricGroupRequest",
     "DeleteMetricIntervalTypeMappingRequest",
     "DeleteMetricsRequest",
+    "DeleteStateReasonsRequest",
     "Device",
     "Factory",
     "GenericError",
@@ -145,6 +146,7 @@ __all__ = [
     "StateReasonSet",
     "Target",
     "Unit",
+    "UpdateStateReasonsRequest",
     "WindowedMetric",
     "WindowedMetricSourceMetricsInner",
     "WindowedMetricTemplateFunction",
@@ -205,6 +207,7 @@ from oden.models.delete_calculated_metric_request import DeleteCalculatedMetricR
 from oden.models.delete_metric_group_request import DeleteMetricGroupRequest as DeleteMetricGroupRequest
 from oden.models.delete_metric_interval_type_mapping_request import DeleteMetricIntervalTypeMappingRequest as DeleteMetricIntervalTypeMappingRequest
 from oden.models.delete_metrics_request import DeleteMetricsRequest as DeleteMetricsRequest
+from oden.models.delete_state_reasons_request import DeleteStateReasonsRequest as DeleteStateReasonsRequest
 from oden.models.device import Device as Device
 from oden.models.factory import Factory as Factory
 from oden.models.generic_error import GenericError as GenericError
@@ -282,6 +285,7 @@ from oden.models.state_reason_search import StateReasonSearch as StateReasonSear
 from oden.models.state_reason_set import StateReasonSet as StateReasonSet
 from oden.models.target import Target as Target
 from oden.models.unit import Unit as Unit
+from oden.models.update_state_reasons_request import UpdateStateReasonsRequest as UpdateStateReasonsRequest
 from oden.models.windowed_metric import WindowedMetric as WindowedMetric
 from oden.models.windowed_metric_source_metrics_inner import WindowedMetricSourceMetricsInner as WindowedMetricSourceMetricsInner
 from oden.models.windowed_metric_template_function import WindowedMetricTemplateFunction as WindowedMetricTemplateFunction

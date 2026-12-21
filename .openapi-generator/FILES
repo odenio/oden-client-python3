@@ -29,6 +29,7 @@ docs/DeleteCalculatedMetricRequest.md
 docs/DeleteMetricGroupRequest.md
 docs/DeleteMetricIntervalTypeMappingRequest.md
 docs/DeleteMetricsRequest.md
+docs/DeleteStateReasonsRequest.md
 docs/Device.md
 docs/Factory.md
 docs/GenericError.md
@@ -120,6 +121,7 @@ docs/StatesApi.md
 docs/Target.md
 docs/TargetsApi.md
 docs/Unit.md
+docs/UpdateStateReasonsRequest.md
 docs/WindowedMetric.md
 docs/WindowedMetricSourceMetricsInner.md
 docs/WindowedMetricTemplateFunction.md
@@ -173,6 +175,7 @@ oden/models/delete_calculated_metric_request.py
 oden/models/delete_metric_group_request.py
 oden/models/delete_metric_interval_type_mapping_request.py
 oden/models/delete_metrics_request.py
+oden/models/delete_state_reasons_request.py
 oden/models/device.py
 oden/models/factory.py
 oden/models/generic_error.py
@@ -250,6 +253,7 @@ oden/models/state_reason_search.py
 oden/models/state_reason_set.py
 oden/models/target.py
 oden/models/unit.py
+oden/models/update_state_reasons_request.py
 oden/models/windowed_metric.py
 oden/models/windowed_metric_source_metrics_inner.py
 oden/models/windowed_metric_template_function.py
@@ -287,6 +291,7 @@ test/test_delete_calculated_metric_request.py
 test/test_delete_metric_group_request.py
 test/test_delete_metric_interval_type_mapping_request.py
 test/test_delete_metrics_request.py
+test/test_delete_state_reasons_request.py
 test/test_device.py
 test/test_factory.py
 test/test_generic_error.py
@@ -378,6 +383,7 @@ test/test_states_api.py
 test/test_target.py
 test/test_targets_api.py
 test/test_unit.py
+test/test_update_state_reasons_request.py
 test/test_windowed_metric.py
 test/test_windowed_metric_source_metrics_inner.py
 test/test_windowed_metric_template_function.py
