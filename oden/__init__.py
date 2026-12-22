@@ -36,6 +36,7 @@ __all__ = [
     "ScrapYieldDataApi",
     "StatesApi",
     "TargetsApi",
+    "TurbineApi",
     "WindowedMetricsApi",
     "ApiResponse",
     "ApiClient",
@@ -97,6 +98,7 @@ __all__ = [
     "MetricGroupMapping",
     "MetricIntervalTypeMapping",
     "MetricType",
+    "OQLGeneratedMetric",
     "OQLQuery",
     "ParameterError",
     "ProcessAIConfig",
@@ -106,6 +108,9 @@ __all__ = [
     "QualitySchema",
     "QualityTest",
     "RunMetadata",
+    "ScheduledQuery",
+    "ScheduledQueryTask",
+    "ScheduledQueryTaskStatus",
     "ScrapYieldData",
     "ScrapYieldSchema",
     "SearchAlertsRequest",
@@ -119,7 +124,10 @@ __all__ = [
     "SearchMaintenanceWorkOrdersRequest",
     "SearchMetricIntervalTypeMappingsRequest",
     "SearchMetricsRequest",
+    "SearchOqlGeneratedMetricsRequest",
     "SearchProcessAiConfigRevisionsRequest",
+    "SearchScheduledQueriesRequest",
+    "SearchScheduledQueryTasksRequest",
     "SearchScrapYieldRequest",
     "SearchWindowedMetricTemplateFunctionsRequest",
     "SetAlertRequest",
@@ -179,6 +187,7 @@ from oden.api.quality_test_api import QualityTestApi as QualityTestApi
 from oden.api.scrap_yield_data_api import ScrapYieldDataApi as ScrapYieldDataApi
 from oden.api.states_api import StatesApi as StatesApi
 from oden.api.targets_api import TargetsApi as TargetsApi
+from oden.api.turbine_api import TurbineApi as TurbineApi
 from oden.api.windowed_metrics_api import WindowedMetricsApi as WindowedMetricsApi
 
 # import ApiClient
@@ -244,6 +253,7 @@ from oden.models.metric_group_label import MetricGroupLabel as MetricGroupLabel
 from oden.models.metric_group_mapping import MetricGroupMapping as MetricGroupMapping
 from oden.models.metric_interval_type_mapping import MetricIntervalTypeMapping as MetricIntervalTypeMapping
 from oden.models.metric_type import MetricType as MetricType
+from oden.models.oql_generated_metric import OQLGeneratedMetric as OQLGeneratedMetric
 from oden.models.oql_query import OQLQuery as OQLQuery
 from oden.models.parameter_error import ParameterError as ParameterError
 from oden.models.process_ai_config import ProcessAIConfig as ProcessAIConfig
@@ -253,6 +263,9 @@ from oden.models.product_mapping import ProductMapping as ProductMapping
 from oden.models.quality_schema import QualitySchema as QualitySchema
 from oden.models.quality_test import QualityTest as QualityTest
 from oden.models.run_metadata import RunMetadata as RunMetadata
+from oden.models.scheduled_query import ScheduledQuery as ScheduledQuery
+from oden.models.scheduled_query_task import ScheduledQueryTask as ScheduledQueryTask
+from oden.models.scheduled_query_task_status import ScheduledQueryTaskStatus as ScheduledQueryTaskStatus
 from oden.models.scrap_yield_data import ScrapYieldData as ScrapYieldData
 from oden.models.scrap_yield_schema import ScrapYieldSchema as ScrapYieldSchema
 from oden.models.search_alerts_request import SearchAlertsRequest as SearchAlertsRequest
@@ -266,7 +279,10 @@ from oden.models.search_machines_request import SearchMachinesRequest as SearchM
 from oden.models.search_maintenance_work_orders_request import SearchMaintenanceWorkOrdersRequest as SearchMaintenanceWorkOrdersRequest
 from oden.models.search_metric_interval_type_mappings_request import SearchMetricIntervalTypeMappingsRequest as SearchMetricIntervalTypeMappingsRequest
 from oden.models.search_metrics_request import SearchMetricsRequest as SearchMetricsRequest
+from oden.models.search_oql_generated_metrics_request import SearchOqlGeneratedMetricsRequest as SearchOqlGeneratedMetricsRequest
 from oden.models.search_process_ai_config_revisions_request import SearchProcessAiConfigRevisionsRequest as SearchProcessAiConfigRevisionsRequest
+from oden.models.search_scheduled_queries_request import SearchScheduledQueriesRequest as SearchScheduledQueriesRequest
+from oden.models.search_scheduled_query_tasks_request import SearchScheduledQueryTasksRequest as SearchScheduledQueryTasksRequest
 from oden.models.search_scrap_yield_request import SearchScrapYieldRequest as SearchScrapYieldRequest
 from oden.models.search_windowed_metric_template_functions_request import SearchWindowedMetricTemplateFunctionsRequest as SearchWindowedMetricTemplateFunctionsRequest
 from oden.models.set_alert_request import SetAlertRequest as SetAlertRequest

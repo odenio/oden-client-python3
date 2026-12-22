@@ -64,6 +64,7 @@ docs/MetricIntervalTypeMapping.md
 docs/MetricType.md
 docs/MetricsApi.md
 docs/OQLApi.md
+docs/OQLGeneratedMetric.md
 docs/OQLQuery.md
 docs/ParameterError.md
 docs/ProcessAIApi.md
@@ -78,6 +79,9 @@ docs/QualitySchema.md
 docs/QualityTest.md
 docs/QualityTestApi.md
 docs/RunMetadata.md
+docs/ScheduledQuery.md
+docs/ScheduledQueryTask.md
+docs/ScheduledQueryTaskStatus.md
 docs/ScrapYieldData.md
 docs/ScrapYieldDataApi.md
 docs/ScrapYieldSchema.md
@@ -92,7 +96,10 @@ docs/SearchMachinesRequest.md
 docs/SearchMaintenanceWorkOrdersRequest.md
 docs/SearchMetricIntervalTypeMappingsRequest.md
 docs/SearchMetricsRequest.md
+docs/SearchOqlGeneratedMetricsRequest.md
 docs/SearchProcessAiConfigRevisionsRequest.md
+docs/SearchScheduledQueriesRequest.md
+docs/SearchScheduledQueryTasksRequest.md
 docs/SearchScrapYieldRequest.md
 docs/SearchWindowedMetricTemplateFunctionsRequest.md
 docs/SetAlertRequest.md
@@ -128,6 +135,7 @@ docs/StateReasonSet.md
 docs/StatesApi.md
 docs/Target.md
 docs/TargetsApi.md
+docs/TurbineApi.md
 docs/Unit.md
 docs/UpdateStateReasonsRequest.md
 docs/WindowedMetric.md
@@ -155,6 +163,7 @@ oden/api/quality_test_api.py
 oden/api/scrap_yield_data_api.py
 oden/api/states_api.py
 oden/api/targets_api.py
+oden/api/turbine_api.py
 oden/api/windowed_metrics_api.py
 oden/api_client.py
 oden/api_response.py
@@ -212,6 +221,7 @@ oden/models/metric_group_label.py
 oden/models/metric_group_mapping.py
 oden/models/metric_interval_type_mapping.py
 oden/models/metric_type.py
+oden/models/oql_generated_metric.py
 oden/models/oql_query.py
 oden/models/parameter_error.py
 oden/models/process_ai_config.py
@@ -221,6 +231,9 @@ oden/models/product_mapping.py
 oden/models/quality_schema.py
 oden/models/quality_test.py
 oden/models/run_metadata.py
+oden/models/scheduled_query.py
+oden/models/scheduled_query_task.py
+oden/models/scheduled_query_task_status.py
 oden/models/scrap_yield_data.py
 oden/models/scrap_yield_schema.py
 oden/models/search_alerts_request.py
@@ -234,7 +247,10 @@ oden/models/search_machines_request.py
 oden/models/search_maintenance_work_orders_request.py
 oden/models/search_metric_interval_type_mappings_request.py
 oden/models/search_metrics_request.py
+oden/models/search_oql_generated_metrics_request.py
 oden/models/search_process_ai_config_revisions_request.py
+oden/models/search_scheduled_queries_request.py
+oden/models/search_scheduled_query_tasks_request.py
 oden/models/search_scrap_yield_request.py
 oden/models/search_windowed_metric_template_functions_request.py
 oden/models/set_alert_request.py
@@ -342,6 +358,7 @@ test/test_metric_interval_type_mapping.py
 test/test_metric_type.py
 test/test_metrics_api.py
 test/test_oql_api.py
+test/test_oql_generated_metric.py
 test/test_oql_query.py
 test/test_parameter_error.py
 test/test_process_ai_api.py
@@ -356,6 +373,9 @@ test/test_quality_schema.py
 test/test_quality_test.py
 test/test_quality_test_api.py
 test/test_run_metadata.py
+test/test_scheduled_query.py
+test/test_scheduled_query_task.py
+test/test_scheduled_query_task_status.py
 test/test_scrap_yield_data.py
 test/test_scrap_yield_data_api.py
 test/test_scrap_yield_schema.py
@@ -370,7 +390,10 @@ test/test_search_machines_request.py
 test/test_search_maintenance_work_orders_request.py
 test/test_search_metric_interval_type_mappings_request.py
 test/test_search_metrics_request.py
+test/test_search_oql_generated_metrics_request.py
 test/test_search_process_ai_config_revisions_request.py
+test/test_search_scheduled_queries_request.py
+test/test_search_scheduled_query_tasks_request.py
 test/test_search_scrap_yield_request.py
 test/test_search_windowed_metric_template_functions_request.py
 test/test_set_alert_request.py
@@ -406,6 +429,7 @@ test/test_state_reason_set.py
 test/test_states_api.py
 test/test_target.py
 test/test_targets_api.py
+test/test_turbine_api.py
 test/test_unit.py
 test/test_update_state_reasons_request.py
 test/test_windowed_metric.py

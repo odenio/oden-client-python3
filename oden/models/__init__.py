@@ -65,6 +65,7 @@ from oden.models.metric_group_label import MetricGroupLabel
 from oden.models.metric_group_mapping import MetricGroupMapping
 from oden.models.metric_interval_type_mapping import MetricIntervalTypeMapping
 from oden.models.metric_type import MetricType
+from oden.models.oql_generated_metric import OQLGeneratedMetric
 from oden.models.oql_query import OQLQuery
 from oden.models.parameter_error import ParameterError
 from oden.models.process_ai_config import ProcessAIConfig
@@ -74,6 +75,9 @@ from oden.models.product_mapping import ProductMapping
 from oden.models.quality_schema import QualitySchema
 from oden.models.quality_test import QualityTest
 from oden.models.run_metadata import RunMetadata
+from oden.models.scheduled_query import ScheduledQuery
+from oden.models.scheduled_query_task import ScheduledQueryTask
+from oden.models.scheduled_query_task_status import ScheduledQueryTaskStatus
 from oden.models.scrap_yield_data import ScrapYieldData
 from oden.models.scrap_yield_schema import ScrapYieldSchema
 from oden.models.search_alerts_request import SearchAlertsRequest
@@ -87,7 +91,10 @@ from oden.models.search_machines_request import SearchMachinesRequest
 from oden.models.search_maintenance_work_orders_request import SearchMaintenanceWorkOrdersRequest
 from oden.models.search_metric_interval_type_mappings_request import SearchMetricIntervalTypeMappingsRequest
 from oden.models.search_metrics_request import SearchMetricsRequest
+from oden.models.search_oql_generated_metrics_request import SearchOqlGeneratedMetricsRequest
 from oden.models.search_process_ai_config_revisions_request import SearchProcessAiConfigRevisionsRequest
+from oden.models.search_scheduled_queries_request import SearchScheduledQueriesRequest
+from oden.models.search_scheduled_query_tasks_request import SearchScheduledQueryTasksRequest
 from oden.models.search_scrap_yield_request import SearchScrapYieldRequest
 from oden.models.search_windowed_metric_template_functions_request import SearchWindowedMetricTemplateFunctionsRequest
 from oden.models.set_alert_request import SetAlertRequest
