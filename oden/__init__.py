@@ -35,6 +35,7 @@ __all__ = [
     "ProductsApi",
     "QualityTestApi",
     "ScrapYieldDataApi",
+    "ShiftsApi",
     "StatesApi",
     "TargetsApi",
     "TurbineApi",
@@ -81,6 +82,8 @@ __all__ = [
     "DeleteMetricGroupRequest",
     "DeleteMetricIntervalTypeMappingRequest",
     "DeleteMetricsRequest",
+    "DeleteShiftGroup200Response",
+    "DeleteShiftGroupRequest",
     "DeleteStateReasonsRequest",
     "Device",
     "DisableAlertRequest",
@@ -157,6 +160,7 @@ __all__ = [
     "SearchScheduledQueryTasksRequest",
     "SearchScrapCodesRequest",
     "SearchScrapYieldRequest",
+    "SearchShiftGroupsRequest",
     "SearchWindowedMetricTemplateFunctionsRequest",
     "SetAlertRequest",
     "SetAlertRequestSubscriptions",
@@ -184,6 +188,8 @@ __all__ = [
     "SetScrapCodesRequest",
     "SetScrapCodesRequestScrapCodesInner",
     "SetScrapYieldRequest",
+    "Shift",
+    "ShiftGroup",
     "StateCategory",
     "StateCategoryDetail",
     "StateCategorySearch",
@@ -222,6 +228,7 @@ from oden.api.product_mappings_api import ProductMappingsApi as ProductMappingsA
 from oden.api.products_api import ProductsApi as ProductsApi
 from oden.api.quality_test_api import QualityTestApi as QualityTestApi
 from oden.api.scrap_yield_data_api import ScrapYieldDataApi as ScrapYieldDataApi
+from oden.api.shifts_api import ShiftsApi as ShiftsApi
 from oden.api.states_api import StatesApi as StatesApi
 from oden.api.targets_api import TargetsApi as TargetsApi
 from oden.api.turbine_api import TurbineApi as TurbineApi
@@ -272,6 +279,8 @@ from oden.models.delete_calculated_metric_request import DeleteCalculatedMetricR
 from oden.models.delete_metric_group_request import DeleteMetricGroupRequest as DeleteMetricGroupRequest
 from oden.models.delete_metric_interval_type_mapping_request import DeleteMetricIntervalTypeMappingRequest as DeleteMetricIntervalTypeMappingRequest
 from oden.models.delete_metrics_request import DeleteMetricsRequest as DeleteMetricsRequest
+from oden.models.delete_shift_group200_response import DeleteShiftGroup200Response as DeleteShiftGroup200Response
+from oden.models.delete_shift_group_request import DeleteShiftGroupRequest as DeleteShiftGroupRequest
 from oden.models.delete_state_reasons_request import DeleteStateReasonsRequest as DeleteStateReasonsRequest
 from oden.models.device import Device as Device
 from oden.models.disable_alert_request import DisableAlertRequest as DisableAlertRequest
@@ -348,6 +357,7 @@ from oden.models.search_scheduled_queries_request import SearchScheduledQueriesR
 from oden.models.search_scheduled_query_tasks_request import SearchScheduledQueryTasksRequest as SearchScheduledQueryTasksRequest
 from oden.models.search_scrap_codes_request import SearchScrapCodesRequest as SearchScrapCodesRequest
 from oden.models.search_scrap_yield_request import SearchScrapYieldRequest as SearchScrapYieldRequest
+from oden.models.search_shift_groups_request import SearchShiftGroupsRequest as SearchShiftGroupsRequest
 from oden.models.search_windowed_metric_template_functions_request import SearchWindowedMetricTemplateFunctionsRequest as SearchWindowedMetricTemplateFunctionsRequest
 from oden.models.set_alert_request import SetAlertRequest as SetAlertRequest
 from oden.models.set_alert_request_subscriptions import SetAlertRequestSubscriptions as SetAlertRequestSubscriptions
@@ -375,6 +385,8 @@ from oden.models.set_process_ai_config_request import SetProcessAiConfigRequest 
 from oden.models.set_scrap_codes_request import SetScrapCodesRequest as SetScrapCodesRequest
 from oden.models.set_scrap_codes_request_scrap_codes_inner import SetScrapCodesRequestScrapCodesInner as SetScrapCodesRequestScrapCodesInner
 from oden.models.set_scrap_yield_request import SetScrapYieldRequest as SetScrapYieldRequest
+from oden.models.shift import Shift as Shift
+from oden.models.shift_group import ShiftGroup as ShiftGroup
 from oden.models.state_category import StateCategory as StateCategory
 from oden.models.state_category_detail import StateCategoryDetail as StateCategoryDetail
 from oden.models.state_category_search import StateCategorySearch as StateCategorySearch

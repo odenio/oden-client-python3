@@ -47,6 +47,8 @@ from oden.models.delete_calculated_metric_request import DeleteCalculatedMetricR
 from oden.models.delete_metric_group_request import DeleteMetricGroupRequest
 from oden.models.delete_metric_interval_type_mapping_request import DeleteMetricIntervalTypeMappingRequest
 from oden.models.delete_metrics_request import DeleteMetricsRequest
+from oden.models.delete_shift_group200_response import DeleteShiftGroup200Response
+from oden.models.delete_shift_group_request import DeleteShiftGroupRequest
 from oden.models.delete_state_reasons_request import DeleteStateReasonsRequest
 from oden.models.device import Device
 from oden.models.disable_alert_request import DisableAlertRequest
@@ -123,6 +125,7 @@ from oden.models.search_scheduled_queries_request import SearchScheduledQueriesR
 from oden.models.search_scheduled_query_tasks_request import SearchScheduledQueryTasksRequest
 from oden.models.search_scrap_codes_request import SearchScrapCodesRequest
 from oden.models.search_scrap_yield_request import SearchScrapYieldRequest
+from oden.models.search_shift_groups_request import SearchShiftGroupsRequest
 from oden.models.search_windowed_metric_template_functions_request import SearchWindowedMetricTemplateFunctionsRequest
 from oden.models.set_alert_request import SetAlertRequest
 from oden.models.set_alert_request_subscriptions import SetAlertRequestSubscriptions
@@ -150,6 +153,8 @@ from oden.models.set_process_ai_config_request import SetProcessAiConfigRequest
 from oden.models.set_scrap_codes_request import SetScrapCodesRequest
 from oden.models.set_scrap_codes_request_scrap_codes_inner import SetScrapCodesRequestScrapCodesInner
 from oden.models.set_scrap_yield_request import SetScrapYieldRequest
+from oden.models.shift import Shift
+from oden.models.shift_group import ShiftGroup
 from oden.models.state_category import StateCategory
 from oden.models.state_category_detail import StateCategoryDetail
 from oden.models.state_category_search import StateCategorySearch

@@ -40,6 +40,8 @@ docs/DeleteCalculatedMetricRequest.md
 docs/DeleteMetricGroupRequest.md
 docs/DeleteMetricIntervalTypeMappingRequest.md
 docs/DeleteMetricsRequest.md
+docs/DeleteShiftGroup200Response.md
+docs/DeleteShiftGroupRequest.md
 docs/DeleteStateReasonsRequest.md
 docs/Device.md
 docs/DisableAlertRequest.md
@@ -129,6 +131,7 @@ docs/SearchScheduledQueriesRequest.md
 docs/SearchScheduledQueryTasksRequest.md
 docs/SearchScrapCodesRequest.md
 docs/SearchScrapYieldRequest.md
+docs/SearchShiftGroupsRequest.md
 docs/SearchWindowedMetricTemplateFunctionsRequest.md
 docs/SetAlertRequest.md
 docs/SetAlertRequestSubscriptions.md
@@ -156,6 +159,9 @@ docs/SetProcessAiConfigRequest.md
 docs/SetScrapCodesRequest.md
 docs/SetScrapCodesRequestScrapCodesInner.md
 docs/SetScrapYieldRequest.md
+docs/Shift.md
+docs/ShiftGroup.md
+docs/ShiftsApi.md
 docs/StateCategory.md
 docs/StateCategoryDetail.md
 docs/StateCategorySearch.md
@@ -198,6 +204,7 @@ oden/api/product_mappings_api.py
 oden/api/products_api.py
 oden/api/quality_test_api.py
 oden/api/scrap_yield_data_api.py
+oden/api/shifts_api.py
 oden/api/states_api.py
 oden/api/targets_api.py
 oden/api/turbine_api.py
@@ -240,6 +247,8 @@ oden/models/delete_calculated_metric_request.py
 oden/models/delete_metric_group_request.py
 oden/models/delete_metric_interval_type_mapping_request.py
 oden/models/delete_metrics_request.py
+oden/models/delete_shift_group200_response.py
+oden/models/delete_shift_group_request.py
 oden/models/delete_state_reasons_request.py
 oden/models/device.py
 oden/models/disable_alert_request.py
@@ -316,6 +325,7 @@ oden/models/search_scheduled_queries_request.py
 oden/models/search_scheduled_query_tasks_request.py
 oden/models/search_scrap_codes_request.py
 oden/models/search_scrap_yield_request.py
+oden/models/search_shift_groups_request.py
 oden/models/search_windowed_metric_template_functions_request.py
 oden/models/set_alert_request.py
 oden/models/set_alert_request_subscriptions.py
@@ -343,6 +353,8 @@ oden/models/set_process_ai_config_request.py
 oden/models/set_scrap_codes_request.py
 oden/models/set_scrap_codes_request_scrap_codes_inner.py
 oden/models/set_scrap_yield_request.py
+oden/models/shift.py
+oden/models/shift_group.py
 oden/models/state_category.py
 oden/models/state_category_detail.py
 oden/models/state_category_search.py
@@ -406,6 +418,8 @@ test/test_delete_calculated_metric_request.py
 test/test_delete_metric_group_request.py
 test/test_delete_metric_interval_type_mapping_request.py
 test/test_delete_metrics_request.py
+test/test_delete_shift_group200_response.py
+test/test_delete_shift_group_request.py
 test/test_delete_state_reasons_request.py
 test/test_device.py
 test/test_disable_alert_request.py
@@ -495,6 +509,7 @@ test/test_search_scheduled_queries_request.py
 test/test_search_scheduled_query_tasks_request.py
 test/test_search_scrap_codes_request.py
 test/test_search_scrap_yield_request.py
+test/test_search_shift_groups_request.py
 test/test_search_windowed_metric_template_functions_request.py
 test/test_set_alert_request.py
 test/test_set_alert_request_subscriptions.py
@@ -522,6 +537,9 @@ test/test_set_process_ai_config_request.py
 test/test_set_scrap_codes_request.py
 test/test_set_scrap_codes_request_scrap_codes_inner.py
 test/test_set_scrap_yield_request.py
+test/test_shift.py
+test/test_shift_group.py
+test/test_shifts_api.py
 test/test_state_category.py
 test/test_state_category_detail.py
 test/test_state_category_search.py
