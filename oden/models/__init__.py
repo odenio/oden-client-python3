@@ -66,6 +66,8 @@ from oden.models.metric_group_mapping import MetricGroupMapping
 from oden.models.metric_interval_type_mapping import MetricIntervalTypeMapping
 from oden.models.metric_type import MetricType
 from oden.models.oql_generated_metric import OQLGeneratedMetric
+from oden.models.oql_macro import OQLMacro
+from oden.models.oql_macro_revision import OQLMacroRevision
 from oden.models.oql_query import OQLQuery
 from oden.models.parameter_error import ParameterError
 from oden.models.process_ai_config import ProcessAIConfig
@@ -74,6 +76,7 @@ from oden.models.product_attribute import ProductAttribute
 from oden.models.product_mapping import ProductMapping
 from oden.models.quality_schema import QualitySchema
 from oden.models.quality_test import QualityTest
+from oden.models.restore_oql_macro_revision_request import RestoreOqlMacroRevisionRequest
 from oden.models.run_metadata import RunMetadata
 from oden.models.scheduled_query import ScheduledQuery
 from oden.models.scheduled_query_task import ScheduledQueryTask
@@ -92,6 +95,8 @@ from oden.models.search_maintenance_work_orders_request import SearchMaintenance
 from oden.models.search_metric_interval_type_mappings_request import SearchMetricIntervalTypeMappingsRequest
 from oden.models.search_metrics_request import SearchMetricsRequest
 from oden.models.search_oql_generated_metrics_request import SearchOqlGeneratedMetricsRequest
+from oden.models.search_oql_macro_revisions_request import SearchOqlMacroRevisionsRequest
+from oden.models.search_oql_macros_request import SearchOqlMacrosRequest
 from oden.models.search_process_ai_config_revisions_request import SearchProcessAiConfigRevisionsRequest
 from oden.models.search_scheduled_queries_request import SearchScheduledQueriesRequest
 from oden.models.search_scheduled_query_tasks_request import SearchScheduledQueryTasksRequest
@@ -114,6 +119,7 @@ from oden.models.set_metric_group_request import SetMetricGroupRequest
 from oden.models.set_metric_interval_type_mapping_request import SetMetricIntervalTypeMappingRequest
 from oden.models.set_metrics_request import SetMetricsRequest
 from oden.models.set_metrics_request_metrics_inner import SetMetricsRequestMetricsInner
+from oden.models.set_oql_macro_request import SetOqlMacroRequest
 from oden.models.set_performance_target_request import SetPerformanceTargetRequest
 from oden.models.set_process_ai_config_request import SetProcessAiConfigRequest
 from oden.models.set_scrap_yield_request import SetScrapYieldRequest

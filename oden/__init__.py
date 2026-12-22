@@ -99,6 +99,8 @@ __all__ = [
     "MetricIntervalTypeMapping",
     "MetricType",
     "OQLGeneratedMetric",
+    "OQLMacro",
+    "OQLMacroRevision",
     "OQLQuery",
     "ParameterError",
     "ProcessAIConfig",
@@ -107,6 +109,7 @@ __all__ = [
     "ProductMapping",
     "QualitySchema",
     "QualityTest",
+    "RestoreOqlMacroRevisionRequest",
     "RunMetadata",
     "ScheduledQuery",
     "ScheduledQueryTask",
@@ -125,6 +128,8 @@ __all__ = [
     "SearchMetricIntervalTypeMappingsRequest",
     "SearchMetricsRequest",
     "SearchOqlGeneratedMetricsRequest",
+    "SearchOqlMacroRevisionsRequest",
+    "SearchOqlMacrosRequest",
     "SearchProcessAiConfigRevisionsRequest",
     "SearchScheduledQueriesRequest",
     "SearchScheduledQueryTasksRequest",
@@ -147,6 +152,7 @@ __all__ = [
     "SetMetricIntervalTypeMappingRequest",
     "SetMetricsRequest",
     "SetMetricsRequestMetricsInner",
+    "SetOqlMacroRequest",
     "SetPerformanceTargetRequest",
     "SetProcessAiConfigRequest",
     "SetScrapYieldRequest",
@@ -254,6 +260,8 @@ from oden.models.metric_group_mapping import MetricGroupMapping as MetricGroupMa
 from oden.models.metric_interval_type_mapping import MetricIntervalTypeMapping as MetricIntervalTypeMapping
 from oden.models.metric_type import MetricType as MetricType
 from oden.models.oql_generated_metric import OQLGeneratedMetric as OQLGeneratedMetric
+from oden.models.oql_macro import OQLMacro as OQLMacro
+from oden.models.oql_macro_revision import OQLMacroRevision as OQLMacroRevision
 from oden.models.oql_query import OQLQuery as OQLQuery
 from oden.models.parameter_error import ParameterError as ParameterError
 from oden.models.process_ai_config import ProcessAIConfig as ProcessAIConfig
@@ -262,6 +270,7 @@ from oden.models.product_attribute import ProductAttribute as ProductAttribute
 from oden.models.product_mapping import ProductMapping as ProductMapping
 from oden.models.quality_schema import QualitySchema as QualitySchema
 from oden.models.quality_test import QualityTest as QualityTest
+from oden.models.restore_oql_macro_revision_request import RestoreOqlMacroRevisionRequest as RestoreOqlMacroRevisionRequest
 from oden.models.run_metadata import RunMetadata as RunMetadata
 from oden.models.scheduled_query import ScheduledQuery as ScheduledQuery
 from oden.models.scheduled_query_task import ScheduledQueryTask as ScheduledQueryTask
@@ -280,6 +289,8 @@ from oden.models.search_maintenance_work_orders_request import SearchMaintenance
 from oden.models.search_metric_interval_type_mappings_request import SearchMetricIntervalTypeMappingsRequest as SearchMetricIntervalTypeMappingsRequest
 from oden.models.search_metrics_request import SearchMetricsRequest as SearchMetricsRequest
 from oden.models.search_oql_generated_metrics_request import SearchOqlGeneratedMetricsRequest as SearchOqlGeneratedMetricsRequest
+from oden.models.search_oql_macro_revisions_request import SearchOqlMacroRevisionsRequest as SearchOqlMacroRevisionsRequest
+from oden.models.search_oql_macros_request import SearchOqlMacrosRequest as SearchOqlMacrosRequest
 from oden.models.search_process_ai_config_revisions_request import SearchProcessAiConfigRevisionsRequest as SearchProcessAiConfigRevisionsRequest
 from oden.models.search_scheduled_queries_request import SearchScheduledQueriesRequest as SearchScheduledQueriesRequest
 from oden.models.search_scheduled_query_tasks_request import SearchScheduledQueryTasksRequest as SearchScheduledQueryTasksRequest
@@ -302,6 +313,7 @@ from oden.models.set_metric_group_request import SetMetricGroupRequest as SetMet
 from oden.models.set_metric_interval_type_mapping_request import SetMetricIntervalTypeMappingRequest as SetMetricIntervalTypeMappingRequest
 from oden.models.set_metrics_request import SetMetricsRequest as SetMetricsRequest
 from oden.models.set_metrics_request_metrics_inner import SetMetricsRequestMetricsInner as SetMetricsRequestMetricsInner
+from oden.models.set_oql_macro_request import SetOqlMacroRequest as SetOqlMacroRequest
 from oden.models.set_performance_target_request import SetPerformanceTargetRequest as SetPerformanceTargetRequest
 from oden.models.set_process_ai_config_request import SetProcessAiConfigRequest as SetProcessAiConfigRequest
 from oden.models.set_scrap_yield_request import SetScrapYieldRequest as SetScrapYieldRequest

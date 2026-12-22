@@ -27,10 +27,45 @@ class TestOQLApi(unittest.TestCase):
     def tearDown(self) -> None:
         pass
 
+    def test_delete_oql_macro(self) -> None:
+        """Test case for delete_oql_macro
+
+        Delete an OQL macro
+        """
+        pass
+
+    def test_restore_oql_macro_revision(self) -> None:
+        """Test case for restore_oql_macro_revision
+
+        Restore an OQL macro to an earlier revision
+        """
+        pass
+
     def test_run_oql_query(self) -> None:
         """Test case for run_oql_query
 
         Run an OQL query
+        """
+        pass
+
+    def test_search_oql_macro_revisions(self) -> None:
+        """Test case for search_oql_macro_revisions
+
+        List an OQL macro's revisions
+        """
+        pass
+
+    def test_search_oql_macros(self) -> None:
+        """Test case for search_oql_macros
+
+        Search OQL macros
+        """
+        pass
+
+    def test_set_oql_macro(self) -> None:
+        """Test case for set_oql_macro
+
+        Create or update an OQL macro
         """
         pass
 
