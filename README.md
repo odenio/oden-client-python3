@@ -172,11 +172,11 @@ configuration.api_key['APIKeyAuth'] = os.environ["API_KEY"]
 with oden.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = oden.ActionSchemasApi(api_client)
-    disable_alert_request = {"id":"3b0a7f52-2c1d-4e8f-9a61-0c5d2e7b9f14"} # DisableAlertRequest | 
+    search_unmapped_tags_request_devices_inner = {"id":"3b0a7f52-2c1d-4e8f-9a61-0c5d2e7b9f14"} # SearchUnmappedTagsRequestDevicesInner | 
 
     try:
         # Delete an action schema
-        api_response = api_instance.delete_action_schema(disable_alert_request)
+        api_response = api_instance.delete_action_schema(search_unmapped_tags_request_devices_inner)
         print("The response of ActionSchemasApi->delete_action_schema:\n")
         pprint(api_response)
     except ApiException as e:
@@ -252,6 +252,7 @@ Class | Method | HTTP request | Description
 *MetricGroupsApi* | [**set_metric_group_mappings**](docs/MetricGroupsApi.md#set_metric_group_mappings) | **POST** /v2/metric_group_mappings/set | Map metrics into metric groups
 *MetricsApi* | [**delete_metrics**](docs/MetricsApi.md#delete_metrics) | **POST** /v2/metrics/delete | Delete raw metrics from a line
 *MetricsApi* | [**search_metrics**](docs/MetricsApi.md#search_metrics) | **POST** /v2/metrics/search | Search metrics on a line
+*MetricsApi* | [**search_unmapped_tags**](docs/MetricsApi.md#search_unmapped_tags) | **POST** /v2/unmapped_tag/search | Search the unmapped tags devices are streaming
 *MetricsApi* | [**set_metrics**](docs/MetricsApi.md#set_metrics) | **POST** /v2/metrics/set | Create or update raw metrics on a line
 *OQLApi* | [**delete_oql_macro**](docs/OQLApi.md#delete_oql_macro) | **POST** /v2/oql_macro/delete | Delete an OQL macro
 *OQLApi* | [**restore_oql_macro_revision**](docs/OQLApi.md#restore_oql_macro_revision) | **POST** /v2/oql_macro_revision/restore | Restore an OQL macro to an earlier revision
@@ -365,7 +366,8 @@ Class | Method | HTTP request | Description
  - [DeleteShiftGroupRequest](docs/DeleteShiftGroupRequest.md)
  - [DeleteStateReasonsRequest](docs/DeleteStateReasonsRequest.md)
  - [Device](docs/Device.md)
- - [DisableAlertRequest](docs/DisableAlertRequest.md)
+ - [DeviceTags](docs/DeviceTags.md)
+ - [DeviceTagsDevice](docs/DeviceTagsDevice.md)
  - [Factory](docs/Factory.md)
  - [GenericError](docs/GenericError.md)
  - [GetDashboardRequest](docs/GetDashboardRequest.md)
@@ -446,6 +448,8 @@ Class | Method | HTTP request | Description
  - [SearchScrapCodesRequest](docs/SearchScrapCodesRequest.md)
  - [SearchScrapYieldRequest](docs/SearchScrapYieldRequest.md)
  - [SearchShiftGroupsRequest](docs/SearchShiftGroupsRequest.md)
+ - [SearchUnmappedTagsRequest](docs/SearchUnmappedTagsRequest.md)
+ - [SearchUnmappedTagsRequestDevicesInner](docs/SearchUnmappedTagsRequestDevicesInner.md)
  - [SearchWindowedMetricTemplateFunctionsRequest](docs/SearchWindowedMetricTemplateFunctionsRequest.md)
  - [SetActionSchemaRequest](docs/SetActionSchemaRequest.md)
  - [SetAlertRequest](docs/SetAlertRequest.md)

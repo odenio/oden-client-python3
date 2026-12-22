@@ -19,13 +19,13 @@ from typing_extensions import Annotated
 from pydantic import Field, StrictStr, field_validator
 from typing import List, Optional
 from typing_extensions import Annotated
-from oden.models.disable_alert_request import DisableAlertRequest
 from oden.models.oql_macro import OQLMacro
 from oden.models.oql_macro_revision import OQLMacroRevision
 from oden.models.oql_query import OQLQuery
 from oden.models.restore_oql_macro_revision_request import RestoreOqlMacroRevisionRequest
 from oden.models.search_oql_macro_revisions_request import SearchOqlMacroRevisionsRequest
 from oden.models.search_oql_macros_request import SearchOqlMacrosRequest
+from oden.models.search_unmapped_tags_request_devices_inner import SearchUnmappedTagsRequestDevicesInner
 from oden.models.set_oql_macro_request import SetOqlMacroRequest
 
 from oden.api_client import ApiClient, RequestSerialized
@@ -49,7 +49,7 @@ class OQLApi:
     @validate_call
     def delete_oql_macro(
         self,
-        disable_alert_request: DisableAlertRequest,
+        search_unmapped_tags_request_devices_inner: SearchUnmappedTagsRequestDevicesInner,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -67,8 +67,8 @@ class OQLApi:
 
         Deletes a macro by `id` (required) and returns it as it was before deletion. Page Builder components, dashboards and scheduled queries that reference the macro stop working. The revision history is kept, and `search_oql_macro_revisions` still lists it. Deleting an already deleted macro, or another organization's macro, is a 404.  Requires an organization admin token; global macros can be deleted only by Oden admins. 
 
-        :param disable_alert_request: (required)
-        :type disable_alert_request: DisableAlertRequest
+        :param search_unmapped_tags_request_devices_inner: (required)
+        :type search_unmapped_tags_request_devices_inner: SearchUnmappedTagsRequestDevicesInner
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -92,7 +92,7 @@ class OQLApi:
         """ # noqa: E501
 
         _param = self._delete_oql_macro_serialize(
-            disable_alert_request=disable_alert_request,
+            search_unmapped_tags_request_devices_inner=search_unmapped_tags_request_devices_inner,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -120,7 +120,7 @@ class OQLApi:
     @validate_call
     def delete_oql_macro_with_http_info(
         self,
-        disable_alert_request: DisableAlertRequest,
+        search_unmapped_tags_request_devices_inner: SearchUnmappedTagsRequestDevicesInner,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -138,8 +138,8 @@ class OQLApi:
 
         Deletes a macro by `id` (required) and returns it as it was before deletion. Page Builder components, dashboards and scheduled queries that reference the macro stop working. The revision history is kept, and `search_oql_macro_revisions` still lists it. Deleting an already deleted macro, or another organization's macro, is a 404.  Requires an organization admin token; global macros can be deleted only by Oden admins. 
 
-        :param disable_alert_request: (required)
-        :type disable_alert_request: DisableAlertRequest
+        :param search_unmapped_tags_request_devices_inner: (required)
+        :type search_unmapped_tags_request_devices_inner: SearchUnmappedTagsRequestDevicesInner
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -163,7 +163,7 @@ class OQLApi:
         """ # noqa: E501
 
         _param = self._delete_oql_macro_serialize(
-            disable_alert_request=disable_alert_request,
+            search_unmapped_tags_request_devices_inner=search_unmapped_tags_request_devices_inner,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -191,7 +191,7 @@ class OQLApi:
     @validate_call
     def delete_oql_macro_without_preload_content(
         self,
-        disable_alert_request: DisableAlertRequest,
+        search_unmapped_tags_request_devices_inner: SearchUnmappedTagsRequestDevicesInner,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -209,8 +209,8 @@ class OQLApi:
 
         Deletes a macro by `id` (required) and returns it as it was before deletion. Page Builder components, dashboards and scheduled queries that reference the macro stop working. The revision history is kept, and `search_oql_macro_revisions` still lists it. Deleting an already deleted macro, or another organization's macro, is a 404.  Requires an organization admin token; global macros can be deleted only by Oden admins. 
 
-        :param disable_alert_request: (required)
-        :type disable_alert_request: DisableAlertRequest
+        :param search_unmapped_tags_request_devices_inner: (required)
+        :type search_unmapped_tags_request_devices_inner: SearchUnmappedTagsRequestDevicesInner
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -234,7 +234,7 @@ class OQLApi:
         """ # noqa: E501
 
         _param = self._delete_oql_macro_serialize(
-            disable_alert_request=disable_alert_request,
+            search_unmapped_tags_request_devices_inner=search_unmapped_tags_request_devices_inner,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -257,7 +257,7 @@ class OQLApi:
 
     def _delete_oql_macro_serialize(
         self,
-        disable_alert_request,
+        search_unmapped_tags_request_devices_inner,
         _request_auth,
         _content_type,
         _headers,
@@ -283,8 +283,8 @@ class OQLApi:
         # process the header parameters
         # process the form parameters
         # process the body parameter
-        if disable_alert_request is not None:
-            _body_params = disable_alert_request
+        if search_unmapped_tags_request_devices_inner is not None:
+            _body_params = search_unmapped_tags_request_devices_inner
 
 
         # set the HTTP header `Accept`

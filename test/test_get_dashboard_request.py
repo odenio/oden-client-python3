@@ -36,12 +36,12 @@ class TestGetDashboardRequest(unittest.TestCase):
         model = GetDashboardRequest()
         if include_optional:
             return GetDashboardRequest(
-                dashboard = oden.models.disable_alert_request.disable_alert_request(
+                dashboard = oden.models.search_unmapped_tags_request_devices_inner.search_unmapped_tags_request_devices_inner(
                     id = '', )
             )
         else:
             return GetDashboardRequest(
-                dashboard = oden.models.disable_alert_request.disable_alert_request(
+                dashboard = oden.models.search_unmapped_tags_request_devices_inner.search_unmapped_tags_request_devices_inner(
                     id = '', ),
         )
         """

@@ -41,6 +41,13 @@ class TestMetricsApi(unittest.TestCase):
         """
         pass
 
+    def test_search_unmapped_tags(self) -> None:
+        """Test case for search_unmapped_tags
+
+        Search the unmapped tags devices are streaming
+        """
+        pass
+
     def test_set_metrics(self) -> None:
         """Test case for set_metrics
 

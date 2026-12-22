@@ -6,7 +6,7 @@ Filters for a scheduled query task search.
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**scheduled_query** | [**DisableAlertRequest**](DisableAlertRequest.md) |  | [optional] 
+**scheduled_query** | [**SearchUnmappedTagsRequestDevicesInner**](SearchUnmappedTagsRequestDevicesInner.md) |  | [optional] 
 **start** | **datetime** |  | 
 **end** | **datetime** | Exclusive; at most 24 hours after &#x60;start&#x60;. | 
 **status** | [**List[ScheduledQueryTaskStatus]**](ScheduledQueryTaskStatus.md) | Defaults to &#x60;[failed]&#x60;. | [optional] 

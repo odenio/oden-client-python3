@@ -6,6 +6,7 @@ Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**delete_metrics**](MetricsApi.md#delete_metrics) | **POST** /v2/metrics/delete | Delete raw metrics from a line
 [**search_metrics**](MetricsApi.md#search_metrics) | **POST** /v2/metrics/search | Search metrics on a line
+[**search_unmapped_tags**](MetricsApi.md#search_unmapped_tags) | **POST** /v2/unmapped_tag/search | Search the unmapped tags devices are streaming
 [**set_metrics**](MetricsApi.md#set_metrics) | **POST** /v2/metrics/set | Create or update raw metrics on a line
 
 
@@ -203,6 +204,117 @@ Name | Type | Description  | Notes
 **403** | User has provided valid credentials but is not authorized to access the entity  |  -  |
 **404** | Entity not found |  -  |
 **409** | A {match: \&quot;unique\&quot;} was requested, but multiple entities matched the search parameters.  |  -  |
+**500** | An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.  |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **search_unmapped_tags**
+> List[DeviceTags] search_unmapped_tags(search_unmapped_tags_request)
+
+Search the unmapped tags devices are streaming
+
+Lists, per device, the tags the device is currently streaming that are
+not mapped to any metric, so you can see which data is arriving but not
+yet usable. Read-only.
+
+Scope the search with `factory` (by `id`, `name` or `secondary_name`;
+every device in that factory), `devices` (by `id`), or both (only the
+listed devices, each of which must be in `factory`). At least one is
+required; there is no organization-wide search. At most 100 devices can
+be searched per request, so a factory with more devices must be searched
+`devices` at a time (device ids are in each result and in the platform's
+device settings).
+
+Tags are read from one telemetry message each device sent during the
+current clock hour (UTC); every message carries the device's full tag
+set. A device that has sent nothing this
+hour has `has_recent_message: false` and no `unmapped_tags`, which does
+not mean all of its tags are mapped. Tags that stopped streaming are not
+reported. A tag counts as mapped when an active metric on the device
+names it in its protocol config.
+
+Any member of the organization with read access to the device's factory
+may call this. Every device and the factory must belong to your
+organization. This endpoint is rate limited separately from the rest of
+the API; on 429, wait and retry.
+
+
+### Example
+
+* Api Key Authentication (APIKeyAuth):
+
+```python
+import oden
+from oden.models.device_tags import DeviceTags
+from oden.models.search_unmapped_tags_request import SearchUnmappedTagsRequest
+from oden.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://api.oden.app
+# See configuration.py for a list of all supported configuration parameters.
+configuration = oden.Configuration(
+    host = "https://api.oden.app"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: APIKeyAuth
+configuration.api_key['APIKeyAuth'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['APIKeyAuth'] = 'Bearer'
+
+# Enter a context with an instance of the API client
+with oden.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = oden.MetricsApi(api_client)
+    search_unmapped_tags_request = {"factory":{"name":"Factory A"}} # SearchUnmappedTagsRequest | 
+
+    try:
+        # Search the unmapped tags devices are streaming
+        api_response = api_instance.search_unmapped_tags(search_unmapped_tags_request)
+        print("The response of MetricsApi->search_unmapped_tags:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling MetricsApi->search_unmapped_tags: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **search_unmapped_tags_request** | [**SearchUnmappedTagsRequest**](SearchUnmappedTagsRequest.md)|  | 
+
+### Return type
+
+[**List[DeviceTags]**](DeviceTags.md)
+
+### Authorization
+
+[APIKeyAuth](../README.md#APIKeyAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | One entry per device searched, ordered by device display name then id. |  -  |
+**400** | The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed \&quot;Unimplemented:\&quot;).  |  -  |
+**401** | User has provided either no credentials or invalid credentials |  -  |
+**403** | User has provided valid credentials but is not authorized to access the entity  |  -  |
+**404** | Entity not found |  -  |
+**409** | A {match: \&quot;unique\&quot;} was requested, but multiple entities matched the search parameters.  |  -  |
+**429** | Too many requests |  -  |
 **500** | An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.  |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)

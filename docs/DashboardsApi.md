@@ -17,7 +17,7 @@ Method | HTTP request | Description
 
 
 # **archive_dashboard**
-> Dashboard archive_dashboard(disable_alert_request)
+> Dashboard archive_dashboard(search_unmapped_tags_request_devices_inner)
 
 Archive a dashboard
 
@@ -37,7 +37,7 @@ reported as not found.
 ```python
 import oden
 from oden.models.dashboard import Dashboard
-from oden.models.disable_alert_request import DisableAlertRequest
+from oden.models.search_unmapped_tags_request_devices_inner import SearchUnmappedTagsRequestDevicesInner
 from oden.rest import ApiException
 from pprint import pprint
 
@@ -62,11 +62,11 @@ configuration.api_key['APIKeyAuth'] = os.environ["API_KEY"]
 with oden.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = oden.DashboardsApi(api_client)
-    disable_alert_request = {"id":"0b7c2f5e-3a51-4d0b-9a8e-6d7f1c2b3a4d"} # DisableAlertRequest | 
+    search_unmapped_tags_request_devices_inner = {"id":"0b7c2f5e-3a51-4d0b-9a8e-6d7f1c2b3a4d"} # SearchUnmappedTagsRequestDevicesInner | 
 
     try:
         # Archive a dashboard
-        api_response = api_instance.archive_dashboard(disable_alert_request)
+        api_response = api_instance.archive_dashboard(search_unmapped_tags_request_devices_inner)
         print("The response of DashboardsApi->archive_dashboard:\n")
         pprint(api_response)
     except Exception as e:
@@ -80,7 +80,7 @@ with oden.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **disable_alert_request** | [**DisableAlertRequest**](DisableAlertRequest.md)|  | 
+ **search_unmapped_tags_request_devices_inner** | [**SearchUnmappedTagsRequestDevicesInner**](SearchUnmappedTagsRequestDevicesInner.md)|  | 
 
 ### Return type
 
@@ -404,7 +404,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **delete_dashboard_module**
-> DashboardModule delete_dashboard_module(disable_alert_request)
+> DashboardModule delete_dashboard_module(search_unmapped_tags_request_devices_inner)
 
 Delete an OQL dashboard module
 
@@ -423,7 +423,7 @@ dashboard if you created it.
 ```python
 import oden
 from oden.models.dashboard_module import DashboardModule
-from oden.models.disable_alert_request import DisableAlertRequest
+from oden.models.search_unmapped_tags_request_devices_inner import SearchUnmappedTagsRequestDevicesInner
 from oden.rest import ApiException
 from pprint import pprint
 
@@ -448,11 +448,11 @@ configuration.api_key['APIKeyAuth'] = os.environ["API_KEY"]
 with oden.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = oden.DashboardsApi(api_client)
-    disable_alert_request = {"id":"7d1e2c3b-4a59-4f6e-8d7c-1b2a3c4d5e6f"} # DisableAlertRequest | 
+    search_unmapped_tags_request_devices_inner = {"id":"7d1e2c3b-4a59-4f6e-8d7c-1b2a3c4d5e6f"} # SearchUnmappedTagsRequestDevicesInner | 
 
     try:
         # Delete an OQL dashboard module
-        api_response = api_instance.delete_dashboard_module(disable_alert_request)
+        api_response = api_instance.delete_dashboard_module(search_unmapped_tags_request_devices_inner)
         print("The response of DashboardsApi->delete_dashboard_module:\n")
         pprint(api_response)
     except Exception as e:
@@ -466,7 +466,7 @@ with oden.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **disable_alert_request** | [**DisableAlertRequest**](DisableAlertRequest.md)|  | 
+ **search_unmapped_tags_request_devices_inner** | [**SearchUnmappedTagsRequestDevicesInner**](SearchUnmappedTagsRequestDevicesInner.md)|  | 
 
 ### Return type
 

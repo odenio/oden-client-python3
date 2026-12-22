@@ -92,7 +92,8 @@ __all__ = [
     "DeleteShiftGroupRequest",
     "DeleteStateReasonsRequest",
     "Device",
-    "DisableAlertRequest",
+    "DeviceTags",
+    "DeviceTagsDevice",
     "Factory",
     "GenericError",
     "GetDashboardRequest",
@@ -173,6 +174,8 @@ __all__ = [
     "SearchScrapCodesRequest",
     "SearchScrapYieldRequest",
     "SearchShiftGroupsRequest",
+    "SearchUnmappedTagsRequest",
+    "SearchUnmappedTagsRequestDevicesInner",
     "SearchWindowedMetricTemplateFunctionsRequest",
     "SetActionSchemaRequest",
     "SetAlertRequest",
@@ -303,7 +306,8 @@ from oden.models.delete_shift_group200_response import DeleteShiftGroup200Respon
 from oden.models.delete_shift_group_request import DeleteShiftGroupRequest as DeleteShiftGroupRequest
 from oden.models.delete_state_reasons_request import DeleteStateReasonsRequest as DeleteStateReasonsRequest
 from oden.models.device import Device as Device
-from oden.models.disable_alert_request import DisableAlertRequest as DisableAlertRequest
+from oden.models.device_tags import DeviceTags as DeviceTags
+from oden.models.device_tags_device import DeviceTagsDevice as DeviceTagsDevice
 from oden.models.factory import Factory as Factory
 from oden.models.generic_error import GenericError as GenericError
 from oden.models.get_dashboard_request import GetDashboardRequest as GetDashboardRequest
@@ -384,6 +388,8 @@ from oden.models.search_scheduled_query_tasks_request import SearchScheduledQuer
 from oden.models.search_scrap_codes_request import SearchScrapCodesRequest as SearchScrapCodesRequest
 from oden.models.search_scrap_yield_request import SearchScrapYieldRequest as SearchScrapYieldRequest
 from oden.models.search_shift_groups_request import SearchShiftGroupsRequest as SearchShiftGroupsRequest
+from oden.models.search_unmapped_tags_request import SearchUnmappedTagsRequest as SearchUnmappedTagsRequest
+from oden.models.search_unmapped_tags_request_devices_inner import SearchUnmappedTagsRequestDevicesInner as SearchUnmappedTagsRequestDevicesInner
 from oden.models.search_windowed_metric_template_functions_request import SearchWindowedMetricTemplateFunctionsRequest as SearchWindowedMetricTemplateFunctionsRequest
 from oden.models.set_action_schema_request import SetActionSchemaRequest as SetActionSchemaRequest
 from oden.models.set_alert_request import SetAlertRequest as SetAlertRequest

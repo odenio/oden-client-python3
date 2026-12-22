@@ -24,9 +24,9 @@ from oden.models.dashboard import Dashboard
 from oden.models.dashboard_execute_request import DashboardExecuteRequest
 from oden.models.dashboard_execute_result import DashboardExecuteResult
 from oden.models.dashboard_module import DashboardModule
-from oden.models.disable_alert_request import DisableAlertRequest
 from oden.models.get_dashboard_request import GetDashboardRequest
 from oden.models.search_dashboards_request import SearchDashboardsRequest
+from oden.models.search_unmapped_tags_request_devices_inner import SearchUnmappedTagsRequestDevicesInner
 from oden.models.update_dashboard_module_request import UpdateDashboardModuleRequest
 from oden.models.update_dashboard_request import UpdateDashboardRequest
 
@@ -51,7 +51,7 @@ class DashboardsApi:
     @validate_call
     def archive_dashboard(
         self,
-        disable_alert_request: DisableAlertRequest,
+        search_unmapped_tags_request_devices_inner: SearchUnmappedTagsRequestDevicesInner,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -69,8 +69,8 @@ class DashboardsApi:
 
         Archives (deletes) a dashboard by `id` together with all its modules, and returns the dashboard as it was. Its history is kept. Archiving a dashboard that is already archived is reported as not found.  Requires an organization admin token. You can only archive a private dashboard if you created it. A dashboard of another organization is reported as not found. 
 
-        :param disable_alert_request: (required)
-        :type disable_alert_request: DisableAlertRequest
+        :param search_unmapped_tags_request_devices_inner: (required)
+        :type search_unmapped_tags_request_devices_inner: SearchUnmappedTagsRequestDevicesInner
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -94,7 +94,7 @@ class DashboardsApi:
         """ # noqa: E501
 
         _param = self._archive_dashboard_serialize(
-            disable_alert_request=disable_alert_request,
+            search_unmapped_tags_request_devices_inner=search_unmapped_tags_request_devices_inner,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -123,7 +123,7 @@ class DashboardsApi:
     @validate_call
     def archive_dashboard_with_http_info(
         self,
-        disable_alert_request: DisableAlertRequest,
+        search_unmapped_tags_request_devices_inner: SearchUnmappedTagsRequestDevicesInner,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -141,8 +141,8 @@ class DashboardsApi:
 
         Archives (deletes) a dashboard by `id` together with all its modules, and returns the dashboard as it was. Its history is kept. Archiving a dashboard that is already archived is reported as not found.  Requires an organization admin token. You can only archive a private dashboard if you created it. A dashboard of another organization is reported as not found. 
 
-        :param disable_alert_request: (required)
-        :type disable_alert_request: DisableAlertRequest
+        :param search_unmapped_tags_request_devices_inner: (required)
+        :type search_unmapped_tags_request_devices_inner: SearchUnmappedTagsRequestDevicesInner
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -166,7 +166,7 @@ class DashboardsApi:
         """ # noqa: E501
 
         _param = self._archive_dashboard_serialize(
-            disable_alert_request=disable_alert_request,
+            search_unmapped_tags_request_devices_inner=search_unmapped_tags_request_devices_inner,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -195,7 +195,7 @@ class DashboardsApi:
     @validate_call
     def archive_dashboard_without_preload_content(
         self,
-        disable_alert_request: DisableAlertRequest,
+        search_unmapped_tags_request_devices_inner: SearchUnmappedTagsRequestDevicesInner,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -213,8 +213,8 @@ class DashboardsApi:
 
         Archives (deletes) a dashboard by `id` together with all its modules, and returns the dashboard as it was. Its history is kept. Archiving a dashboard that is already archived is reported as not found.  Requires an organization admin token. You can only archive a private dashboard if you created it. A dashboard of another organization is reported as not found. 
 
-        :param disable_alert_request: (required)
-        :type disable_alert_request: DisableAlertRequest
+        :param search_unmapped_tags_request_devices_inner: (required)
+        :type search_unmapped_tags_request_devices_inner: SearchUnmappedTagsRequestDevicesInner
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -238,7 +238,7 @@ class DashboardsApi:
         """ # noqa: E501
 
         _param = self._archive_dashboard_serialize(
-            disable_alert_request=disable_alert_request,
+            search_unmapped_tags_request_devices_inner=search_unmapped_tags_request_devices_inner,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -262,7 +262,7 @@ class DashboardsApi:
 
     def _archive_dashboard_serialize(
         self,
-        disable_alert_request,
+        search_unmapped_tags_request_devices_inner,
         _request_auth,
         _content_type,
         _headers,
@@ -288,8 +288,8 @@ class DashboardsApi:
         # process the header parameters
         # process the form parameters
         # process the body parameter
-        if disable_alert_request is not None:
-            _body_params = disable_alert_request
+        if search_unmapped_tags_request_devices_inner is not None:
+            _body_params = search_unmapped_tags_request_devices_inner
 
 
         # set the HTTP header `Accept`
@@ -1204,7 +1204,7 @@ class DashboardsApi:
     @validate_call
     def delete_dashboard_module(
         self,
-        disable_alert_request: DisableAlertRequest,
+        search_unmapped_tags_request_devices_inner: SearchUnmappedTagsRequestDevicesInner,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1222,8 +1222,8 @@ class DashboardsApi:
 
         Removes an OQL (v2) module from its dashboard by `id` and returns the module as it was. The module's history is kept. Deleting a module that is already deleted, or a legacy (v1) module, is reported as not found.  Requires an organization admin token. You can only change a private dashboard if you created it. 
 
-        :param disable_alert_request: (required)
-        :type disable_alert_request: DisableAlertRequest
+        :param search_unmapped_tags_request_devices_inner: (required)
+        :type search_unmapped_tags_request_devices_inner: SearchUnmappedTagsRequestDevicesInner
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1247,7 +1247,7 @@ class DashboardsApi:
         """ # noqa: E501
 
         _param = self._delete_dashboard_module_serialize(
-            disable_alert_request=disable_alert_request,
+            search_unmapped_tags_request_devices_inner=search_unmapped_tags_request_devices_inner,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1276,7 +1276,7 @@ class DashboardsApi:
     @validate_call
     def delete_dashboard_module_with_http_info(
         self,
-        disable_alert_request: DisableAlertRequest,
+        search_unmapped_tags_request_devices_inner: SearchUnmappedTagsRequestDevicesInner,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1294,8 +1294,8 @@ class DashboardsApi:
 
         Removes an OQL (v2) module from its dashboard by `id` and returns the module as it was. The module's history is kept. Deleting a module that is already deleted, or a legacy (v1) module, is reported as not found.  Requires an organization admin token. You can only change a private dashboard if you created it. 
 
-        :param disable_alert_request: (required)
-        :type disable_alert_request: DisableAlertRequest
+        :param search_unmapped_tags_request_devices_inner: (required)
+        :type search_unmapped_tags_request_devices_inner: SearchUnmappedTagsRequestDevicesInner
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1319,7 +1319,7 @@ class DashboardsApi:
         """ # noqa: E501
 
         _param = self._delete_dashboard_module_serialize(
-            disable_alert_request=disable_alert_request,
+            search_unmapped_tags_request_devices_inner=search_unmapped_tags_request_devices_inner,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1348,7 +1348,7 @@ class DashboardsApi:
     @validate_call
     def delete_dashboard_module_without_preload_content(
         self,
-        disable_alert_request: DisableAlertRequest,
+        search_unmapped_tags_request_devices_inner: SearchUnmappedTagsRequestDevicesInner,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1366,8 +1366,8 @@ class DashboardsApi:
 
         Removes an OQL (v2) module from its dashboard by `id` and returns the module as it was. The module's history is kept. Deleting a module that is already deleted, or a legacy (v1) module, is reported as not found.  Requires an organization admin token. You can only change a private dashboard if you created it. 
 
-        :param disable_alert_request: (required)
-        :type disable_alert_request: DisableAlertRequest
+        :param search_unmapped_tags_request_devices_inner: (required)
+        :type search_unmapped_tags_request_devices_inner: SearchUnmappedTagsRequestDevicesInner
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1391,7 +1391,7 @@ class DashboardsApi:
         """ # noqa: E501
 
         _param = self._delete_dashboard_module_serialize(
-            disable_alert_request=disable_alert_request,
+            search_unmapped_tags_request_devices_inner=search_unmapped_tags_request_devices_inner,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1415,7 +1415,7 @@ class DashboardsApi:
 
     def _delete_dashboard_module_serialize(
         self,
-        disable_alert_request,
+        search_unmapped_tags_request_devices_inner,
         _request_auth,
         _content_type,
         _headers,
@@ -1441,8 +1441,8 @@ class DashboardsApi:
         # process the header parameters
         # process the form parameters
         # process the body parameter
-        if disable_alert_request is not None:
-            _body_params = disable_alert_request
+        if search_unmapped_tags_request_devices_inner is not None:
+            _body_params = search_unmapped_tags_request_devices_inner
 
 
         # set the HTTP header `Accept`

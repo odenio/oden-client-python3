@@ -18,8 +18,8 @@ from typing_extensions import Annotated
 
 from typing import List
 from oden.models.alert import Alert
-from oden.models.disable_alert_request import DisableAlertRequest
 from oden.models.search_alerts_request import SearchAlertsRequest
+from oden.models.search_unmapped_tags_request_devices_inner import SearchUnmappedTagsRequestDevicesInner
 from oden.models.set_alert_request import SetAlertRequest
 
 from oden.api_client import ApiClient, RequestSerialized
@@ -43,7 +43,7 @@ class AlertsApi:
     @validate_call
     def disable_alert(
         self,
-        disable_alert_request: DisableAlertRequest,
+        search_unmapped_tags_request_devices_inner: SearchUnmappedTagsRequestDevicesInner,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -61,8 +61,8 @@ class AlertsApi:
 
         Stops an alert from firing by setting `active: false`. Alerts cannot be deleted: a disabled alert keeps its definition, lines and subscribers, still appears in `search_alerts`, and comes back with `set_alert` and `active: true`. Disabling an alert that is already disabled returns it unchanged.  Requires an organization admin token, plus write permission on a target alert's lines. A state-duration alert's lines cannot be read yet, so disabling one checks only the organization admin role. 
 
-        :param disable_alert_request: (required)
-        :type disable_alert_request: DisableAlertRequest
+        :param search_unmapped_tags_request_devices_inner: (required)
+        :type search_unmapped_tags_request_devices_inner: SearchUnmappedTagsRequestDevicesInner
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -86,7 +86,7 @@ class AlertsApi:
         """ # noqa: E501
 
         _param = self._disable_alert_serialize(
-            disable_alert_request=disable_alert_request,
+            search_unmapped_tags_request_devices_inner=search_unmapped_tags_request_devices_inner,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -115,7 +115,7 @@ class AlertsApi:
     @validate_call
     def disable_alert_with_http_info(
         self,
-        disable_alert_request: DisableAlertRequest,
+        search_unmapped_tags_request_devices_inner: SearchUnmappedTagsRequestDevicesInner,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -133,8 +133,8 @@ class AlertsApi:
 
         Stops an alert from firing by setting `active: false`. Alerts cannot be deleted: a disabled alert keeps its definition, lines and subscribers, still appears in `search_alerts`, and comes back with `set_alert` and `active: true`. Disabling an alert that is already disabled returns it unchanged.  Requires an organization admin token, plus write permission on a target alert's lines. A state-duration alert's lines cannot be read yet, so disabling one checks only the organization admin role. 
 
-        :param disable_alert_request: (required)
-        :type disable_alert_request: DisableAlertRequest
+        :param search_unmapped_tags_request_devices_inner: (required)
+        :type search_unmapped_tags_request_devices_inner: SearchUnmappedTagsRequestDevicesInner
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -158,7 +158,7 @@ class AlertsApi:
         """ # noqa: E501
 
         _param = self._disable_alert_serialize(
-            disable_alert_request=disable_alert_request,
+            search_unmapped_tags_request_devices_inner=search_unmapped_tags_request_devices_inner,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -187,7 +187,7 @@ class AlertsApi:
     @validate_call
     def disable_alert_without_preload_content(
         self,
-        disable_alert_request: DisableAlertRequest,
+        search_unmapped_tags_request_devices_inner: SearchUnmappedTagsRequestDevicesInner,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -205,8 +205,8 @@ class AlertsApi:
 
         Stops an alert from firing by setting `active: false`. Alerts cannot be deleted: a disabled alert keeps its definition, lines and subscribers, still appears in `search_alerts`, and comes back with `set_alert` and `active: true`. Disabling an alert that is already disabled returns it unchanged.  Requires an organization admin token, plus write permission on a target alert's lines. A state-duration alert's lines cannot be read yet, so disabling one checks only the organization admin role. 
 
-        :param disable_alert_request: (required)
-        :type disable_alert_request: DisableAlertRequest
+        :param search_unmapped_tags_request_devices_inner: (required)
+        :type search_unmapped_tags_request_devices_inner: SearchUnmappedTagsRequestDevicesInner
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -230,7 +230,7 @@ class AlertsApi:
         """ # noqa: E501
 
         _param = self._disable_alert_serialize(
-            disable_alert_request=disable_alert_request,
+            search_unmapped_tags_request_devices_inner=search_unmapped_tags_request_devices_inner,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -254,7 +254,7 @@ class AlertsApi:
 
     def _disable_alert_serialize(
         self,
-        disable_alert_request,
+        search_unmapped_tags_request_devices_inner,
         _request_auth,
         _content_type,
         _headers,
@@ -280,8 +280,8 @@ class AlertsApi:
         # process the header parameters
         # process the form parameters
         # process the body parameter
-        if disable_alert_request is not None:
-            _body_params = disable_alert_request
+        if search_unmapped_tags_request_devices_inner is not None:
+            _body_params = search_unmapped_tags_request_devices_inner
 
 
         # set the HTTP header `Accept`

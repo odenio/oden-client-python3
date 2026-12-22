@@ -19,9 +19,9 @@ from typing_extensions import Annotated
 from typing import List
 from oden.models.action_schema import ActionSchema
 from oden.models.action_schema_revision import ActionSchemaRevision
-from oden.models.disable_alert_request import DisableAlertRequest
 from oden.models.restore_action_schema_revision_request import RestoreActionSchemaRevisionRequest
 from oden.models.search_oql_macro_revisions_request import SearchOqlMacroRevisionsRequest
+from oden.models.search_unmapped_tags_request_devices_inner import SearchUnmappedTagsRequestDevicesInner
 from oden.models.set_action_schema_request import SetActionSchemaRequest
 from oden.models.set_calculated_metric_request_machine import SetCalculatedMetricRequestMachine
 
@@ -46,7 +46,7 @@ class ActionSchemasApi:
     @validate_call
     def delete_action_schema(
         self,
-        disable_alert_request: DisableAlertRequest,
+        search_unmapped_tags_request_devices_inner: SearchUnmappedTagsRequestDevicesInner,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -64,8 +64,8 @@ class ActionSchemasApi:
 
         Deletes an action schema by `id` (required) and returns it as it was before deletion. Page Builder buttons that reference it stop working; nothing checks for them first. The revision history is kept and `search_action_schema_revisions` still lists it. Deleting an already deleted schema, or another organization's schema, is a 404.  Requires an organization admin token. 
 
-        :param disable_alert_request: (required)
-        :type disable_alert_request: DisableAlertRequest
+        :param search_unmapped_tags_request_devices_inner: (required)
+        :type search_unmapped_tags_request_devices_inner: SearchUnmappedTagsRequestDevicesInner
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -89,7 +89,7 @@ class ActionSchemasApi:
         """ # noqa: E501
 
         _param = self._delete_action_schema_serialize(
-            disable_alert_request=disable_alert_request,
+            search_unmapped_tags_request_devices_inner=search_unmapped_tags_request_devices_inner,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -118,7 +118,7 @@ class ActionSchemasApi:
     @validate_call
     def delete_action_schema_with_http_info(
         self,
-        disable_alert_request: DisableAlertRequest,
+        search_unmapped_tags_request_devices_inner: SearchUnmappedTagsRequestDevicesInner,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -136,8 +136,8 @@ class ActionSchemasApi:
 
         Deletes an action schema by `id` (required) and returns it as it was before deletion. Page Builder buttons that reference it stop working; nothing checks for them first. The revision history is kept and `search_action_schema_revisions` still lists it. Deleting an already deleted schema, or another organization's schema, is a 404.  Requires an organization admin token. 
 
-        :param disable_alert_request: (required)
-        :type disable_alert_request: DisableAlertRequest
+        :param search_unmapped_tags_request_devices_inner: (required)
+        :type search_unmapped_tags_request_devices_inner: SearchUnmappedTagsRequestDevicesInner
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -161,7 +161,7 @@ class ActionSchemasApi:
         """ # noqa: E501
 
         _param = self._delete_action_schema_serialize(
-            disable_alert_request=disable_alert_request,
+            search_unmapped_tags_request_devices_inner=search_unmapped_tags_request_devices_inner,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -190,7 +190,7 @@ class ActionSchemasApi:
     @validate_call
     def delete_action_schema_without_preload_content(
         self,
-        disable_alert_request: DisableAlertRequest,
+        search_unmapped_tags_request_devices_inner: SearchUnmappedTagsRequestDevicesInner,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -208,8 +208,8 @@ class ActionSchemasApi:
 
         Deletes an action schema by `id` (required) and returns it as it was before deletion. Page Builder buttons that reference it stop working; nothing checks for them first. The revision history is kept and `search_action_schema_revisions` still lists it. Deleting an already deleted schema, or another organization's schema, is a 404.  Requires an organization admin token. 
 
-        :param disable_alert_request: (required)
-        :type disable_alert_request: DisableAlertRequest
+        :param search_unmapped_tags_request_devices_inner: (required)
+        :type search_unmapped_tags_request_devices_inner: SearchUnmappedTagsRequestDevicesInner
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -233,7 +233,7 @@ class ActionSchemasApi:
         """ # noqa: E501
 
         _param = self._delete_action_schema_serialize(
-            disable_alert_request=disable_alert_request,
+            search_unmapped_tags_request_devices_inner=search_unmapped_tags_request_devices_inner,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -257,7 +257,7 @@ class ActionSchemasApi:
 
     def _delete_action_schema_serialize(
         self,
-        disable_alert_request,
+        search_unmapped_tags_request_devices_inner,
         _request_auth,
         _content_type,
         _headers,
@@ -283,8 +283,8 @@ class ActionSchemasApi:
         # process the header parameters
         # process the form parameters
         # process the body parameter
-        if disable_alert_request is not None:
-            _body_params = disable_alert_request
+        if search_unmapped_tags_request_devices_inner is not None:
+            _body_params = search_unmapped_tags_request_devices_inner
 
 
         # set the HTTP header `Accept`

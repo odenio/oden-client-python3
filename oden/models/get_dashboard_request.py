@@ -20,7 +20,7 @@ import json
 
 from pydantic import BaseModel, ConfigDict
 from typing import Any, ClassVar, Dict, List
-from oden.models.disable_alert_request import DisableAlertRequest
+from oden.models.search_unmapped_tags_request_devices_inner import SearchUnmappedTagsRequestDevicesInner
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -29,7 +29,7 @@ class GetDashboardRequest(BaseModel):
     """
     GetDashboardRequest
     """ # noqa: E501
-    dashboard: DisableAlertRequest
+    dashboard: SearchUnmappedTagsRequestDevicesInner
     __properties: ClassVar[List[str]] = ["dashboard"]
 
     model_config = ConfigDict(
@@ -86,7 +86,7 @@ class GetDashboardRequest(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
-            "dashboard": DisableAlertRequest.from_dict(obj["dashboard"]) if obj.get("dashboard") is not None else None
+            "dashboard": SearchUnmappedTagsRequestDevicesInner.from_dict(obj["dashboard"]) if obj.get("dashboard") is not None else None
         })
         return _obj
 

@@ -17,13 +17,13 @@ from typing import Any, Dict, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 
 from typing import List
-from oden.models.disable_alert_request import DisableAlertRequest
 from oden.models.oql_generated_metric import OQLGeneratedMetric
 from oden.models.scheduled_query import ScheduledQuery
 from oden.models.scheduled_query_task import ScheduledQueryTask
 from oden.models.search_oql_generated_metrics_request import SearchOqlGeneratedMetricsRequest
 from oden.models.search_scheduled_queries_request import SearchScheduledQueriesRequest
 from oden.models.search_scheduled_query_tasks_request import SearchScheduledQueryTasksRequest
+from oden.models.search_unmapped_tags_request_devices_inner import SearchUnmappedTagsRequestDevicesInner
 
 from oden.api_client import ApiClient, RequestSerialized
 from oden.api_response import ApiResponse
@@ -46,7 +46,7 @@ class TurbineApi:
     @validate_call
     def delete_oql_generated_metric(
         self,
-        disable_alert_request: DisableAlertRequest,
+        search_unmapped_tags_request_devices_inner: SearchUnmappedTagsRequestDevicesInner,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -64,8 +64,8 @@ class TurbineApi:
 
         Deletes an OQL-generated metric by `id` (required) and returns it as it was. It stops publishing within about a minute; values already published are kept. Deleting an id that does not exist, or was already deleted, is a 404. Requires an organization admin token and write access to the metric's line. 
 
-        :param disable_alert_request: (required)
-        :type disable_alert_request: DisableAlertRequest
+        :param search_unmapped_tags_request_devices_inner: (required)
+        :type search_unmapped_tags_request_devices_inner: SearchUnmappedTagsRequestDevicesInner
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -89,7 +89,7 @@ class TurbineApi:
         """ # noqa: E501
 
         _param = self._delete_oql_generated_metric_serialize(
-            disable_alert_request=disable_alert_request,
+            search_unmapped_tags_request_devices_inner=search_unmapped_tags_request_devices_inner,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -117,7 +117,7 @@ class TurbineApi:
     @validate_call
     def delete_oql_generated_metric_with_http_info(
         self,
-        disable_alert_request: DisableAlertRequest,
+        search_unmapped_tags_request_devices_inner: SearchUnmappedTagsRequestDevicesInner,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -135,8 +135,8 @@ class TurbineApi:
 
         Deletes an OQL-generated metric by `id` (required) and returns it as it was. It stops publishing within about a minute; values already published are kept. Deleting an id that does not exist, or was already deleted, is a 404. Requires an organization admin token and write access to the metric's line. 
 
-        :param disable_alert_request: (required)
-        :type disable_alert_request: DisableAlertRequest
+        :param search_unmapped_tags_request_devices_inner: (required)
+        :type search_unmapped_tags_request_devices_inner: SearchUnmappedTagsRequestDevicesInner
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -160,7 +160,7 @@ class TurbineApi:
         """ # noqa: E501
 
         _param = self._delete_oql_generated_metric_serialize(
-            disable_alert_request=disable_alert_request,
+            search_unmapped_tags_request_devices_inner=search_unmapped_tags_request_devices_inner,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -188,7 +188,7 @@ class TurbineApi:
     @validate_call
     def delete_oql_generated_metric_without_preload_content(
         self,
-        disable_alert_request: DisableAlertRequest,
+        search_unmapped_tags_request_devices_inner: SearchUnmappedTagsRequestDevicesInner,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -206,8 +206,8 @@ class TurbineApi:
 
         Deletes an OQL-generated metric by `id` (required) and returns it as it was. It stops publishing within about a minute; values already published are kept. Deleting an id that does not exist, or was already deleted, is a 404. Requires an organization admin token and write access to the metric's line. 
 
-        :param disable_alert_request: (required)
-        :type disable_alert_request: DisableAlertRequest
+        :param search_unmapped_tags_request_devices_inner: (required)
+        :type search_unmapped_tags_request_devices_inner: SearchUnmappedTagsRequestDevicesInner
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -231,7 +231,7 @@ class TurbineApi:
         """ # noqa: E501
 
         _param = self._delete_oql_generated_metric_serialize(
-            disable_alert_request=disable_alert_request,
+            search_unmapped_tags_request_devices_inner=search_unmapped_tags_request_devices_inner,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -254,7 +254,7 @@ class TurbineApi:
 
     def _delete_oql_generated_metric_serialize(
         self,
-        disable_alert_request,
+        search_unmapped_tags_request_devices_inner,
         _request_auth,
         _content_type,
         _headers,
@@ -280,8 +280,8 @@ class TurbineApi:
         # process the header parameters
         # process the form parameters
         # process the body parameter
-        if disable_alert_request is not None:
-            _body_params = disable_alert_request
+        if search_unmapped_tags_request_devices_inner is not None:
+            _body_params = search_unmapped_tags_request_devices_inner
 
 
         # set the HTTP header `Accept`
@@ -332,7 +332,7 @@ class TurbineApi:
     @validate_call
     def delete_scheduled_query(
         self,
-        disable_alert_request: DisableAlertRequest,
+        search_unmapped_tags_request_devices_inner: SearchUnmappedTagsRequestDevicesInner,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -350,8 +350,8 @@ class TurbineApi:
 
         Deletes a scheduled query by `id` (required) and returns it as it was. It stops running within about a minute. Intervals it already wrote are kept. Deleting an id that does not exist, or was already deleted, is a 404. Requires an organization admin token. 
 
-        :param disable_alert_request: (required)
-        :type disable_alert_request: DisableAlertRequest
+        :param search_unmapped_tags_request_devices_inner: (required)
+        :type search_unmapped_tags_request_devices_inner: SearchUnmappedTagsRequestDevicesInner
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -375,7 +375,7 @@ class TurbineApi:
         """ # noqa: E501
 
         _param = self._delete_scheduled_query_serialize(
-            disable_alert_request=disable_alert_request,
+            search_unmapped_tags_request_devices_inner=search_unmapped_tags_request_devices_inner,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -403,7 +403,7 @@ class TurbineApi:
     @validate_call
     def delete_scheduled_query_with_http_info(
         self,
-        disable_alert_request: DisableAlertRequest,
+        search_unmapped_tags_request_devices_inner: SearchUnmappedTagsRequestDevicesInner,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -421,8 +421,8 @@ class TurbineApi:
 
         Deletes a scheduled query by `id` (required) and returns it as it was. It stops running within about a minute. Intervals it already wrote are kept. Deleting an id that does not exist, or was already deleted, is a 404. Requires an organization admin token. 
 
-        :param disable_alert_request: (required)
-        :type disable_alert_request: DisableAlertRequest
+        :param search_unmapped_tags_request_devices_inner: (required)
+        :type search_unmapped_tags_request_devices_inner: SearchUnmappedTagsRequestDevicesInner
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -446,7 +446,7 @@ class TurbineApi:
         """ # noqa: E501
 
         _param = self._delete_scheduled_query_serialize(
-            disable_alert_request=disable_alert_request,
+            search_unmapped_tags_request_devices_inner=search_unmapped_tags_request_devices_inner,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -474,7 +474,7 @@ class TurbineApi:
     @validate_call
     def delete_scheduled_query_without_preload_content(
         self,
-        disable_alert_request: DisableAlertRequest,
+        search_unmapped_tags_request_devices_inner: SearchUnmappedTagsRequestDevicesInner,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -492,8 +492,8 @@ class TurbineApi:
 
         Deletes a scheduled query by `id` (required) and returns it as it was. It stops running within about a minute. Intervals it already wrote are kept. Deleting an id that does not exist, or was already deleted, is a 404. Requires an organization admin token. 
 
-        :param disable_alert_request: (required)
-        :type disable_alert_request: DisableAlertRequest
+        :param search_unmapped_tags_request_devices_inner: (required)
+        :type search_unmapped_tags_request_devices_inner: SearchUnmappedTagsRequestDevicesInner
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -517,7 +517,7 @@ class TurbineApi:
         """ # noqa: E501
 
         _param = self._delete_scheduled_query_serialize(
-            disable_alert_request=disable_alert_request,
+            search_unmapped_tags_request_devices_inner=search_unmapped_tags_request_devices_inner,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -540,7 +540,7 @@ class TurbineApi:
 
     def _delete_scheduled_query_serialize(
         self,
-        disable_alert_request,
+        search_unmapped_tags_request_devices_inner,
         _request_auth,
         _content_type,
         _headers,
@@ -566,8 +566,8 @@ class TurbineApi:
         # process the header parameters
         # process the form parameters
         # process the body parameter
-        if disable_alert_request is not None:
-            _body_params = disable_alert_request
+        if search_unmapped_tags_request_devices_inner is not None:
+            _body_params = search_unmapped_tags_request_devices_inner
 
 
         # set the HTTP header `Accept`

@@ -36,7 +36,7 @@ class TestSearchScheduledQueryTasksRequest(unittest.TestCase):
         model = SearchScheduledQueryTasksRequest()
         if include_optional:
             return SearchScheduledQueryTasksRequest(
-                scheduled_query = oden.models.disable_alert_request.disable_alert_request(
+                scheduled_query = oden.models.search_unmapped_tags_request_devices_inner.search_unmapped_tags_request_devices_inner(
                     id = '', ),
                 start = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),
                 end = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'),

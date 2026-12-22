@@ -18,7 +18,7 @@ Method | HTTP request | Description
 
 
 # **delete_page**
-> DisableAlertRequest delete_page(disable_alert_request)
+> SearchUnmappedTagsRequestDevicesInner delete_page(search_unmapped_tags_request_devices_inner)
 
 Delete a page
 
@@ -36,7 +36,7 @@ Requires an organization admin token.
 
 ```python
 import oden
-from oden.models.disable_alert_request import DisableAlertRequest
+from oden.models.search_unmapped_tags_request_devices_inner import SearchUnmappedTagsRequestDevicesInner
 from oden.rest import ApiException
 from pprint import pprint
 
@@ -61,11 +61,11 @@ configuration.api_key['APIKeyAuth'] = os.environ["API_KEY"]
 with oden.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = oden.PagesApi(api_client)
-    disable_alert_request = {"id":"3f0c0a52-7d4e-4b8e-9a51-2a8f1b2c3d4e"} # DisableAlertRequest | 
+    search_unmapped_tags_request_devices_inner = {"id":"3f0c0a52-7d4e-4b8e-9a51-2a8f1b2c3d4e"} # SearchUnmappedTagsRequestDevicesInner | 
 
     try:
         # Delete a page
-        api_response = api_instance.delete_page(disable_alert_request)
+        api_response = api_instance.delete_page(search_unmapped_tags_request_devices_inner)
         print("The response of PagesApi->delete_page:\n")
         pprint(api_response)
     except Exception as e:
@@ -79,11 +79,11 @@ with oden.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **disable_alert_request** | [**DisableAlertRequest**](DisableAlertRequest.md)|  | 
+ **search_unmapped_tags_request_devices_inner** | [**SearchUnmappedTagsRequestDevicesInner**](SearchUnmappedTagsRequestDevicesInner.md)|  | 
 
 ### Return type
 
-[**DisableAlertRequest**](DisableAlertRequest.md)
+[**SearchUnmappedTagsRequestDevicesInner**](SearchUnmappedTagsRequestDevicesInner.md)
 
 ### Authorization
 
@@ -108,7 +108,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **delete_page_component_template**
-> DisableAlertRequest delete_page_component_template(disable_alert_request)
+> SearchUnmappedTagsRequestDevicesInner delete_page_component_template(search_unmapped_tags_request_devices_inner)
 
 Delete a page component template
 
@@ -125,7 +125,7 @@ Requires an organization admin token.
 
 ```python
 import oden
-from oden.models.disable_alert_request import DisableAlertRequest
+from oden.models.search_unmapped_tags_request_devices_inner import SearchUnmappedTagsRequestDevicesInner
 from oden.rest import ApiException
 from pprint import pprint
 
@@ -150,11 +150,11 @@ configuration.api_key['APIKeyAuth'] = os.environ["API_KEY"]
 with oden.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = oden.PagesApi(api_client)
-    disable_alert_request = {"id":"0b9c8d7e-6f5a-4b3c-2d1e-0f9a8b7c6d5e"} # DisableAlertRequest | 
+    search_unmapped_tags_request_devices_inner = {"id":"0b9c8d7e-6f5a-4b3c-2d1e-0f9a8b7c6d5e"} # SearchUnmappedTagsRequestDevicesInner | 
 
     try:
         # Delete a page component template
-        api_response = api_instance.delete_page_component_template(disable_alert_request)
+        api_response = api_instance.delete_page_component_template(search_unmapped_tags_request_devices_inner)
         print("The response of PagesApi->delete_page_component_template:\n")
         pprint(api_response)
     except Exception as e:
@@ -168,11 +168,11 @@ with oden.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **disable_alert_request** | [**DisableAlertRequest**](DisableAlertRequest.md)|  | 
+ **search_unmapped_tags_request_devices_inner** | [**SearchUnmappedTagsRequestDevicesInner**](SearchUnmappedTagsRequestDevicesInner.md)|  | 
 
 ### Return type
 
-[**DisableAlertRequest**](DisableAlertRequest.md)
+[**SearchUnmappedTagsRequestDevicesInner**](SearchUnmappedTagsRequestDevicesInner.md)
 
 ### Authorization
 

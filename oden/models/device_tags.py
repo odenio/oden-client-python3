@@ -18,19 +18,25 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List
-from uuid import UUID
+from oden.models.device_tags_device import DeviceTagsDevice
+from oden.models.factory import Factory
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
 
-class DisableAlertRequest(BaseModel):
+class DeviceTags(BaseModel):
     """
-    DisableAlertRequest
+    The tags one device is streaming, split into those no active metric maps and a count of those it does. 
     """ # noqa: E501
-    id: UUID
-    __properties: ClassVar[List[str]] = ["id"]
+    device: DeviceTagsDevice
+    factory: Factory
+    unmapped_tags: List[StrictStr] = Field(description="Streaming tag names with no active metric mapped to them, sorted.")
+    observed_tag_count: StrictInt = Field(description="Number of tags in the device's message this hour.")
+    mapped_tag_count: StrictInt = Field(description="How many of the observed tags are mapped to a metric (`observed_tag_count` minus unmapped).")
+    has_recent_message: StrictBool = Field(description="False when the device sent no telemetry this hour, in which case the tag lists are empty because nothing was observed, not because everything is mapped. ")
+    __properties: ClassVar[List[str]] = ["device", "factory", "unmapped_tags", "observed_tag_count", "mapped_tag_count", "has_recent_message"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -50,7 +56,7 @@ class DisableAlertRequest(BaseModel):
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
-        """Create an instance of DisableAlertRequest from a JSON string"""
+        """Create an instance of DeviceTags from a JSON string"""
         return cls.from_dict(json.loads(json_str))
 
     def to_dict(self) -> Dict[str, Any]:
@@ -62,8 +68,16 @@ class DisableAlertRequest(BaseModel):
         * `None` is only added to the output dict for nullable fields that
           were set at model initialization. Other fields with value `None`
           are ignored.
+        * OpenAPI `readOnly` fields are excluded.
+        * OpenAPI `readOnly` fields are excluded.
+        * OpenAPI `readOnly` fields are excluded.
+        * OpenAPI `readOnly` fields are excluded.
         """
         excluded_fields: Set[str] = set([
+            "unmapped_tags",
+            "observed_tag_count",
+            "mapped_tag_count",
+            "has_recent_message",
         ])
 
         _dict = self.model_dump(
@@ -71,11 +85,17 @@ class DisableAlertRequest(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of device
+        if self.device:
+            _dict['device'] = self.device.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of factory
+        if self.factory:
+            _dict['factory'] = self.factory.to_dict()
         return _dict
 
     @classmethod
     def from_dict(cls, obj: Optional[Dict[str, Any]]) -> Optional[Self]:
-        """Create an instance of DisableAlertRequest from a dict"""
+        """Create an instance of DeviceTags from a dict"""
         if obj is None:
             return None
 
@@ -83,7 +103,12 @@ class DisableAlertRequest(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
-            "id": obj.get("id")
+            "device": DeviceTagsDevice.from_dict(obj["device"]) if obj.get("device") is not None else None,
+            "factory": Factory.from_dict(obj["factory"]) if obj.get("factory") is not None else None,
+            "unmapped_tags": obj.get("unmapped_tags"),
+            "observed_tag_count": obj.get("observed_tag_count"),
+            "mapped_tag_count": obj.get("mapped_tag_count"),
+            "has_recent_message": obj.get("has_recent_message")
         })
         return _obj
 

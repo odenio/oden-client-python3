@@ -13,7 +13,7 @@ Method | HTTP request | Description
 
 
 # **delete_oql_macro**
-> OQLMacro delete_oql_macro(disable_alert_request)
+> OQLMacro delete_oql_macro(search_unmapped_tags_request_devices_inner)
 
 Delete an OQL macro
 
@@ -33,8 +33,8 @@ Oden admins.
 
 ```python
 import oden
-from oden.models.disable_alert_request import DisableAlertRequest
 from oden.models.oql_macro import OQLMacro
+from oden.models.search_unmapped_tags_request_devices_inner import SearchUnmappedTagsRequestDevicesInner
 from oden.rest import ApiException
 from pprint import pprint
 
@@ -59,11 +59,11 @@ configuration.api_key['APIKeyAuth'] = os.environ["API_KEY"]
 with oden.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = oden.OQLApi(api_client)
-    disable_alert_request = {"id":"6a1f3c1e-5b8e-4f43-9a77-1f2f4c9b0c11"} # DisableAlertRequest | 
+    search_unmapped_tags_request_devices_inner = {"id":"6a1f3c1e-5b8e-4f43-9a77-1f2f4c9b0c11"} # SearchUnmappedTagsRequestDevicesInner | 
 
     try:
         # Delete an OQL macro
-        api_response = api_instance.delete_oql_macro(disable_alert_request)
+        api_response = api_instance.delete_oql_macro(search_unmapped_tags_request_devices_inner)
         print("The response of OQLApi->delete_oql_macro:\n")
         pprint(api_response)
     except Exception as e:
@@ -77,7 +77,7 @@ with oden.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **disable_alert_request** | [**DisableAlertRequest**](DisableAlertRequest.md)|  | 
+ **search_unmapped_tags_request_devices_inner** | [**SearchUnmappedTagsRequestDevicesInner**](SearchUnmappedTagsRequestDevicesInner.md)|  | 
 
 ### Return type
 

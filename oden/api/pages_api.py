@@ -17,7 +17,6 @@ from typing import Any, Dict, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 
 from typing import List
-from oden.models.disable_alert_request import DisableAlertRequest
 from oden.models.get_page_request import GetPageRequest
 from oden.models.page import Page
 from oden.models.page_component_template import PageComponentTemplate
@@ -27,6 +26,7 @@ from oden.models.publish_page_request import PublishPageRequest
 from oden.models.restore_page_revision_request import RestorePageRevisionRequest
 from oden.models.search_page_revisions_request import SearchPageRevisionsRequest
 from oden.models.search_pages_request import SearchPagesRequest
+from oden.models.search_unmapped_tags_request_devices_inner import SearchUnmappedTagsRequestDevicesInner
 from oden.models.set_calculated_metric_request_machine import SetCalculatedMetricRequestMachine
 from oden.models.set_page_request import SetPageRequest
 
@@ -51,7 +51,7 @@ class PagesApi:
     @validate_call
     def delete_page(
         self,
-        disable_alert_request: DisableAlertRequest,
+        search_unmapped_tags_request_devices_inner: SearchUnmappedTagsRequestDevicesInner,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -64,13 +64,13 @@ class PagesApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> DisableAlertRequest:
+    ) -> SearchUnmappedTagsRequestDevicesInner:
         """Delete a page
 
         Deletes a page and its components. The history is kept but the page no longer appears in searches and cannot be read or restored through the API. Deleting a page that does not exist (or was already deleted) is a 404.  Requires an organization admin token. 
 
-        :param disable_alert_request: (required)
-        :type disable_alert_request: DisableAlertRequest
+        :param search_unmapped_tags_request_devices_inner: (required)
+        :type search_unmapped_tags_request_devices_inner: SearchUnmappedTagsRequestDevicesInner
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -94,7 +94,7 @@ class PagesApi:
         """ # noqa: E501
 
         _param = self._delete_page_serialize(
-            disable_alert_request=disable_alert_request,
+            search_unmapped_tags_request_devices_inner=search_unmapped_tags_request_devices_inner,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -102,7 +102,7 @@ class PagesApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "DisableAlertRequest",
+            '200': "SearchUnmappedTagsRequestDevicesInner",
             '400': "SearchLines400Response",
             '401': "GenericError",
             '403': "GenericError",
@@ -123,7 +123,7 @@ class PagesApi:
     @validate_call
     def delete_page_with_http_info(
         self,
-        disable_alert_request: DisableAlertRequest,
+        search_unmapped_tags_request_devices_inner: SearchUnmappedTagsRequestDevicesInner,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -136,13 +136,13 @@ class PagesApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[DisableAlertRequest]:
+    ) -> ApiResponse[SearchUnmappedTagsRequestDevicesInner]:
         """Delete a page
 
         Deletes a page and its components. The history is kept but the page no longer appears in searches and cannot be read or restored through the API. Deleting a page that does not exist (or was already deleted) is a 404.  Requires an organization admin token. 
 
-        :param disable_alert_request: (required)
-        :type disable_alert_request: DisableAlertRequest
+        :param search_unmapped_tags_request_devices_inner: (required)
+        :type search_unmapped_tags_request_devices_inner: SearchUnmappedTagsRequestDevicesInner
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -166,7 +166,7 @@ class PagesApi:
         """ # noqa: E501
 
         _param = self._delete_page_serialize(
-            disable_alert_request=disable_alert_request,
+            search_unmapped_tags_request_devices_inner=search_unmapped_tags_request_devices_inner,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -174,7 +174,7 @@ class PagesApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "DisableAlertRequest",
+            '200': "SearchUnmappedTagsRequestDevicesInner",
             '400': "SearchLines400Response",
             '401': "GenericError",
             '403': "GenericError",
@@ -195,7 +195,7 @@ class PagesApi:
     @validate_call
     def delete_page_without_preload_content(
         self,
-        disable_alert_request: DisableAlertRequest,
+        search_unmapped_tags_request_devices_inner: SearchUnmappedTagsRequestDevicesInner,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -213,8 +213,8 @@ class PagesApi:
 
         Deletes a page and its components. The history is kept but the page no longer appears in searches and cannot be read or restored through the API. Deleting a page that does not exist (or was already deleted) is a 404.  Requires an organization admin token. 
 
-        :param disable_alert_request: (required)
-        :type disable_alert_request: DisableAlertRequest
+        :param search_unmapped_tags_request_devices_inner: (required)
+        :type search_unmapped_tags_request_devices_inner: SearchUnmappedTagsRequestDevicesInner
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -238,7 +238,7 @@ class PagesApi:
         """ # noqa: E501
 
         _param = self._delete_page_serialize(
-            disable_alert_request=disable_alert_request,
+            search_unmapped_tags_request_devices_inner=search_unmapped_tags_request_devices_inner,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -246,7 +246,7 @@ class PagesApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "DisableAlertRequest",
+            '200': "SearchUnmappedTagsRequestDevicesInner",
             '400': "SearchLines400Response",
             '401': "GenericError",
             '403': "GenericError",
@@ -262,7 +262,7 @@ class PagesApi:
 
     def _delete_page_serialize(
         self,
-        disable_alert_request,
+        search_unmapped_tags_request_devices_inner,
         _request_auth,
         _content_type,
         _headers,
@@ -288,8 +288,8 @@ class PagesApi:
         # process the header parameters
         # process the form parameters
         # process the body parameter
-        if disable_alert_request is not None:
-            _body_params = disable_alert_request
+        if search_unmapped_tags_request_devices_inner is not None:
+            _body_params = search_unmapped_tags_request_devices_inner
 
 
         # set the HTTP header `Accept`
@@ -340,7 +340,7 @@ class PagesApi:
     @validate_call
     def delete_page_component_template(
         self,
-        disable_alert_request: DisableAlertRequest,
+        search_unmapped_tags_request_devices_inner: SearchUnmappedTagsRequestDevicesInner,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -353,13 +353,13 @@ class PagesApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> DisableAlertRequest:
+    ) -> SearchUnmappedTagsRequestDevicesInner:
         """Delete a page component template
 
         Deletes one of your organization's component templates. Pages that copied its components keep them; a `templateLink` to it no longer resolves. Global templates can only be deleted by Oden admins.  Requires an organization admin token. 
 
-        :param disable_alert_request: (required)
-        :type disable_alert_request: DisableAlertRequest
+        :param search_unmapped_tags_request_devices_inner: (required)
+        :type search_unmapped_tags_request_devices_inner: SearchUnmappedTagsRequestDevicesInner
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -383,7 +383,7 @@ class PagesApi:
         """ # noqa: E501
 
         _param = self._delete_page_component_template_serialize(
-            disable_alert_request=disable_alert_request,
+            search_unmapped_tags_request_devices_inner=search_unmapped_tags_request_devices_inner,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -391,7 +391,7 @@ class PagesApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "DisableAlertRequest",
+            '200': "SearchUnmappedTagsRequestDevicesInner",
             '400': "SearchLines400Response",
             '401': "GenericError",
             '403': "GenericError",
@@ -412,7 +412,7 @@ class PagesApi:
     @validate_call
     def delete_page_component_template_with_http_info(
         self,
-        disable_alert_request: DisableAlertRequest,
+        search_unmapped_tags_request_devices_inner: SearchUnmappedTagsRequestDevicesInner,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -425,13 +425,13 @@ class PagesApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[DisableAlertRequest]:
+    ) -> ApiResponse[SearchUnmappedTagsRequestDevicesInner]:
         """Delete a page component template
 
         Deletes one of your organization's component templates. Pages that copied its components keep them; a `templateLink` to it no longer resolves. Global templates can only be deleted by Oden admins.  Requires an organization admin token. 
 
-        :param disable_alert_request: (required)
-        :type disable_alert_request: DisableAlertRequest
+        :param search_unmapped_tags_request_devices_inner: (required)
+        :type search_unmapped_tags_request_devices_inner: SearchUnmappedTagsRequestDevicesInner
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -455,7 +455,7 @@ class PagesApi:
         """ # noqa: E501
 
         _param = self._delete_page_component_template_serialize(
-            disable_alert_request=disable_alert_request,
+            search_unmapped_tags_request_devices_inner=search_unmapped_tags_request_devices_inner,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -463,7 +463,7 @@ class PagesApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "DisableAlertRequest",
+            '200': "SearchUnmappedTagsRequestDevicesInner",
             '400': "SearchLines400Response",
             '401': "GenericError",
             '403': "GenericError",
@@ -484,7 +484,7 @@ class PagesApi:
     @validate_call
     def delete_page_component_template_without_preload_content(
         self,
-        disable_alert_request: DisableAlertRequest,
+        search_unmapped_tags_request_devices_inner: SearchUnmappedTagsRequestDevicesInner,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -502,8 +502,8 @@ class PagesApi:
 
         Deletes one of your organization's component templates. Pages that copied its components keep them; a `templateLink` to it no longer resolves. Global templates can only be deleted by Oden admins.  Requires an organization admin token. 
 
-        :param disable_alert_request: (required)
-        :type disable_alert_request: DisableAlertRequest
+        :param search_unmapped_tags_request_devices_inner: (required)
+        :type search_unmapped_tags_request_devices_inner: SearchUnmappedTagsRequestDevicesInner
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -527,7 +527,7 @@ class PagesApi:
         """ # noqa: E501
 
         _param = self._delete_page_component_template_serialize(
-            disable_alert_request=disable_alert_request,
+            search_unmapped_tags_request_devices_inner=search_unmapped_tags_request_devices_inner,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -535,7 +535,7 @@ class PagesApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "DisableAlertRequest",
+            '200': "SearchUnmappedTagsRequestDevicesInner",
             '400': "SearchLines400Response",
             '401': "GenericError",
             '403': "GenericError",
@@ -551,7 +551,7 @@ class PagesApi:
 
     def _delete_page_component_template_serialize(
         self,
-        disable_alert_request,
+        search_unmapped_tags_request_devices_inner,
         _request_auth,
         _content_type,
         _headers,
@@ -577,8 +577,8 @@ class PagesApi:
         # process the header parameters
         # process the form parameters
         # process the body parameter
-        if disable_alert_request is not None:
-            _body_params = disable_alert_request
+        if search_unmapped_tags_request_devices_inner is not None:
+            _body_params = search_unmapped_tags_request_devices_inner
 
 
         # set the HTTP header `Accept`

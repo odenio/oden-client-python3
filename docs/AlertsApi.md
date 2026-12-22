@@ -10,7 +10,7 @@ Method | HTTP request | Description
 
 
 # **disable_alert**
-> Alert disable_alert(disable_alert_request)
+> Alert disable_alert(search_unmapped_tags_request_devices_inner)
 
 Disable a threshold alert
 
@@ -32,7 +32,7 @@ disabling one checks only the organization admin role.
 ```python
 import oden
 from oden.models.alert import Alert
-from oden.models.disable_alert_request import DisableAlertRequest
+from oden.models.search_unmapped_tags_request_devices_inner import SearchUnmappedTagsRequestDevicesInner
 from oden.rest import ApiException
 from pprint import pprint
 
@@ -57,11 +57,11 @@ configuration.api_key['APIKeyAuth'] = os.environ["API_KEY"]
 with oden.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = oden.AlertsApi(api_client)
-    disable_alert_request = {"id":"0b0f5a8e-3c1d-4e2f-9a7b-6c5d4e3f2a1b"} # DisableAlertRequest | 
+    search_unmapped_tags_request_devices_inner = {"id":"0b0f5a8e-3c1d-4e2f-9a7b-6c5d4e3f2a1b"} # SearchUnmappedTagsRequestDevicesInner | 
 
     try:
         # Disable a threshold alert
-        api_response = api_instance.disable_alert(disable_alert_request)
+        api_response = api_instance.disable_alert(search_unmapped_tags_request_devices_inner)
         print("The response of AlertsApi->disable_alert:\n")
         pprint(api_response)
     except Exception as e:
@@ -75,7 +75,7 @@ with oden.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **disable_alert_request** | [**DisableAlertRequest**](DisableAlertRequest.md)|  | 
+ **search_unmapped_tags_request_devices_inner** | [**SearchUnmappedTagsRequestDevicesInner**](SearchUnmappedTagsRequestDevicesInner.md)|  | 
 
 ### Return type
 

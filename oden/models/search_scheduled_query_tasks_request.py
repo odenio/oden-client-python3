@@ -21,8 +21,8 @@ import json
 from datetime import datetime
 from pydantic import BaseModel, ConfigDict, Field
 from typing import Any, ClassVar, Dict, List, Optional
-from oden.models.disable_alert_request import DisableAlertRequest
 from oden.models.scheduled_query_task_status import ScheduledQueryTaskStatus
+from oden.models.search_unmapped_tags_request_devices_inner import SearchUnmappedTagsRequestDevicesInner
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -31,7 +31,7 @@ class SearchScheduledQueryTasksRequest(BaseModel):
     """
     Filters for a scheduled query task search.
     """ # noqa: E501
-    scheduled_query: Optional[DisableAlertRequest] = None
+    scheduled_query: Optional[SearchUnmappedTagsRequestDevicesInner] = None
     start: datetime
     end: datetime = Field(description="Exclusive; at most 24 hours after `start`.")
     status: Optional[List[ScheduledQueryTaskStatus]] = Field(default=None, description="Defaults to `[failed]`.")
@@ -91,7 +91,7 @@ class SearchScheduledQueryTasksRequest(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
-            "scheduled_query": DisableAlertRequest.from_dict(obj["scheduled_query"]) if obj.get("scheduled_query") is not None else None,
+            "scheduled_query": SearchUnmappedTagsRequestDevicesInner.from_dict(obj["scheduled_query"]) if obj.get("scheduled_query") is not None else None,
             "start": obj.get("start"),
             "end": obj.get("end"),
             "status": obj.get("status")
