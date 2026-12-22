@@ -1,6 +1,6 @@
 # ScrapYieldSchema
 
-Scrap yield schema represents a factory's scrap/yield data ingestion configuration. 
+Scrap yield schema represents a factory's scrap/yield data ingestion configuration. The json paths are top-level keys of a scrap/yield record's `raw_data`. 
 
 ## Properties
 
@@ -8,10 +8,13 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **id** | **UUID** |  | [optional] 
 **factory** | [**Factory**](Factory.md) |  | [optional] 
+**scrap_json_path** | **str** | Top-level raw_data key holding the scrap amount. | [optional] 
 **scrap_conversion_factor** | **float** |  | [optional] 
 **scrap_unit** | [**Unit**](Unit.md) |  | [optional] 
+**yield_json_path** | **str** | Top-level raw_data key holding the yield amount. | [optional] 
 **yield_conversion_factor** | **float** |  | [optional] 
 **yield_unit** | [**Unit**](Unit.md) |  | [optional] 
+**scrap_code_json_path** | **str** | Top-level raw_data key holding the scrap code; empty when unused. | [optional] 
 
 ## Example
 

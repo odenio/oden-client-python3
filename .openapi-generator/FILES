@@ -85,6 +85,7 @@ docs/RunMetadata.md
 docs/ScheduledQuery.md
 docs/ScheduledQueryTask.md
 docs/ScheduledQueryTaskStatus.md
+docs/ScrapCode.md
 docs/ScrapYieldData.md
 docs/ScrapYieldDataApi.md
 docs/ScrapYieldSchema.md
@@ -105,6 +106,7 @@ docs/SearchOqlMacrosRequest.md
 docs/SearchProcessAiConfigRevisionsRequest.md
 docs/SearchScheduledQueriesRequest.md
 docs/SearchScheduledQueryTasksRequest.md
+docs/SearchScrapCodesRequest.md
 docs/SearchScrapYieldRequest.md
 docs/SearchWindowedMetricTemplateFunctionsRequest.md
 docs/SetAlertRequest.md
@@ -127,6 +129,8 @@ docs/SetMetricsRequestMetricsInner.md
 docs/SetOqlMacroRequest.md
 docs/SetPerformanceTargetRequest.md
 docs/SetProcessAiConfigRequest.md
+docs/SetScrapCodesRequest.md
+docs/SetScrapCodesRequestScrapCodesInner.md
 docs/SetScrapYieldRequest.md
 docs/StateCategory.md
 docs/StateCategoryDetail.md
@@ -243,6 +247,7 @@ oden/models/run_metadata.py
 oden/models/scheduled_query.py
 oden/models/scheduled_query_task.py
 oden/models/scheduled_query_task_status.py
+oden/models/scrap_code.py
 oden/models/scrap_yield_data.py
 oden/models/scrap_yield_schema.py
 oden/models/search_alerts_request.py
@@ -262,6 +267,7 @@ oden/models/search_oql_macros_request.py
 oden/models/search_process_ai_config_revisions_request.py
 oden/models/search_scheduled_queries_request.py
 oden/models/search_scheduled_query_tasks_request.py
+oden/models/search_scrap_codes_request.py
 oden/models/search_scrap_yield_request.py
 oden/models/search_windowed_metric_template_functions_request.py
 oden/models/set_alert_request.py
@@ -284,6 +290,8 @@ oden/models/set_metrics_request_metrics_inner.py
 oden/models/set_oql_macro_request.py
 oden/models/set_performance_target_request.py
 oden/models/set_process_ai_config_request.py
+oden/models/set_scrap_codes_request.py
+oden/models/set_scrap_codes_request_scrap_codes_inner.py
 oden/models/set_scrap_yield_request.py
 oden/models/state_category.py
 oden/models/state_category_detail.py
@@ -391,6 +399,7 @@ test/test_run_metadata.py
 test/test_scheduled_query.py
 test/test_scheduled_query_task.py
 test/test_scheduled_query_task_status.py
+test/test_scrap_code.py
 test/test_scrap_yield_data.py
 test/test_scrap_yield_data_api.py
 test/test_scrap_yield_schema.py
@@ -411,6 +420,7 @@ test/test_search_oql_macros_request.py
 test/test_search_process_ai_config_revisions_request.py
 test/test_search_scheduled_queries_request.py
 test/test_search_scheduled_query_tasks_request.py
+test/test_search_scrap_codes_request.py
 test/test_search_scrap_yield_request.py
 test/test_search_windowed_metric_template_functions_request.py
 test/test_set_alert_request.py
@@ -433,6 +443,8 @@ test/test_set_metrics_request_metrics_inner.py
 test/test_set_oql_macro_request.py
 test/test_set_performance_target_request.py
 test/test_set_process_ai_config_request.py
+test/test_set_scrap_codes_request.py
+test/test_set_scrap_codes_request_scrap_codes_inner.py
 test/test_set_scrap_yield_request.py
 test/test_state_category.py
 test/test_state_category_detail.py

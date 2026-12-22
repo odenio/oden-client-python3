@@ -45,18 +45,21 @@ class TestScrapYieldSchema(unittest.TestCase):
                     organization_id = '', 
                     visible = True, 
                     match = 'unique', ),
+                scrap_json_path = '',
                 scrap_conversion_factor = 1.337,
                 scrap_unit = oden.models.unit.Unit(
                     id = 56, 
                     symbol = '', 
                     name = '', 
                     kind_of_quantity = '', ),
+                yield_json_path = '',
                 yield_conversion_factor = 1.337,
                 yield_unit = oden.models.unit.Unit(
                     id = 56, 
                     symbol = '', 
                     name = '', 
-                    kind_of_quantity = '', )
+                    kind_of_quantity = '', ),
+                scrap_code_json_path = ''
             )
         else:
             return ScrapYieldSchema(

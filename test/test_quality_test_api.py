@@ -55,6 +55,13 @@ class TestQualityTestApi(unittest.TestCase):
         """
         pass
 
+    def test_set_quality_schema(self) -> None:
+        """Test case for set_quality_schema
+
+        Create or update an offline quality schema
+        """
+        pass
+
     def test_set_quality_test(self) -> None:
         """Test case for set_quality_test
 

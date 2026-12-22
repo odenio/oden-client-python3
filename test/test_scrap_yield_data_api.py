@@ -34,6 +34,20 @@ class TestScrapYieldDataApi(unittest.TestCase):
         """
         pass
 
+    def test_delete_scrap_yield_schema(self) -> None:
+        """Test case for delete_scrap_yield_schema
+
+        Delete a factory's scrap/yield schema
+        """
+        pass
+
+    def test_search_scrap_codes(self) -> None:
+        """Test case for search_scrap_codes
+
+        Search a factory's scrap codes
+        """
+        pass
+
     def test_search_scrap_yield(self) -> None:
         """Test case for search_scrap_yield
 
@@ -41,10 +55,31 @@ class TestScrapYieldDataApi(unittest.TestCase):
         """
         pass
 
+    def test_search_scrap_yield_schemas(self) -> None:
+        """Test case for search_scrap_yield_schemas
+
+        Get a factory's scrap/yield schema
+        """
+        pass
+
+    def test_set_scrap_codes(self) -> None:
+        """Test case for set_scrap_codes
+
+        Create scrap codes for a factory
+        """
+        pass
+
     def test_set_scrap_yield(self) -> None:
         """Test case for set_scrap_yield
 
         Create or update a scrap/yield record
+        """
+        pass
+
+    def test_set_scrap_yield_schema(self) -> None:
+        """Test case for set_scrap_yield_schema
+
+        Create or update a factory's scrap/yield schema
         """
         pass
 

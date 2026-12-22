@@ -18,7 +18,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, StrictFloat, StrictInt
+from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional, Union
 from uuid import UUID
 from oden.models.factory import Factory
@@ -29,15 +29,18 @@ from pydantic_core import to_jsonable_python
 
 class ScrapYieldSchema(BaseModel):
     """
-    Scrap yield schema represents a factory's scrap/yield data ingestion configuration. 
+    Scrap yield schema represents a factory's scrap/yield data ingestion configuration. The json paths are top-level keys of a scrap/yield record's `raw_data`. 
     """ # noqa: E501
     id: Optional[UUID] = None
     factory: Optional[Factory] = None
+    scrap_json_path: Optional[StrictStr] = Field(default=None, description="Top-level raw_data key holding the scrap amount.")
     scrap_conversion_factor: Optional[Union[StrictFloat, StrictInt]] = None
     scrap_unit: Optional[Unit] = None
+    yield_json_path: Optional[StrictStr] = Field(default=None, description="Top-level raw_data key holding the yield amount.")
     yield_conversion_factor: Optional[Union[StrictFloat, StrictInt]] = None
     yield_unit: Optional[Unit] = None
-    __properties: ClassVar[List[str]] = ["id", "factory", "scrap_conversion_factor", "scrap_unit", "yield_conversion_factor", "yield_unit"]
+    scrap_code_json_path: Optional[StrictStr] = Field(default=None, description="Top-level raw_data key holding the scrap code; empty when unused.")
+    __properties: ClassVar[List[str]] = ["id", "factory", "scrap_json_path", "scrap_conversion_factor", "scrap_unit", "yield_json_path", "yield_conversion_factor", "yield_unit", "scrap_code_json_path"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -101,10 +104,13 @@ class ScrapYieldSchema(BaseModel):
         _obj = cls.model_validate({
             "id": obj.get("id"),
             "factory": Factory.from_dict(obj["factory"]) if obj.get("factory") is not None else None,
+            "scrap_json_path": obj.get("scrap_json_path"),
             "scrap_conversion_factor": obj.get("scrap_conversion_factor"),
             "scrap_unit": Unit.from_dict(obj["scrap_unit"]) if obj.get("scrap_unit") is not None else None,
+            "yield_json_path": obj.get("yield_json_path"),
             "yield_conversion_factor": obj.get("yield_conversion_factor"),
-            "yield_unit": Unit.from_dict(obj["yield_unit"]) if obj.get("yield_unit") is not None else None
+            "yield_unit": Unit.from_dict(obj["yield_unit"]) if obj.get("yield_unit") is not None else None,
+            "scrap_code_json_path": obj.get("scrap_code_json_path")
         })
         return _obj
 

@@ -81,6 +81,7 @@ from oden.models.run_metadata import RunMetadata
 from oden.models.scheduled_query import ScheduledQuery
 from oden.models.scheduled_query_task import ScheduledQueryTask
 from oden.models.scheduled_query_task_status import ScheduledQueryTaskStatus
+from oden.models.scrap_code import ScrapCode
 from oden.models.scrap_yield_data import ScrapYieldData
 from oden.models.scrap_yield_schema import ScrapYieldSchema
 from oden.models.search_alerts_request import SearchAlertsRequest
@@ -100,6 +101,7 @@ from oden.models.search_oql_macros_request import SearchOqlMacrosRequest
 from oden.models.search_process_ai_config_revisions_request import SearchProcessAiConfigRevisionsRequest
 from oden.models.search_scheduled_queries_request import SearchScheduledQueriesRequest
 from oden.models.search_scheduled_query_tasks_request import SearchScheduledQueryTasksRequest
+from oden.models.search_scrap_codes_request import SearchScrapCodesRequest
 from oden.models.search_scrap_yield_request import SearchScrapYieldRequest
 from oden.models.search_windowed_metric_template_functions_request import SearchWindowedMetricTemplateFunctionsRequest
 from oden.models.set_alert_request import SetAlertRequest
@@ -122,6 +124,8 @@ from oden.models.set_metrics_request_metrics_inner import SetMetricsRequestMetri
 from oden.models.set_oql_macro_request import SetOqlMacroRequest
 from oden.models.set_performance_target_request import SetPerformanceTargetRequest
 from oden.models.set_process_ai_config_request import SetProcessAiConfigRequest
+from oden.models.set_scrap_codes_request import SetScrapCodesRequest
+from oden.models.set_scrap_codes_request_scrap_codes_inner import SetScrapCodesRequestScrapCodesInner
 from oden.models.set_scrap_yield_request import SetScrapYieldRequest
 from oden.models.state_category import StateCategory
 from oden.models.state_category_detail import StateCategoryDetail
