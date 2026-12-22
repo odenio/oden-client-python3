@@ -36,7 +36,7 @@ class TestDashboardExecuteRequest(unittest.TestCase):
         model = DashboardExecuteRequest()
         if include_optional:
             return DashboardExecuteRequest(
-                dashboard = oden.models.dashboard_execute_request_dashboard.DashboardExecuteRequest_dashboard(
+                dashboard = oden.models.disable_alert_request.disable_alert_request(
                     id = '', ),
                 range = oden.models.dashboard_execute_range.DashboardExecuteRange(
                     start = datetime.datetime.strptime('2013-10-20 19:20:30.00', '%Y-%m-%d %H:%M:%S.%f'), 
@@ -79,7 +79,7 @@ class TestDashboardExecuteRequest(unittest.TestCase):
             )
         else:
             return DashboardExecuteRequest(
-                dashboard = oden.models.dashboard_execute_request_dashboard.DashboardExecuteRequest_dashboard(
+                dashboard = oden.models.disable_alert_request.disable_alert_request(
                     id = '', ),
         )
         """

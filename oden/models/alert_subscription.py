@@ -13,41 +13,81 @@
 """  # noqa: E501
 
 
-import unittest
+from __future__ import annotations
+import pprint
+import re  # noqa: F401
+import json
 
-from oden.models.dashboard_execute_request_dashboard import DashboardExecuteRequestDashboard
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt, StrictStr
+from typing import Any, ClassVar, Dict, List, Optional
+from typing import Optional, Set
+from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
-class TestDashboardExecuteRequestDashboard(unittest.TestCase):
-    """DashboardExecuteRequestDashboard unit test stubs"""
+class AlertSubscription(BaseModel):
+    """
+    One email subscriber of an alert.
+    """ # noqa: E501
+    email: Optional[StrictStr] = None
+    auto_snooze_seconds: Optional[StrictInt] = Field(default=None, description="After an email is sent, further emails for the same line are held back for this many seconds.")
+    once_per_violation: Optional[StrictBool] = Field(default=None, description="When true, at most one email is sent per violation.")
+    __properties: ClassVar[List[str]] = ["email", "auto_snooze_seconds", "once_per_violation"]
 
-    def setUp(self):
-        pass
+    model_config = ConfigDict(
+        validate_by_name=True,
+        validate_by_alias=True,
+        validate_assignment=True,
+        protected_namespaces=(),
+    )
 
-    def tearDown(self):
-        pass
 
-    def make_instance(self, include_optional) -> DashboardExecuteRequestDashboard:
-        """Test DashboardExecuteRequestDashboard
-            include_optional is a boolean, when False only required
-            params are included, when True both required and
-            optional params are included """
-        # uncomment below to create an instance of `DashboardExecuteRequestDashboard`
+    def to_str(self) -> str:
+        """Returns the string representation of the model using alias"""
+        return pprint.pformat(self.model_dump(by_alias=True))
+
+    def to_json(self) -> str:
+        """Returns the JSON representation of the model using alias"""
+        return json.dumps(to_jsonable_python(self.to_dict()))
+
+    @classmethod
+    def from_json(cls, json_str: str) -> Optional[Self]:
+        """Create an instance of AlertSubscription from a JSON string"""
+        return cls.from_dict(json.loads(json_str))
+
+    def to_dict(self) -> Dict[str, Any]:
+        """Return the dictionary representation of the model using alias.
+
+        This has the following differences from calling pydantic's
+        `self.model_dump(by_alias=True)`:
+
+        * `None` is only added to the output dict for nullable fields that
+          were set at model initialization. Other fields with value `None`
+          are ignored.
         """
-        model = DashboardExecuteRequestDashboard()
-        if include_optional:
-            return DashboardExecuteRequestDashboard(
-                id = ''
-            )
-        else:
-            return DashboardExecuteRequestDashboard(
-                id = '',
+        excluded_fields: Set[str] = set([
+        ])
+
+        _dict = self.model_dump(
+            by_alias=True,
+            exclude=excluded_fields,
+            exclude_none=True,
         )
-        """
+        return _dict
 
-    def testDashboardExecuteRequestDashboard(self):
-        """Test DashboardExecuteRequestDashboard"""
-        # inst_req_only = self.make_instance(include_optional=False)
-        # inst_req_and_optional = self.make_instance(include_optional=True)
+    @classmethod
+    def from_dict(cls, obj: Optional[Dict[str, Any]]) -> Optional[Self]:
+        """Create an instance of AlertSubscription from a dict"""
+        if obj is None:
+            return None
 
-if __name__ == '__main__':
-    unittest.main()
+        if not isinstance(obj, dict):
+            return cls.model_validate(obj)
+
+        _obj = cls.model_validate({
+            "email": obj.get("email"),
+            "auto_snooze_seconds": obj.get("auto_snooze_seconds"),
+            "once_per_violation": obj.get("once_per_violation")
+        })
+        return _obj
+
+

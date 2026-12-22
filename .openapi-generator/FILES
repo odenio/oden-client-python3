@@ -4,6 +4,11 @@
 .openapi-generator-ignore
 .travis.yml
 README.md
+docs/Alert.md
+docs/AlertBound.md
+docs/AlertKind.md
+docs/AlertSubscription.md
+docs/AlertsApi.md
 docs/BatchMetadata.md
 docs/BulkDeleteIntervals200Response.md
 docs/BulkDeleteQualityTestsRequest.md
@@ -21,7 +26,6 @@ docs/DashboardExecuteFiltersStates.md
 docs/DashboardExecuteFiltersStatesStateCategoryAndReasonsInner.md
 docs/DashboardExecuteRange.md
 docs/DashboardExecuteRequest.md
-docs/DashboardExecuteRequestDashboard.md
 docs/DashboardExecuteResult.md
 docs/DashboardExecuteResultRange.md
 docs/DashboardsApi.md
@@ -31,6 +35,7 @@ docs/DeleteMetricIntervalTypeMappingRequest.md
 docs/DeleteMetricsRequest.md
 docs/DeleteStateReasonsRequest.md
 docs/Device.md
+docs/DisableAlertRequest.md
 docs/Factory.md
 docs/GenericError.md
 docs/GetProcessAiConfigRequest.md
@@ -76,6 +81,7 @@ docs/RunMetadata.md
 docs/ScrapYieldData.md
 docs/ScrapYieldDataApi.md
 docs/ScrapYieldSchema.md
+docs/SearchAlertsRequest.md
 docs/SearchCalculatedMetricsRequest.md
 docs/SearchDevicesRequest.md
 docs/SearchIntervalTypeLineWorkflowsRequest.md
@@ -89,6 +95,8 @@ docs/SearchMetricsRequest.md
 docs/SearchProcessAiConfigRevisionsRequest.md
 docs/SearchScrapYieldRequest.md
 docs/SearchWindowedMetricTemplateFunctionsRequest.md
+docs/SetAlertRequest.md
+docs/SetAlertRequestSubscriptions.md
 docs/SetCalculatedMetricRequest.md
 docs/SetCalculatedMetricRequestComponentsInner.md
 docs/SetCalculatedMetricRequestMachine.md
@@ -130,6 +138,7 @@ docs/WorkflowMode.md
 git_push.sh
 oden/__init__.py
 oden/api/__init__.py
+oden/api/alerts_api.py
 oden/api/calculated_metrics_api.py
 oden/api/dashboards_api.py
 oden/api/intervals_api.py
@@ -152,6 +161,10 @@ oden/api_response.py
 oden/configuration.py
 oden/exceptions.py
 oden/models/__init__.py
+oden/models/alert.py
+oden/models/alert_bound.py
+oden/models/alert_kind.py
+oden/models/alert_subscription.py
 oden/models/batch_metadata.py
 oden/models/bulk_delete_intervals200_response.py
 oden/models/bulk_delete_quality_tests_request.py
@@ -168,7 +181,6 @@ oden/models/dashboard_execute_filters_states.py
 oden/models/dashboard_execute_filters_states_state_category_and_reasons_inner.py
 oden/models/dashboard_execute_range.py
 oden/models/dashboard_execute_request.py
-oden/models/dashboard_execute_request_dashboard.py
 oden/models/dashboard_execute_result.py
 oden/models/dashboard_execute_result_range.py
 oden/models/delete_calculated_metric_request.py
@@ -177,6 +189,7 @@ oden/models/delete_metric_interval_type_mapping_request.py
 oden/models/delete_metrics_request.py
 oden/models/delete_state_reasons_request.py
 oden/models/device.py
+oden/models/disable_alert_request.py
 oden/models/factory.py
 oden/models/generic_error.py
 oden/models/get_process_ai_config_request.py
@@ -210,6 +223,7 @@ oden/models/quality_test.py
 oden/models/run_metadata.py
 oden/models/scrap_yield_data.py
 oden/models/scrap_yield_schema.py
+oden/models/search_alerts_request.py
 oden/models/search_calculated_metrics_request.py
 oden/models/search_devices_request.py
 oden/models/search_interval_type_line_workflows_request.py
@@ -223,6 +237,8 @@ oden/models/search_metrics_request.py
 oden/models/search_process_ai_config_revisions_request.py
 oden/models/search_scrap_yield_request.py
 oden/models/search_windowed_metric_template_functions_request.py
+oden/models/set_alert_request.py
+oden/models/set_alert_request_subscriptions.py
 oden/models/set_calculated_metric_request.py
 oden/models/set_calculated_metric_request_components_inner.py
 oden/models/set_calculated_metric_request_machine.py
@@ -266,6 +282,11 @@ setup.cfg
 setup.py
 test-requirements.txt
 test/__init__.py
+test/test_alert.py
+test/test_alert_bound.py
+test/test_alert_kind.py
+test/test_alert_subscription.py
+test/test_alerts_api.py
 test/test_batch_metadata.py
 test/test_bulk_delete_intervals200_response.py
 test/test_bulk_delete_quality_tests_request.py
@@ -283,7 +304,6 @@ test/test_dashboard_execute_filters_states.py
 test/test_dashboard_execute_filters_states_state_category_and_reasons_inner.py
 test/test_dashboard_execute_range.py
 test/test_dashboard_execute_request.py
-test/test_dashboard_execute_request_dashboard.py
 test/test_dashboard_execute_result.py
 test/test_dashboard_execute_result_range.py
 test/test_dashboards_api.py
@@ -293,6 +313,7 @@ test/test_delete_metric_interval_type_mapping_request.py
 test/test_delete_metrics_request.py
 test/test_delete_state_reasons_request.py
 test/test_device.py
+test/test_disable_alert_request.py
 test/test_factory.py
 test/test_generic_error.py
 test/test_get_process_ai_config_request.py
@@ -338,6 +359,7 @@ test/test_run_metadata.py
 test/test_scrap_yield_data.py
 test/test_scrap_yield_data_api.py
 test/test_scrap_yield_schema.py
+test/test_search_alerts_request.py
 test/test_search_calculated_metrics_request.py
 test/test_search_devices_request.py
 test/test_search_interval_type_line_workflows_request.py
@@ -351,6 +373,8 @@ test/test_search_metrics_request.py
 test/test_search_process_ai_config_revisions_request.py
 test/test_search_scrap_yield_request.py
 test/test_search_windowed_metric_template_functions_request.py
+test/test_set_alert_request.py
+test/test_set_alert_request_subscriptions.py
 test/test_set_calculated_metric_request.py
 test/test_set_calculated_metric_request_components_inner.py
 test/test_set_calculated_metric_request_machine.py

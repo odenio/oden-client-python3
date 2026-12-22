@@ -1,6 +1,7 @@
 # flake8: noqa
 
 # import apis into api package
+from oden.api.alerts_api import AlertsApi
 from oden.api.calculated_metrics_api import CalculatedMetricsApi
 from oden.api.dashboards_api import DashboardsApi
 from oden.api.intervals_api import IntervalsApi

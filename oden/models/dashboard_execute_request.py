@@ -22,7 +22,7 @@ from pydantic import BaseModel, ConfigDict
 from typing import Any, ClassVar, Dict, List, Optional
 from oden.models.dashboard_execute_filters import DashboardExecuteFilters
 from oden.models.dashboard_execute_range import DashboardExecuteRange
-from oden.models.dashboard_execute_request_dashboard import DashboardExecuteRequestDashboard
+from oden.models.disable_alert_request import DisableAlertRequest
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -31,7 +31,7 @@ class DashboardExecuteRequest(BaseModel):
     """
     Request envelope for executing every module in a dashboard. 
     """ # noqa: E501
-    dashboard: DashboardExecuteRequestDashboard
+    dashboard: DisableAlertRequest
     range: Optional[DashboardExecuteRange] = None
     filters: Optional[DashboardExecuteFilters] = None
     __properties: ClassVar[List[str]] = ["dashboard", "range", "filters"]
@@ -96,7 +96,7 @@ class DashboardExecuteRequest(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
-            "dashboard": DashboardExecuteRequestDashboard.from_dict(obj["dashboard"]) if obj.get("dashboard") is not None else None,
+            "dashboard": DisableAlertRequest.from_dict(obj["dashboard"]) if obj.get("dashboard") is not None else None,
             "range": DashboardExecuteRange.from_dict(obj["range"]) if obj.get("range") is not None else None,
             "filters": DashboardExecuteFilters.from_dict(obj["filters"]) if obj.get("filters") is not None else None
         })

@@ -18,19 +18,21 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict
-from typing import Any, ClassVar, Dict, List
-from uuid import UUID
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
+from typing import Any, ClassVar, Dict, List, Optional
+from typing_extensions import Annotated
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
 
-class DashboardExecuteRequestDashboard(BaseModel):
+class SetAlertRequestSubscriptions(BaseModel):
     """
-    DashboardExecuteRequestDashboard
+    Email subscribers to add or update. Emails already subscribed get the settings given here. Subscribers not listed are kept. 
     """ # noqa: E501
-    id: UUID
-    __properties: ClassVar[List[str]] = ["id"]
+    emails: Optional[Annotated[List[StrictStr], Field(max_length=100)]] = None
+    auto_snooze_seconds: Optional[Annotated[int, Field(strict=True, ge=0)]] = None
+    once_per_violation: Optional[StrictBool] = None
+    __properties: ClassVar[List[str]] = ["emails", "auto_snooze_seconds", "once_per_violation"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -50,7 +52,7 @@ class DashboardExecuteRequestDashboard(BaseModel):
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
-        """Create an instance of DashboardExecuteRequestDashboard from a JSON string"""
+        """Create an instance of SetAlertRequestSubscriptions from a JSON string"""
         return cls.from_dict(json.loads(json_str))
 
     def to_dict(self) -> Dict[str, Any]:
@@ -75,7 +77,7 @@ class DashboardExecuteRequestDashboard(BaseModel):
 
     @classmethod
     def from_dict(cls, obj: Optional[Dict[str, Any]]) -> Optional[Self]:
-        """Create an instance of DashboardExecuteRequestDashboard from a dict"""
+        """Create an instance of SetAlertRequestSubscriptions from a dict"""
         if obj is None:
             return None
 
@@ -83,7 +85,9 @@ class DashboardExecuteRequestDashboard(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
-            "id": obj.get("id")
+            "emails": obj.get("emails"),
+            "auto_snooze_seconds": obj.get("auto_snooze_seconds"),
+            "once_per_violation": obj.get("once_per_violation")
         })
         return _obj
 
