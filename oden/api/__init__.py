@@ -10,6 +10,7 @@ from oden.api.maintenance_work_orders_api import MaintenanceWorkOrdersApi
 from oden.api.metric_groups_api import MetricGroupsApi
 from oden.api.metrics_api import MetricsApi
 from oden.api.oql_api import OQLApi
+from oden.api.pages_api import PagesApi
 from oden.api.process_ai_api import ProcessAIApi
 from oden.api.product_attributes_api import ProductAttributesApi
 from oden.api.product_mappings_api import ProductMappingsApi

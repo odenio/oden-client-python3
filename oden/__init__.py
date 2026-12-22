@@ -28,6 +28,7 @@ __all__ = [
     "MetricGroupsApi",
     "MetricsApi",
     "OQLApi",
+    "PagesApi",
     "ProcessAIApi",
     "ProductAttributesApi",
     "ProductMappingsApi",
@@ -78,6 +79,7 @@ __all__ = [
     "DisableAlertRequest",
     "Factory",
     "GenericError",
+    "GetPageRequest",
     "GetProcessAiConfigRequest",
     "Interval",
     "IntervalBulkCreate",
@@ -102,14 +104,22 @@ __all__ = [
     "OQLMacro",
     "OQLMacroRevision",
     "OQLQuery",
+    "Page",
+    "PageComponent",
+    "PageComponentTemplate",
+    "PageRevision",
+    "PageRevisionStatus",
+    "PageTemplate",
     "ParameterError",
     "ProcessAIConfig",
     "Product",
     "ProductAttribute",
     "ProductMapping",
+    "PublishPageRequest",
     "QualitySchema",
     "QualityTest",
     "RestoreOqlMacroRevisionRequest",
+    "RestorePageRevisionRequest",
     "RunMetadata",
     "ScheduledQuery",
     "ScheduledQueryTask",
@@ -131,6 +141,8 @@ __all__ = [
     "SearchOqlGeneratedMetricsRequest",
     "SearchOqlMacroRevisionsRequest",
     "SearchOqlMacrosRequest",
+    "SearchPageRevisionsRequest",
+    "SearchPagesRequest",
     "SearchProcessAiConfigRevisionsRequest",
     "SearchScheduledQueriesRequest",
     "SearchScheduledQueryTasksRequest",
@@ -155,6 +167,9 @@ __all__ = [
     "SetMetricsRequest",
     "SetMetricsRequestMetricsInner",
     "SetOqlMacroRequest",
+    "SetPageRequest",
+    "SetPageRequestComponentsInner",
+    "SetPageRequestLabelsInner",
     "SetPerformanceTargetRequest",
     "SetProcessAiConfigRequest",
     "SetScrapCodesRequest",
@@ -189,6 +204,7 @@ from oden.api.maintenance_work_orders_api import MaintenanceWorkOrdersApi as Mai
 from oden.api.metric_groups_api import MetricGroupsApi as MetricGroupsApi
 from oden.api.metrics_api import MetricsApi as MetricsApi
 from oden.api.oql_api import OQLApi as OQLApi
+from oden.api.pages_api import PagesApi as PagesApi
 from oden.api.process_ai_api import ProcessAIApi as ProcessAIApi
 from oden.api.product_attributes_api import ProductAttributesApi as ProductAttributesApi
 from oden.api.product_mappings_api import ProductMappingsApi as ProductMappingsApi
@@ -243,6 +259,7 @@ from oden.models.device import Device as Device
 from oden.models.disable_alert_request import DisableAlertRequest as DisableAlertRequest
 from oden.models.factory import Factory as Factory
 from oden.models.generic_error import GenericError as GenericError
+from oden.models.get_page_request import GetPageRequest as GetPageRequest
 from oden.models.get_process_ai_config_request import GetProcessAiConfigRequest as GetProcessAiConfigRequest
 from oden.models.interval import Interval as Interval
 from oden.models.interval_bulk_create import IntervalBulkCreate as IntervalBulkCreate
@@ -267,14 +284,22 @@ from oden.models.oql_generated_metric import OQLGeneratedMetric as OQLGeneratedM
 from oden.models.oql_macro import OQLMacro as OQLMacro
 from oden.models.oql_macro_revision import OQLMacroRevision as OQLMacroRevision
 from oden.models.oql_query import OQLQuery as OQLQuery
+from oden.models.page import Page as Page
+from oden.models.page_component import PageComponent as PageComponent
+from oden.models.page_component_template import PageComponentTemplate as PageComponentTemplate
+from oden.models.page_revision import PageRevision as PageRevision
+from oden.models.page_revision_status import PageRevisionStatus as PageRevisionStatus
+from oden.models.page_template import PageTemplate as PageTemplate
 from oden.models.parameter_error import ParameterError as ParameterError
 from oden.models.process_ai_config import ProcessAIConfig as ProcessAIConfig
 from oden.models.product import Product as Product
 from oden.models.product_attribute import ProductAttribute as ProductAttribute
 from oden.models.product_mapping import ProductMapping as ProductMapping
+from oden.models.publish_page_request import PublishPageRequest as PublishPageRequest
 from oden.models.quality_schema import QualitySchema as QualitySchema
 from oden.models.quality_test import QualityTest as QualityTest
 from oden.models.restore_oql_macro_revision_request import RestoreOqlMacroRevisionRequest as RestoreOqlMacroRevisionRequest
+from oden.models.restore_page_revision_request import RestorePageRevisionRequest as RestorePageRevisionRequest
 from oden.models.run_metadata import RunMetadata as RunMetadata
 from oden.models.scheduled_query import ScheduledQuery as ScheduledQuery
 from oden.models.scheduled_query_task import ScheduledQueryTask as ScheduledQueryTask
@@ -296,6 +321,8 @@ from oden.models.search_metrics_request import SearchMetricsRequest as SearchMet
 from oden.models.search_oql_generated_metrics_request import SearchOqlGeneratedMetricsRequest as SearchOqlGeneratedMetricsRequest
 from oden.models.search_oql_macro_revisions_request import SearchOqlMacroRevisionsRequest as SearchOqlMacroRevisionsRequest
 from oden.models.search_oql_macros_request import SearchOqlMacrosRequest as SearchOqlMacrosRequest
+from oden.models.search_page_revisions_request import SearchPageRevisionsRequest as SearchPageRevisionsRequest
+from oden.models.search_pages_request import SearchPagesRequest as SearchPagesRequest
 from oden.models.search_process_ai_config_revisions_request import SearchProcessAiConfigRevisionsRequest as SearchProcessAiConfigRevisionsRequest
 from oden.models.search_scheduled_queries_request import SearchScheduledQueriesRequest as SearchScheduledQueriesRequest
 from oden.models.search_scheduled_query_tasks_request import SearchScheduledQueryTasksRequest as SearchScheduledQueryTasksRequest
@@ -320,6 +347,9 @@ from oden.models.set_metric_interval_type_mapping_request import SetMetricInterv
 from oden.models.set_metrics_request import SetMetricsRequest as SetMetricsRequest
 from oden.models.set_metrics_request_metrics_inner import SetMetricsRequestMetricsInner as SetMetricsRequestMetricsInner
 from oden.models.set_oql_macro_request import SetOqlMacroRequest as SetOqlMacroRequest
+from oden.models.set_page_request import SetPageRequest as SetPageRequest
+from oden.models.set_page_request_components_inner import SetPageRequestComponentsInner as SetPageRequestComponentsInner
+from oden.models.set_page_request_labels_inner import SetPageRequestLabelsInner as SetPageRequestLabelsInner
 from oden.models.set_performance_target_request import SetPerformanceTargetRequest as SetPerformanceTargetRequest
 from oden.models.set_process_ai_config_request import SetProcessAiConfigRequest as SetProcessAiConfigRequest
 from oden.models.set_scrap_codes_request import SetScrapCodesRequest as SetScrapCodesRequest
