@@ -4,6 +4,9 @@
 .openapi-generator-ignore
 .travis.yml
 README.md
+docs/ActionSchema.md
+docs/ActionSchemaRevision.md
+docs/ActionSchemasApi.md
 docs/Alert.md
 docs/AlertBound.md
 docs/AlertKind.md
@@ -99,6 +102,7 @@ docs/PublishPageRequest.md
 docs/QualitySchema.md
 docs/QualityTest.md
 docs/QualityTestApi.md
+docs/RestoreActionSchemaRevisionRequest.md
 docs/RestoreOqlMacroRevisionRequest.md
 docs/RestorePageRevisionRequest.md
 docs/RunMetadata.md
@@ -133,6 +137,7 @@ docs/SearchScrapCodesRequest.md
 docs/SearchScrapYieldRequest.md
 docs/SearchShiftGroupsRequest.md
 docs/SearchWindowedMetricTemplateFunctionsRequest.md
+docs/SetActionSchemaRequest.md
 docs/SetAlertRequest.md
 docs/SetAlertRequestSubscriptions.md
 docs/SetCalculatedMetricRequest.md
@@ -188,6 +193,7 @@ docs/WorkflowMode.md
 git_push.sh
 oden/__init__.py
 oden/api/__init__.py
+oden/api/action_schemas_api.py
 oden/api/alerts_api.py
 oden/api/calculated_metrics_api.py
 oden/api/dashboards_api.py
@@ -214,6 +220,8 @@ oden/api_response.py
 oden/configuration.py
 oden/exceptions.py
 oden/models/__init__.py
+oden/models/action_schema.py
+oden/models/action_schema_revision.py
 oden/models/alert.py
 oden/models/alert_bound.py
 oden/models/alert_kind.py
@@ -294,6 +302,7 @@ oden/models/product_mapping.py
 oden/models/publish_page_request.py
 oden/models/quality_schema.py
 oden/models/quality_test.py
+oden/models/restore_action_schema_revision_request.py
 oden/models/restore_oql_macro_revision_request.py
 oden/models/restore_page_revision_request.py
 oden/models/run_metadata.py
@@ -327,6 +336,7 @@ oden/models/search_scrap_codes_request.py
 oden/models/search_scrap_yield_request.py
 oden/models/search_shift_groups_request.py
 oden/models/search_windowed_metric_template_functions_request.py
+oden/models/set_action_schema_request.py
 oden/models/set_alert_request.py
 oden/models/set_alert_request_subscriptions.py
 oden/models/set_calculated_metric_request.py
@@ -382,6 +392,9 @@ setup.cfg
 setup.py
 test-requirements.txt
 test/__init__.py
+test/test_action_schema.py
+test/test_action_schema_revision.py
+test/test_action_schemas_api.py
 test/test_alert.py
 test/test_alert_bound.py
 test/test_alert_kind.py
@@ -477,6 +490,7 @@ test/test_publish_page_request.py
 test/test_quality_schema.py
 test/test_quality_test.py
 test/test_quality_test_api.py
+test/test_restore_action_schema_revision_request.py
 test/test_restore_oql_macro_revision_request.py
 test/test_restore_page_revision_request.py
 test/test_run_metadata.py
@@ -511,6 +525,7 @@ test/test_search_scrap_codes_request.py
 test/test_search_scrap_yield_request.py
 test/test_search_shift_groups_request.py
 test/test_search_windowed_metric_template_functions_request.py
+test/test_set_action_schema_request.py
 test/test_set_alert_request.py
 test/test_set_alert_request_subscriptions.py
 test/test_set_calculated_metric_request.py

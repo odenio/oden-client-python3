@@ -171,16 +171,16 @@ configuration.api_key['APIKeyAuth'] = os.environ["API_KEY"]
 # Enter a context with an instance of the API client
 with oden.ApiClient(configuration) as api_client:
     # Create an instance of the API class
-    api_instance = oden.AlertsApi(api_client)
-    disable_alert_request = {"id":"0b0f5a8e-3c1d-4e2f-9a7b-6c5d4e3f2a1b"} # DisableAlertRequest | 
+    api_instance = oden.ActionSchemasApi(api_client)
+    disable_alert_request = {"id":"3b0a7f52-2c1d-4e8f-9a61-0c5d2e7b9f14"} # DisableAlertRequest | 
 
     try:
-        # Disable a threshold alert
-        api_response = api_instance.disable_alert(disable_alert_request)
-        print("The response of AlertsApi->disable_alert:\n")
+        # Delete an action schema
+        api_response = api_instance.delete_action_schema(disable_alert_request)
+        print("The response of ActionSchemasApi->delete_action_schema:\n")
         pprint(api_response)
     except ApiException as e:
-        print("Exception when calling AlertsApi->disable_alert: %s\n" % e)
+        print("Exception when calling ActionSchemasApi->delete_action_schema: %s\n" % e)
 
 ```
 
@@ -190,6 +190,11 @@ All URIs are relative to *https://api.oden.app*
 
 Class | Method | HTTP request | Description
 ------------ | ------------- | ------------- | -------------
+*ActionSchemasApi* | [**delete_action_schema**](docs/ActionSchemasApi.md#delete_action_schema) | **POST** /v2/action_schema/delete | Delete an action schema
+*ActionSchemasApi* | [**restore_action_schema_revision**](docs/ActionSchemasApi.md#restore_action_schema_revision) | **POST** /v2/action_schema_revision/restore | Restore an action schema to an earlier revision
+*ActionSchemasApi* | [**search_action_schema_revisions**](docs/ActionSchemasApi.md#search_action_schema_revisions) | **POST** /v2/action_schema_revision/search | List an action schema&#39;s revisions
+*ActionSchemasApi* | [**search_action_schemas**](docs/ActionSchemasApi.md#search_action_schemas) | **POST** /v2/action_schema/search | Search action schemas
+*ActionSchemasApi* | [**set_action_schema**](docs/ActionSchemasApi.md#set_action_schema) | **POST** /v2/action_schema/set | Create or update an action schema
 *AlertsApi* | [**disable_alert**](docs/AlertsApi.md#disable_alert) | **POST** /v2/alert/disable | Disable a threshold alert
 *AlertsApi* | [**search_alerts**](docs/AlertsApi.md#search_alerts) | **POST** /v2/alert/search | Search threshold alerts
 *AlertsApi* | [**set_alert**](docs/AlertsApi.md#set_alert) | **POST** /v2/alert/set | Create or update a threshold alert
@@ -312,6 +317,8 @@ Class | Method | HTTP request | Description
 
 ## Documentation For Models
 
+ - [ActionSchema](docs/ActionSchema.md)
+ - [ActionSchemaRevision](docs/ActionSchemaRevision.md)
  - [Alert](docs/Alert.md)
  - [AlertBound](docs/AlertBound.md)
  - [AlertKind](docs/AlertKind.md)
@@ -392,6 +399,7 @@ Class | Method | HTTP request | Description
  - [PublishPageRequest](docs/PublishPageRequest.md)
  - [QualitySchema](docs/QualitySchema.md)
  - [QualityTest](docs/QualityTest.md)
+ - [RestoreActionSchemaRevisionRequest](docs/RestoreActionSchemaRevisionRequest.md)
  - [RestoreOqlMacroRevisionRequest](docs/RestoreOqlMacroRevisionRequest.md)
  - [RestorePageRevisionRequest](docs/RestorePageRevisionRequest.md)
  - [RunMetadata](docs/RunMetadata.md)
@@ -425,6 +433,7 @@ Class | Method | HTTP request | Description
  - [SearchScrapYieldRequest](docs/SearchScrapYieldRequest.md)
  - [SearchShiftGroupsRequest](docs/SearchShiftGroupsRequest.md)
  - [SearchWindowedMetricTemplateFunctionsRequest](docs/SearchWindowedMetricTemplateFunctionsRequest.md)
+ - [SetActionSchemaRequest](docs/SetActionSchemaRequest.md)
  - [SetAlertRequest](docs/SetAlertRequest.md)
  - [SetAlertRequestSubscriptions](docs/SetAlertRequestSubscriptions.md)
  - [SetCalculatedMetricRequest](docs/SetCalculatedMetricRequest.md)
