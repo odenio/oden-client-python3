@@ -12,6 +12,7 @@ docs/AlertBound.md
 docs/AlertKind.md
 docs/AlertSubscription.md
 docs/AlertsApi.md
+docs/AttributeType.md
 docs/BatchMetadata.md
 docs/BulkDeleteIntervals200Response.md
 docs/BulkDeleteQualityTestsRequest.md
@@ -40,6 +41,7 @@ docs/DashboardUsergroupsInner.md
 docs/DashboardVariable.md
 docs/DashboardsApi.md
 docs/DeleteCalculatedMetricRequest.md
+docs/DeleteLineAttributesRequest.md
 docs/DeleteMetricGroupRequest.md
 docs/DeleteMetricIntervalTypeMappingRequest.md
 docs/DeleteMetricsRequest.md
@@ -64,6 +66,8 @@ docs/IntervalTypeSet.md
 docs/IntervalTypeWorkflowType.md
 docs/IntervalsApi.md
 docs/Line.md
+docs/LineAttribute.md
+docs/LineAttributesApi.md
 docs/Machine.md
 docs/MachineGroupsApi.md
 docs/MaintenanceWorkOrder.md
@@ -118,9 +122,13 @@ docs/SearchCalculatedMetricsRequest.md
 docs/SearchDashboardsRequest.md
 docs/SearchDevicesRequest.md
 docs/SearchIntervalTypeLineWorkflowsRequest.md
+docs/SearchLineAttributes200ResponseInner.md
+docs/SearchLineAttributesRequest.md
 docs/SearchLines400Response.md
 docs/SearchLines409Response.md
 docs/SearchLines500Response.md
+docs/SearchLinesByAttributeRequest.md
+docs/SearchLinesByAttributeRequestConditionsInner.md
 docs/SearchMachinesRequest.md
 docs/SearchMaintenanceWorkOrdersRequest.md
 docs/SearchMetricIntervalTypeMappingsRequest.md
@@ -147,6 +155,7 @@ docs/SetDeviceRequest.md
 docs/SetFactoryRequest.md
 docs/SetIntervalTypeLineWorkflowsRequest.md
 docs/SetIntervalTypeLineWorkflowsRequestWorkflowsInner.md
+docs/SetLineAttributesRequest.md
 docs/SetLineRequest.md
 docs/SetMachineRequest.md
 docs/SetMetricGroupLabelsRequest.md
@@ -198,6 +207,7 @@ oden/api/alerts_api.py
 oden/api/calculated_metrics_api.py
 oden/api/dashboards_api.py
 oden/api/intervals_api.py
+oden/api/line_attributes_api.py
 oden/api/machine_groups_api.py
 oden/api/maintenance_work_orders_api.py
 oden/api/metric_groups_api.py
@@ -226,6 +236,7 @@ oden/models/alert.py
 oden/models/alert_bound.py
 oden/models/alert_kind.py
 oden/models/alert_subscription.py
+oden/models/attribute_type.py
 oden/models/batch_metadata.py
 oden/models/bulk_delete_intervals200_response.py
 oden/models/bulk_delete_quality_tests_request.py
@@ -252,6 +263,7 @@ oden/models/dashboard_module.py
 oden/models/dashboard_usergroups_inner.py
 oden/models/dashboard_variable.py
 oden/models/delete_calculated_metric_request.py
+oden/models/delete_line_attributes_request.py
 oden/models/delete_metric_group_request.py
 oden/models/delete_metric_interval_type_mapping_request.py
 oden/models/delete_metrics_request.py
@@ -275,6 +287,7 @@ oden/models/interval_type_line_workflow.py
 oden/models/interval_type_set.py
 oden/models/interval_type_workflow_type.py
 oden/models/line.py
+oden/models/line_attribute.py
 oden/models/machine.py
 oden/models/maintenance_work_order.py
 oden/models/match.py
@@ -317,9 +330,13 @@ oden/models/search_calculated_metrics_request.py
 oden/models/search_dashboards_request.py
 oden/models/search_devices_request.py
 oden/models/search_interval_type_line_workflows_request.py
+oden/models/search_line_attributes200_response_inner.py
+oden/models/search_line_attributes_request.py
 oden/models/search_lines400_response.py
 oden/models/search_lines409_response.py
 oden/models/search_lines500_response.py
+oden/models/search_lines_by_attribute_request.py
+oden/models/search_lines_by_attribute_request_conditions_inner.py
 oden/models/search_machines_request.py
 oden/models/search_maintenance_work_orders_request.py
 oden/models/search_metric_interval_type_mappings_request.py
@@ -346,6 +363,7 @@ oden/models/set_device_request.py
 oden/models/set_factory_request.py
 oden/models/set_interval_type_line_workflows_request.py
 oden/models/set_interval_type_line_workflows_request_workflows_inner.py
+oden/models/set_line_attributes_request.py
 oden/models/set_line_request.py
 oden/models/set_machine_request.py
 oden/models/set_metric_group_labels_request.py
@@ -400,6 +418,7 @@ test/test_alert_bound.py
 test/test_alert_kind.py
 test/test_alert_subscription.py
 test/test_alerts_api.py
+test/test_attribute_type.py
 test/test_batch_metadata.py
 test/test_bulk_delete_intervals200_response.py
 test/test_bulk_delete_quality_tests_request.py
@@ -428,6 +447,7 @@ test/test_dashboard_usergroups_inner.py
 test/test_dashboard_variable.py
 test/test_dashboards_api.py
 test/test_delete_calculated_metric_request.py
+test/test_delete_line_attributes_request.py
 test/test_delete_metric_group_request.py
 test/test_delete_metric_interval_type_mapping_request.py
 test/test_delete_metrics_request.py
@@ -452,6 +472,8 @@ test/test_interval_type_set.py
 test/test_interval_type_workflow_type.py
 test/test_intervals_api.py
 test/test_line.py
+test/test_line_attribute.py
+test/test_line_attributes_api.py
 test/test_machine.py
 test/test_machine_groups_api.py
 test/test_maintenance_work_order.py
@@ -506,9 +528,13 @@ test/test_search_calculated_metrics_request.py
 test/test_search_dashboards_request.py
 test/test_search_devices_request.py
 test/test_search_interval_type_line_workflows_request.py
+test/test_search_line_attributes200_response_inner.py
+test/test_search_line_attributes_request.py
 test/test_search_lines400_response.py
 test/test_search_lines409_response.py
 test/test_search_lines500_response.py
+test/test_search_lines_by_attribute_request.py
+test/test_search_lines_by_attribute_request_conditions_inner.py
 test/test_search_machines_request.py
 test/test_search_maintenance_work_orders_request.py
 test/test_search_metric_interval_type_mappings_request.py
@@ -535,6 +561,7 @@ test/test_set_device_request.py
 test/test_set_factory_request.py
 test/test_set_interval_type_line_workflows_request.py
 test/test_set_interval_type_line_workflows_request_workflows_inner.py
+test/test_set_line_attributes_request.py
 test/test_set_line_request.py
 test/test_set_machine_request.py
 test/test_set_metric_group_labels_request.py
