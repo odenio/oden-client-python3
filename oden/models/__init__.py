@@ -25,7 +25,11 @@ from oden.models.bulk_set_targets_request import BulkSetTargetsRequest
 from oden.models.bulk_update_intervals200_response import BulkUpdateIntervals200Response
 from oden.models.bulk_update_intervals200_response_failed_intervals_inner import BulkUpdateIntervals200ResponseFailedIntervalsInner
 from oden.models.calculated_metric import CalculatedMetric
+from oden.models.clone_dashboard_request import CloneDashboardRequest
+from oden.models.create_dashboard_module_request import CreateDashboardModuleRequest
+from oden.models.create_dashboard_request import CreateDashboardRequest
 from oden.models.custom_metadata import CustomMetadata
+from oden.models.dashboard import Dashboard
 from oden.models.dashboard_column_spec import DashboardColumnSpec
 from oden.models.dashboard_execute_filters import DashboardExecuteFilters
 from oden.models.dashboard_execute_filters_custom_intervals_inner import DashboardExecuteFiltersCustomIntervalsInner
@@ -36,6 +40,9 @@ from oden.models.dashboard_execute_range import DashboardExecuteRange
 from oden.models.dashboard_execute_request import DashboardExecuteRequest
 from oden.models.dashboard_execute_result import DashboardExecuteResult
 from oden.models.dashboard_execute_result_range import DashboardExecuteResultRange
+from oden.models.dashboard_module import DashboardModule
+from oden.models.dashboard_usergroups_inner import DashboardUsergroupsInner
+from oden.models.dashboard_variable import DashboardVariable
 from oden.models.delete_calculated_metric_request import DeleteCalculatedMetricRequest
 from oden.models.delete_metric_group_request import DeleteMetricGroupRequest
 from oden.models.delete_metric_interval_type_mapping_request import DeleteMetricIntervalTypeMappingRequest
@@ -45,6 +52,7 @@ from oden.models.device import Device
 from oden.models.disable_alert_request import DisableAlertRequest
 from oden.models.factory import Factory
 from oden.models.generic_error import GenericError
+from oden.models.get_dashboard_request import GetDashboardRequest
 from oden.models.get_page_request import GetPageRequest
 from oden.models.get_process_ai_config_request import GetProcessAiConfigRequest
 from oden.models.interval import Interval
@@ -95,6 +103,7 @@ from oden.models.scrap_yield_data import ScrapYieldData
 from oden.models.scrap_yield_schema import ScrapYieldSchema
 from oden.models.search_alerts_request import SearchAlertsRequest
 from oden.models.search_calculated_metrics_request import SearchCalculatedMetricsRequest
+from oden.models.search_dashboards_request import SearchDashboardsRequest
 from oden.models.search_devices_request import SearchDevicesRequest
 from oden.models.search_interval_type_line_workflows_request import SearchIntervalTypeLineWorkflowsRequest
 from oden.models.search_lines400_response import SearchLines400Response
@@ -153,6 +162,8 @@ from oden.models.state_reason_search import StateReasonSearch
 from oden.models.state_reason_set import StateReasonSet
 from oden.models.target import Target
 from oden.models.unit import Unit
+from oden.models.update_dashboard_module_request import UpdateDashboardModuleRequest
+from oden.models.update_dashboard_request import UpdateDashboardRequest
 from oden.models.update_state_reasons_request import UpdateStateReasonsRequest
 from oden.models.windowed_metric import WindowedMetric
 from oden.models.windowed_metric_source_metrics_inner import WindowedMetricSourceMetricsInner

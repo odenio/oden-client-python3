@@ -17,7 +17,11 @@ docs/BulkUpdateIntervals200Response.md
 docs/BulkUpdateIntervals200ResponseFailedIntervalsInner.md
 docs/CalculatedMetric.md
 docs/CalculatedMetricsApi.md
+docs/CloneDashboardRequest.md
+docs/CreateDashboardModuleRequest.md
+docs/CreateDashboardRequest.md
 docs/CustomMetadata.md
+docs/Dashboard.md
 docs/DashboardColumnSpec.md
 docs/DashboardExecuteFilters.md
 docs/DashboardExecuteFiltersCustomIntervalsInner.md
@@ -28,6 +32,9 @@ docs/DashboardExecuteRange.md
 docs/DashboardExecuteRequest.md
 docs/DashboardExecuteResult.md
 docs/DashboardExecuteResultRange.md
+docs/DashboardModule.md
+docs/DashboardUsergroupsInner.md
+docs/DashboardVariable.md
 docs/DashboardsApi.md
 docs/DeleteCalculatedMetricRequest.md
 docs/DeleteMetricGroupRequest.md
@@ -38,6 +45,7 @@ docs/Device.md
 docs/DisableAlertRequest.md
 docs/Factory.md
 docs/GenericError.md
+docs/GetDashboardRequest.md
 docs/GetPageRequest.md
 docs/GetProcessAiConfigRequest.md
 docs/Interval.md
@@ -101,6 +109,7 @@ docs/ScrapYieldDataApi.md
 docs/ScrapYieldSchema.md
 docs/SearchAlertsRequest.md
 docs/SearchCalculatedMetricsRequest.md
+docs/SearchDashboardsRequest.md
 docs/SearchDevicesRequest.md
 docs/SearchIntervalTypeLineWorkflowsRequest.md
 docs/SearchLines400Response.md
@@ -162,6 +171,8 @@ docs/Target.md
 docs/TargetsApi.md
 docs/TurbineApi.md
 docs/Unit.md
+docs/UpdateDashboardModuleRequest.md
+docs/UpdateDashboardRequest.md
 docs/UpdateStateReasonsRequest.md
 docs/WindowedMetric.md
 docs/WindowedMetricSourceMetricsInner.md
@@ -207,7 +218,11 @@ oden/models/bulk_set_targets_request.py
 oden/models/bulk_update_intervals200_response.py
 oden/models/bulk_update_intervals200_response_failed_intervals_inner.py
 oden/models/calculated_metric.py
+oden/models/clone_dashboard_request.py
+oden/models/create_dashboard_module_request.py
+oden/models/create_dashboard_request.py
 oden/models/custom_metadata.py
+oden/models/dashboard.py
 oden/models/dashboard_column_spec.py
 oden/models/dashboard_execute_filters.py
 oden/models/dashboard_execute_filters_custom_intervals_inner.py
@@ -218,6 +233,9 @@ oden/models/dashboard_execute_range.py
 oden/models/dashboard_execute_request.py
 oden/models/dashboard_execute_result.py
 oden/models/dashboard_execute_result_range.py
+oden/models/dashboard_module.py
+oden/models/dashboard_usergroups_inner.py
+oden/models/dashboard_variable.py
 oden/models/delete_calculated_metric_request.py
 oden/models/delete_metric_group_request.py
 oden/models/delete_metric_interval_type_mapping_request.py
@@ -227,6 +245,7 @@ oden/models/device.py
 oden/models/disable_alert_request.py
 oden/models/factory.py
 oden/models/generic_error.py
+oden/models/get_dashboard_request.py
 oden/models/get_page_request.py
 oden/models/get_process_ai_config_request.py
 oden/models/interval.py
@@ -277,6 +296,7 @@ oden/models/scrap_yield_data.py
 oden/models/scrap_yield_schema.py
 oden/models/search_alerts_request.py
 oden/models/search_calculated_metrics_request.py
+oden/models/search_dashboards_request.py
 oden/models/search_devices_request.py
 oden/models/search_interval_type_line_workflows_request.py
 oden/models/search_lines400_response.py
@@ -335,6 +355,8 @@ oden/models/state_reason_search.py
 oden/models/state_reason_set.py
 oden/models/target.py
 oden/models/unit.py
+oden/models/update_dashboard_module_request.py
+oden/models/update_dashboard_request.py
 oden/models/update_state_reasons_request.py
 oden/models/windowed_metric.py
 oden/models/windowed_metric_source_metrics_inner.py
@@ -361,7 +383,11 @@ test/test_bulk_update_intervals200_response.py
 test/test_bulk_update_intervals200_response_failed_intervals_inner.py
 test/test_calculated_metric.py
 test/test_calculated_metrics_api.py
+test/test_clone_dashboard_request.py
+test/test_create_dashboard_module_request.py
+test/test_create_dashboard_request.py
 test/test_custom_metadata.py
+test/test_dashboard.py
 test/test_dashboard_column_spec.py
 test/test_dashboard_execute_filters.py
 test/test_dashboard_execute_filters_custom_intervals_inner.py
@@ -372,6 +398,9 @@ test/test_dashboard_execute_range.py
 test/test_dashboard_execute_request.py
 test/test_dashboard_execute_result.py
 test/test_dashboard_execute_result_range.py
+test/test_dashboard_module.py
+test/test_dashboard_usergroups_inner.py
+test/test_dashboard_variable.py
 test/test_dashboards_api.py
 test/test_delete_calculated_metric_request.py
 test/test_delete_metric_group_request.py
@@ -382,6 +411,7 @@ test/test_device.py
 test/test_disable_alert_request.py
 test/test_factory.py
 test/test_generic_error.py
+test/test_get_dashboard_request.py
 test/test_get_page_request.py
 test/test_get_process_ai_config_request.py
 test/test_interval.py
@@ -445,6 +475,7 @@ test/test_scrap_yield_data_api.py
 test/test_scrap_yield_schema.py
 test/test_search_alerts_request.py
 test/test_search_calculated_metrics_request.py
+test/test_search_dashboards_request.py
 test/test_search_devices_request.py
 test/test_search_interval_type_line_workflows_request.py
 test/test_search_lines400_response.py
@@ -506,6 +537,8 @@ test/test_target.py
 test/test_targets_api.py
 test/test_turbine_api.py
 test/test_unit.py
+test/test_update_dashboard_module_request.py
+test/test_update_dashboard_request.py
 test/test_update_state_reasons_request.py
 test/test_windowed_metric.py
 test/test_windowed_metric_source_metrics_inner.py

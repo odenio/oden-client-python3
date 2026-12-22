@@ -27,10 +27,73 @@ class TestDashboardsApi(unittest.TestCase):
     def tearDown(self) -> None:
         pass
 
+    def test_archive_dashboard(self) -> None:
+        """Test case for archive_dashboard
+
+        Archive a dashboard
+        """
+        pass
+
+    def test_clone_dashboard(self) -> None:
+        """Test case for clone_dashboard
+
+        Clone a dashboard into your organization
+        """
+        pass
+
+    def test_create_dashboard(self) -> None:
+        """Test case for create_dashboard
+
+        Create an empty dashboard
+        """
+        pass
+
+    def test_create_dashboard_module(self) -> None:
+        """Test case for create_dashboard_module
+
+        Add an OQL module to a dashboard
+        """
+        pass
+
+    def test_delete_dashboard_module(self) -> None:
+        """Test case for delete_dashboard_module
+
+        Delete an OQL dashboard module
+        """
+        pass
+
     def test_execute_dashboard(self) -> None:
         """Test case for execute_dashboard
 
         Execute a dashboard
+        """
+        pass
+
+    def test_get_dashboard(self) -> None:
+        """Test case for get_dashboard
+
+        Get a dashboard and its modules
+        """
+        pass
+
+    def test_search_dashboards(self) -> None:
+        """Test case for search_dashboards
+
+        List the dashboards you can see
+        """
+        pass
+
+    def test_update_dashboard(self) -> None:
+        """Test case for update_dashboard
+
+        Update a dashboard's settings
+        """
+        pass
+
+    def test_update_dashboard_module(self) -> None:
+        """Test case for update_dashboard_module
+
+        Update an OQL dashboard module
         """
         pass
 
