@@ -23,5 +23,6 @@ from oden.api.shifts_api import ShiftsApi
 from oden.api.states_api import StatesApi
 from oden.api.targets_api import TargetsApi
 from oden.api.turbine_api import TurbineApi
+from oden.api.users_api import UsersApi
 from oden.api.windowed_metrics_api import WindowedMetricsApi
 

@@ -41,6 +41,7 @@ __all__ = [
     "StatesApi",
     "TargetsApi",
     "TurbineApi",
+    "UsersApi",
     "WindowedMetricsApi",
     "ApiResponse",
     "ApiClient",
@@ -68,6 +69,8 @@ __all__ = [
     "CloneDashboardRequest",
     "CreateDashboardModuleRequest",
     "CreateDashboardRequest",
+    "CreateFactoryUserRequest",
+    "CreateUserRequest",
     "CustomMetadata",
     "Dashboard",
     "DashboardColumnSpec",
@@ -91,6 +94,7 @@ __all__ = [
     "DeleteShiftGroup200Response",
     "DeleteShiftGroupRequest",
     "DeleteStateReasonsRequest",
+    "DeleteUser200Response",
     "Device",
     "DeviceTags",
     "DeviceTagsDevice",
@@ -176,6 +180,7 @@ __all__ = [
     "SearchShiftGroupsRequest",
     "SearchUnmappedTagsRequest",
     "SearchUnmappedTagsRequestDevicesInner",
+    "SearchUsersRequest",
     "SearchWindowedMetricTemplateFunctionsRequest",
     "SetActionSchemaRequest",
     "SetAlertRequest",
@@ -221,7 +226,12 @@ __all__ = [
     "Unit",
     "UpdateDashboardModuleRequest",
     "UpdateDashboardRequest",
+    "UpdateFactoryUserRequest",
     "UpdateStateReasonsRequest",
+    "UpdateUserRequest",
+    "User",
+    "UserTeam",
+    "UserType",
     "WindowedMetric",
     "WindowedMetricSourceMetricsInner",
     "WindowedMetricTemplateFunction",
@@ -251,6 +261,7 @@ from oden.api.shifts_api import ShiftsApi as ShiftsApi
 from oden.api.states_api import StatesApi as StatesApi
 from oden.api.targets_api import TargetsApi as TargetsApi
 from oden.api.turbine_api import TurbineApi as TurbineApi
+from oden.api.users_api import UsersApi as UsersApi
 from oden.api.windowed_metrics_api import WindowedMetricsApi as WindowedMetricsApi
 
 # import ApiClient
@@ -282,6 +293,8 @@ from oden.models.calculated_metric import CalculatedMetric as CalculatedMetric
 from oden.models.clone_dashboard_request import CloneDashboardRequest as CloneDashboardRequest
 from oden.models.create_dashboard_module_request import CreateDashboardModuleRequest as CreateDashboardModuleRequest
 from oden.models.create_dashboard_request import CreateDashboardRequest as CreateDashboardRequest
+from oden.models.create_factory_user_request import CreateFactoryUserRequest as CreateFactoryUserRequest
+from oden.models.create_user_request import CreateUserRequest as CreateUserRequest
 from oden.models.custom_metadata import CustomMetadata as CustomMetadata
 from oden.models.dashboard import Dashboard as Dashboard
 from oden.models.dashboard_column_spec import DashboardColumnSpec as DashboardColumnSpec
@@ -305,6 +318,7 @@ from oden.models.delete_metrics_request import DeleteMetricsRequest as DeleteMet
 from oden.models.delete_shift_group200_response import DeleteShiftGroup200Response as DeleteShiftGroup200Response
 from oden.models.delete_shift_group_request import DeleteShiftGroupRequest as DeleteShiftGroupRequest
 from oden.models.delete_state_reasons_request import DeleteStateReasonsRequest as DeleteStateReasonsRequest
+from oden.models.delete_user200_response import DeleteUser200Response as DeleteUser200Response
 from oden.models.device import Device as Device
 from oden.models.device_tags import DeviceTags as DeviceTags
 from oden.models.device_tags_device import DeviceTagsDevice as DeviceTagsDevice
@@ -390,6 +404,7 @@ from oden.models.search_scrap_yield_request import SearchScrapYieldRequest as Se
 from oden.models.search_shift_groups_request import SearchShiftGroupsRequest as SearchShiftGroupsRequest
 from oden.models.search_unmapped_tags_request import SearchUnmappedTagsRequest as SearchUnmappedTagsRequest
 from oden.models.search_unmapped_tags_request_devices_inner import SearchUnmappedTagsRequestDevicesInner as SearchUnmappedTagsRequestDevicesInner
+from oden.models.search_users_request import SearchUsersRequest as SearchUsersRequest
 from oden.models.search_windowed_metric_template_functions_request import SearchWindowedMetricTemplateFunctionsRequest as SearchWindowedMetricTemplateFunctionsRequest
 from oden.models.set_action_schema_request import SetActionSchemaRequest as SetActionSchemaRequest
 from oden.models.set_alert_request import SetAlertRequest as SetAlertRequest
@@ -435,7 +450,12 @@ from oden.models.target import Target as Target
 from oden.models.unit import Unit as Unit
 from oden.models.update_dashboard_module_request import UpdateDashboardModuleRequest as UpdateDashboardModuleRequest
 from oden.models.update_dashboard_request import UpdateDashboardRequest as UpdateDashboardRequest
+from oden.models.update_factory_user_request import UpdateFactoryUserRequest as UpdateFactoryUserRequest
 from oden.models.update_state_reasons_request import UpdateStateReasonsRequest as UpdateStateReasonsRequest
+from oden.models.update_user_request import UpdateUserRequest as UpdateUserRequest
+from oden.models.user import User as User
+from oden.models.user_team import UserTeam as UserTeam
+from oden.models.user_type import UserType as UserType
 from oden.models.windowed_metric import WindowedMetric as WindowedMetric
 from oden.models.windowed_metric_source_metrics_inner import WindowedMetricSourceMetricsInner as WindowedMetricSourceMetricsInner
 from oden.models.windowed_metric_template_function import WindowedMetricTemplateFunction as WindowedMetricTemplateFunction

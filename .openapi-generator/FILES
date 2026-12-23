@@ -24,6 +24,8 @@ docs/CalculatedMetricsApi.md
 docs/CloneDashboardRequest.md
 docs/CreateDashboardModuleRequest.md
 docs/CreateDashboardRequest.md
+docs/CreateFactoryUserRequest.md
+docs/CreateUserRequest.md
 docs/CustomMetadata.md
 docs/Dashboard.md
 docs/DashboardColumnSpec.md
@@ -48,6 +50,7 @@ docs/DeleteMetricsRequest.md
 docs/DeleteShiftGroup200Response.md
 docs/DeleteShiftGroupRequest.md
 docs/DeleteStateReasonsRequest.md
+docs/DeleteUser200Response.md
 docs/Device.md
 docs/DeviceTags.md
 docs/DeviceTagsDevice.md
@@ -147,6 +150,7 @@ docs/SearchScrapYieldRequest.md
 docs/SearchShiftGroupsRequest.md
 docs/SearchUnmappedTagsRequest.md
 docs/SearchUnmappedTagsRequestDevicesInner.md
+docs/SearchUsersRequest.md
 docs/SearchWindowedMetricTemplateFunctionsRequest.md
 docs/SetActionSchemaRequest.md
 docs/SetAlertRequest.md
@@ -196,7 +200,13 @@ docs/TurbineApi.md
 docs/Unit.md
 docs/UpdateDashboardModuleRequest.md
 docs/UpdateDashboardRequest.md
+docs/UpdateFactoryUserRequest.md
 docs/UpdateStateReasonsRequest.md
+docs/UpdateUserRequest.md
+docs/User.md
+docs/UserTeam.md
+docs/UserType.md
+docs/UsersApi.md
 docs/WindowedMetric.md
 docs/WindowedMetricSourceMetricsInner.md
 docs/WindowedMetricTemplateFunction.md
@@ -227,6 +237,7 @@ oden/api/shifts_api.py
 oden/api/states_api.py
 oden/api/targets_api.py
 oden/api/turbine_api.py
+oden/api/users_api.py
 oden/api/windowed_metrics_api.py
 oden/api_client.py
 oden/api_response.py
@@ -250,6 +261,8 @@ oden/models/calculated_metric.py
 oden/models/clone_dashboard_request.py
 oden/models/create_dashboard_module_request.py
 oden/models/create_dashboard_request.py
+oden/models/create_factory_user_request.py
+oden/models/create_user_request.py
 oden/models/custom_metadata.py
 oden/models/dashboard.py
 oden/models/dashboard_column_spec.py
@@ -273,6 +286,7 @@ oden/models/delete_metrics_request.py
 oden/models/delete_shift_group200_response.py
 oden/models/delete_shift_group_request.py
 oden/models/delete_state_reasons_request.py
+oden/models/delete_user200_response.py
 oden/models/device.py
 oden/models/device_tags.py
 oden/models/device_tags_device.py
@@ -358,6 +372,7 @@ oden/models/search_scrap_yield_request.py
 oden/models/search_shift_groups_request.py
 oden/models/search_unmapped_tags_request.py
 oden/models/search_unmapped_tags_request_devices_inner.py
+oden/models/search_users_request.py
 oden/models/search_windowed_metric_template_functions_request.py
 oden/models/set_action_schema_request.py
 oden/models/set_alert_request.py
@@ -403,7 +418,12 @@ oden/models/target.py
 oden/models/unit.py
 oden/models/update_dashboard_module_request.py
 oden/models/update_dashboard_request.py
+oden/models/update_factory_user_request.py
 oden/models/update_state_reasons_request.py
+oden/models/update_user_request.py
+oden/models/user.py
+oden/models/user_team.py
+oden/models/user_type.py
 oden/models/windowed_metric.py
 oden/models/windowed_metric_source_metrics_inner.py
 oden/models/windowed_metric_template_function.py
@@ -436,6 +456,8 @@ test/test_calculated_metrics_api.py
 test/test_clone_dashboard_request.py
 test/test_create_dashboard_module_request.py
 test/test_create_dashboard_request.py
+test/test_create_factory_user_request.py
+test/test_create_user_request.py
 test/test_custom_metadata.py
 test/test_dashboard.py
 test/test_dashboard_column_spec.py
@@ -460,6 +482,7 @@ test/test_delete_metrics_request.py
 test/test_delete_shift_group200_response.py
 test/test_delete_shift_group_request.py
 test/test_delete_state_reasons_request.py
+test/test_delete_user200_response.py
 test/test_device.py
 test/test_device_tags.py
 test/test_device_tags_device.py
@@ -559,6 +582,7 @@ test/test_search_scrap_yield_request.py
 test/test_search_shift_groups_request.py
 test/test_search_unmapped_tags_request.py
 test/test_search_unmapped_tags_request_devices_inner.py
+test/test_search_users_request.py
 test/test_search_windowed_metric_template_functions_request.py
 test/test_set_action_schema_request.py
 test/test_set_alert_request.py
@@ -608,7 +632,13 @@ test/test_turbine_api.py
 test/test_unit.py
 test/test_update_dashboard_module_request.py
 test/test_update_dashboard_request.py
+test/test_update_factory_user_request.py
 test/test_update_state_reasons_request.py
+test/test_update_user_request.py
+test/test_user.py
+test/test_user_team.py
+test/test_user_type.py
+test/test_users_api.py
 test/test_windowed_metric.py
 test/test_windowed_metric_source_metrics_inner.py
 test/test_windowed_metric_template_function.py

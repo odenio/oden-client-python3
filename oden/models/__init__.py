@@ -31,6 +31,8 @@ from oden.models.calculated_metric import CalculatedMetric
 from oden.models.clone_dashboard_request import CloneDashboardRequest
 from oden.models.create_dashboard_module_request import CreateDashboardModuleRequest
 from oden.models.create_dashboard_request import CreateDashboardRequest
+from oden.models.create_factory_user_request import CreateFactoryUserRequest
+from oden.models.create_user_request import CreateUserRequest
 from oden.models.custom_metadata import CustomMetadata
 from oden.models.dashboard import Dashboard
 from oden.models.dashboard_column_spec import DashboardColumnSpec
@@ -54,6 +56,7 @@ from oden.models.delete_metrics_request import DeleteMetricsRequest
 from oden.models.delete_shift_group200_response import DeleteShiftGroup200Response
 from oden.models.delete_shift_group_request import DeleteShiftGroupRequest
 from oden.models.delete_state_reasons_request import DeleteStateReasonsRequest
+from oden.models.delete_user200_response import DeleteUser200Response
 from oden.models.device import Device
 from oden.models.device_tags import DeviceTags
 from oden.models.device_tags_device import DeviceTagsDevice
@@ -139,6 +142,7 @@ from oden.models.search_scrap_yield_request import SearchScrapYieldRequest
 from oden.models.search_shift_groups_request import SearchShiftGroupsRequest
 from oden.models.search_unmapped_tags_request import SearchUnmappedTagsRequest
 from oden.models.search_unmapped_tags_request_devices_inner import SearchUnmappedTagsRequestDevicesInner
+from oden.models.search_users_request import SearchUsersRequest
 from oden.models.search_windowed_metric_template_functions_request import SearchWindowedMetricTemplateFunctionsRequest
 from oden.models.set_action_schema_request import SetActionSchemaRequest
 from oden.models.set_alert_request import SetAlertRequest
@@ -184,7 +188,12 @@ from oden.models.target import Target
 from oden.models.unit import Unit
 from oden.models.update_dashboard_module_request import UpdateDashboardModuleRequest
 from oden.models.update_dashboard_request import UpdateDashboardRequest
+from oden.models.update_factory_user_request import UpdateFactoryUserRequest
 from oden.models.update_state_reasons_request import UpdateStateReasonsRequest
+from oden.models.update_user_request import UpdateUserRequest
+from oden.models.user import User
+from oden.models.user_team import UserTeam
+from oden.models.user_type import UserType
 from oden.models.windowed_metric import WindowedMetric
 from oden.models.windowed_metric_source_metrics_inner import WindowedMetricSourceMetricsInner
 from oden.models.windowed_metric_template_function import WindowedMetricTemplateFunction
