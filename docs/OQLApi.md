@@ -18,8 +18,9 @@ Method | HTTP request | Description
 Delete an OQL macro
 
 Deletes a macro by `id` (required) and returns it as it was before deletion.
-Page Builder components, dashboards and scheduled queries that reference the
-macro stop working. The revision history is kept, and
+A macro that is still in use, for example by a page, an app, a scheduled query
+or an OQL-generated metric, is not deleted: the call returns a 412 that says
+what uses it. Remove those uses first. The revision history is kept, and
 `search_oql_macro_revisions` still lists it. Deleting an already deleted
 macro, or another organization's macro, is a 404.
 
@@ -100,6 +101,7 @@ Name | Type | Description  | Notes
 **400** | The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed \&quot;Unimplemented:\&quot;).  |  -  |
 **401** | User has provided either no credentials or invalid credentials |  -  |
 **404** | Entity not found |  -  |
+**412** | The request is valid, but cannot be carried out in the current state: the data it needs is not available yet, or the entity is still in use.  |  -  |
 **500** | An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.  |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
@@ -289,7 +291,7 @@ void (empty response body)
 **403** | User has provided valid credentials but is not authorized to access the entity  |  -  |
 **404** | Entity not found |  -  |
 **409** | A {match: \&quot;unique\&quot;} was requested, but multiple entities matched the search parameters.  |  -  |
-**412** | The request is valid, but the data it needs is not available yet.  |  -  |
+**412** | The request is valid, but cannot be carried out in the current state: the data it needs is not available yet, or the entity is still in use.  |  -  |
 **429** | Too many requests |  -  |
 **500** | An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.  |  -  |
 

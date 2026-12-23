@@ -1190,9 +1190,8 @@ Set the workflow of one custom interval type on one or more lines. `interval_typ
 
 Idempotent: a line already in the requested state is left untouched. Lines not listed are not changed.
 A line may appear only once. If the interval type has never been used on a line's factory, it is
-registered on that factory first (that requires the type to already be registered on another factory of
-the organization; types that exist only through `set_interval_type` cannot be configured per line yet
-and return 400). All changes are applied in one transaction.
+registered on that factory first (400 if another interval type in the organization has the same name and
+the type cannot be told apart from it). All changes are applied in one transaction.
 
 Built-in interval types (RUN, BATCH, STATE) are rejected. Requires an organization admin and write
 permission on every listed line. Returns one entry per requested line, in request order, with the

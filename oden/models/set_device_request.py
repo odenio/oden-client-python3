@@ -35,8 +35,8 @@ class SetDeviceRequest(BaseModel):
     factory: Optional[Factory] = None
     display_name: Optional[StrictStr] = None
     edge_address: Optional[StrictStr] = None
-    port: Optional[Annotated[int, Field(strict=True, ge=0)]] = None
-    batch_size: Optional[Annotated[int, Field(strict=True, ge=0)]] = None
+    port: Optional[Annotated[int, Field(le=65535, strict=True, ge=0)]] = None
+    batch_size: Optional[Annotated[int, Field(le=2147483647, strict=True, ge=0)]] = None
     customer_slug: Optional[StrictStr] = Field(default=None, description="Create only. Defaults to the organization name.")
     site_slug: Optional[StrictStr] = Field(default=None, description="Create only. Defaults to the factory name.")
     __properties: ClassVar[List[str]] = ["id", "factory", "display_name", "edge_address", "port", "batch_size", "customer_slug", "site_slug"]

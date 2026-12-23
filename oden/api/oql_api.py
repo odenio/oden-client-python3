@@ -65,7 +65,7 @@ class OQLApi:
     ) -> OQLMacro:
         """Delete an OQL macro
 
-        Deletes a macro by `id` (required) and returns it as it was before deletion. Page Builder components, dashboards and scheduled queries that reference the macro stop working. The revision history is kept, and `search_oql_macro_revisions` still lists it. Deleting an already deleted macro, or another organization's macro, is a 404.  Requires an organization admin token; global macros can be deleted only by Oden admins. 
+        Deletes a macro by `id` (required) and returns it as it was before deletion. A macro that is still in use, for example by a page, an app, a scheduled query or an OQL-generated metric, is not deleted: the call returns a 412 that says what uses it. Remove those uses first. The revision history is kept, and `search_oql_macro_revisions` still lists it. Deleting an already deleted macro, or another organization's macro, is a 404.  Requires an organization admin token; global macros can be deleted only by Oden admins. 
 
         :param search_unmapped_tags_request_devices_inner: (required)
         :type search_unmapped_tags_request_devices_inner: SearchUnmappedTagsRequestDevicesInner
@@ -104,6 +104,7 @@ class OQLApi:
             '400': "SearchLines400Response",
             '401': "GenericError",
             '404': "GenericError",
+            '412': "GenericError",
             '500': "SearchLines500Response",
         }
         response_data = self.api_client.call_api(
@@ -136,7 +137,7 @@ class OQLApi:
     ) -> ApiResponse[OQLMacro]:
         """Delete an OQL macro
 
-        Deletes a macro by `id` (required) and returns it as it was before deletion. Page Builder components, dashboards and scheduled queries that reference the macro stop working. The revision history is kept, and `search_oql_macro_revisions` still lists it. Deleting an already deleted macro, or another organization's macro, is a 404.  Requires an organization admin token; global macros can be deleted only by Oden admins. 
+        Deletes a macro by `id` (required) and returns it as it was before deletion. A macro that is still in use, for example by a page, an app, a scheduled query or an OQL-generated metric, is not deleted: the call returns a 412 that says what uses it. Remove those uses first. The revision history is kept, and `search_oql_macro_revisions` still lists it. Deleting an already deleted macro, or another organization's macro, is a 404.  Requires an organization admin token; global macros can be deleted only by Oden admins. 
 
         :param search_unmapped_tags_request_devices_inner: (required)
         :type search_unmapped_tags_request_devices_inner: SearchUnmappedTagsRequestDevicesInner
@@ -175,6 +176,7 @@ class OQLApi:
             '400': "SearchLines400Response",
             '401': "GenericError",
             '404': "GenericError",
+            '412': "GenericError",
             '500': "SearchLines500Response",
         }
         response_data = self.api_client.call_api(
@@ -207,7 +209,7 @@ class OQLApi:
     ) -> RESTResponseType:
         """Delete an OQL macro
 
-        Deletes a macro by `id` (required) and returns it as it was before deletion. Page Builder components, dashboards and scheduled queries that reference the macro stop working. The revision history is kept, and `search_oql_macro_revisions` still lists it. Deleting an already deleted macro, or another organization's macro, is a 404.  Requires an organization admin token; global macros can be deleted only by Oden admins. 
+        Deletes a macro by `id` (required) and returns it as it was before deletion. A macro that is still in use, for example by a page, an app, a scheduled query or an OQL-generated metric, is not deleted: the call returns a 412 that says what uses it. Remove those uses first. The revision history is kept, and `search_oql_macro_revisions` still lists it. Deleting an already deleted macro, or another organization's macro, is a 404.  Requires an organization admin token; global macros can be deleted only by Oden admins. 
 
         :param search_unmapped_tags_request_devices_inner: (required)
         :type search_unmapped_tags_request_devices_inner: SearchUnmappedTagsRequestDevicesInner
@@ -246,6 +248,7 @@ class OQLApi:
             '400': "SearchLines400Response",
             '401': "GenericError",
             '404': "GenericError",
+            '412': "GenericError",
             '500': "SearchLines500Response",
         }
         response_data = self.api_client.call_api(

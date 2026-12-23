@@ -32,7 +32,7 @@ class SearchUnmappedTagsRequest(BaseModel):
     Which devices to search. Give `factory`, `devices`, or both; at least one is required. At most 100 devices per request. 
     """ # noqa: E501
     factory: Optional[Factory] = None
-    devices: Optional[Annotated[List[SearchUnmappedTagsRequestDevicesInner], Field(max_length=100)]] = None
+    devices: Optional[Annotated[List[SearchUnmappedTagsRequestDevicesInner], Field(min_length=1, max_length=100)]] = None
     __properties: ClassVar[List[str]] = ["factory", "devices"]
 
     model_config = ConfigDict(
